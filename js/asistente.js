@@ -9,7 +9,6 @@
   window.__asistenteHDSA = true;
 
   const BASE = location.pathname.includes('/Paginahospital/') ? '/Paginahospital/' : '/';
-  const CLAVE_VISTO = 'asistente-hdsa-abierto';
 
   // Orden de revisión de lo que escribe el usuario (antes de buscar en data/faq.json):
   // 1. CRISIS: ideas de hacerse daño → mensaje de apoyo, 123 y urgencias.
@@ -349,8 +348,6 @@
     raiz.classList.add('abierto');
     lanzador.setAttribute('aria-expanded', 'true');
     panel.hidden = false;
-    try { sessionStorage.setItem(CLAVE_VISTO, '1'); } catch (e) { /* sin almacenamiento */ }
-    raiz.classList.add('visto');
     if (!registro.childElementCount) {
       try {
         await cargarDatos();
@@ -378,7 +375,7 @@
   // ---------- Construcción ----------
   function construir() {
     raiz = el('div', 'asistente-hdsa');
-    try { if (sessionStorage.getItem(CLAVE_VISTO)) raiz.classList.add('visto'); } catch (e) { /* nada */ }
+    // El globo "¿Te ayudo?" se mantiene siempre visible mientras el chat está cerrado
 
     lanzador = el('button', 'asis-lanzador');
     lanzador.type = 'button';
@@ -463,7 +460,7 @@
   function iniciar() {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = BASE + 'css/asistente.css?v=6';
+    css.href = BASE + 'css/asistente.css?v=7';
     // Se construye cuando llega el CSS para que no aparezca sin estilos.
     css.onload = construir;
     css.onerror = () => console.error('[asistente] No se pudo cargar css/asistente.css');

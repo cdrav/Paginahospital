@@ -69,7 +69,7 @@
       document.body.appendChild(n);
 
       const s = document.createElement('script');
-      s.src = `${basePath}js/asistente.js?v=6`;
+      s.src = `${basePath}js/asistente.js?v=7`;
       s.defer = true;
       document.body.appendChild(s);
     }

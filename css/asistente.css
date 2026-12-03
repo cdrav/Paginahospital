@@ -57,8 +57,7 @@ body.cookie-banner-visible .asistente-hdsa:not(.abierto) { display: none; }
 }
 .asis-globo strong { font-size: 1rem; font-weight: 800; }
 .asis-globo span { font-size: .75rem; color: #4d5d5c; }
-/* Cuando ya lo abrió en esta visita, queda solo la enfermera */
-.asistente-hdsa.visto .asis-globo,
+/* Solo se oculta mientras el chat está abierto; al cerrarlo vuelve a aparecer */
 .asistente-hdsa.abierto .asis-globo { display: none; }
 
 /* Animaciones del dibujo: respira, saluda, mueve la cola y parpadea */
