@@ -73,7 +73,8 @@
 .row .est-tarjeta { margin-bottom: 0; }
 .est-tarjeta-titulo { font-size: 1.15rem; font-weight: 700; color: var(--es-primario); margin-bottom: .2rem; }
 .est-tarjeta-sub { font-size: .85rem; color: var(--es-gris); margin-bottom: 1.1rem; }
-.est-grafico { position: relative; height: 260px; }
+.est-grafico { position: relative; height: 260px; min-width: 0; }
+.est-grafico canvas { max-width: 100%; } /* en pantallas de 320 px el gráfico no se sale de la tarjeta */
 .est-grafico-alto { height: 300px; }
 
 /* Tabla de datos (alternativa accesible a los gráficos) */

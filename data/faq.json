@@ -1,0 +1,252 @@
+{
+  "asistente": {
+    "nombre": "Antonia",
+    "saludo": "¡Hola! Soy Antonia, la enfermera virtual del Hospital Departamental San Antonio. Respondo preguntas frecuentes sobre citas, horarios y servicios. Elige un tema o escribe tu pregunta.",
+    "sinRespuesta": "No encontré una respuesta para eso. Puedes intentar con otras palabras o comunicarte con nosotros:",
+    "aviso": "Antonia da información general del hospital. No reemplaza una consulta médica ni atiende emergencias."
+  },
+  "temas": ["agendar-cita", "horario-consulta-externa", "urgencias", "resultados-laboratorio", "consultorio-rosado", "pqrs", "ubicacion", "contacto"],
+  "preguntas": [
+    {
+      "id": "agendar-cita",
+      "boton": "Agendar cita",
+      "pregunta": "¿Cómo agendo una cita médica?",
+      "respuesta": "Por ahora las citas se agendan por teléfono en la línea de atención 602 891 2317, extensión 214, de lunes a viernes de 7:00 a. m. a 5:00 p. m. Ten a la mano tu documento de identidad y, si es con especialista, la orden médica.",
+      "claves": ["cita", "citas", "agendar", "agenda", "sacar", "pedir", "solicitar", "programar", "turno", "consulta", "medico general", "especialista", "pido"],
+      "enlaces": [
+        { "texto": "Llamar 602 891 2317", "url": "tel:+576028912317" },
+        { "texto": "Ver página de citas", "url": "/citasmedicas.html" }
+      ]
+    },
+    {
+      "id": "cancelar-cita",
+      "pregunta": "¿Cómo cancelo o cambio mi cita?",
+      "respuesta": "Para cancelar o reprogramar tu cita comunícate con al menos 24 horas de anticipación a la línea 602 891 2317, extensión 214. Así ese espacio puede usarlo otro paciente que lo necesite.",
+      "claves": ["cancelar", "cancelo", "reprogramar", "cambiar", "cambio", "mover", "aplazar", "no puedo ir", "no puedo asistir", "anular"],
+      "enlaces": [
+        { "texto": "Llamar 602 891 2317", "url": "tel:+576028912317" }
+      ]
+    },
+    {
+      "id": "llegada-cita",
+      "pregunta": "¿Con cuánta anticipación debo llegar a mi cita?",
+      "respuesta": "Te recomendamos llegar con anticipación a tu cita para completar los trámites de ingreso. Trae tu documento de identidad y, si aplica, la orden médica y los exámenes recientes.",
+      "claves": ["llegar", "anticipacion", "antes", "temprano", "que debo llevar a la cita", "tramites", "ingreso"],
+      "enlaces": [
+        { "texto": "Consulta externa", "url": "/consulta-externa.html" }
+      ]
+    },
+    {
+      "id": "horario-consulta-externa",
+      "boton": "Horarios",
+      "pregunta": "¿Cuál es el horario de atención?",
+      "respuesta": "Consulta externa: lunes a viernes de 7:00 a. m. a 12:00 p. m. y de 1:00 p. m. a 5:00 p. m.; sábados de 8:00 a. m. a 12:00 p. m. Urgencias atiende las 24 horas, los 7 días de la semana.",
+      "claves": ["horario", "horarios", "hora", "horas", "abren", "cierran", "atienden", "abierto", "sabado", "sabados", "domingo", "festivo", "consulta externa", "atencion"],
+      "enlaces": [
+        { "texto": "Consulta externa", "url": "/consulta-externa.html" },
+        { "texto": "Todos los horarios", "url": "/mecanismos-de-contacto.html" }
+      ]
+    },
+    {
+      "id": "urgencias",
+      "boton": "Urgencias",
+      "pregunta": "¿Urgencias atiende las 24 horas?",
+      "respuesta": "Sí. Urgencias atiende las 24 horas, los 7 días de la semana, en la Avenida Santander No. 10-50, Roldanillo. Si es una emergencia, acude directamente y, si puedes, trae el documento de identidad y la información médica del paciente.",
+      "claves": ["urgencias", "urgencia", "emergencia", "emergencias", "24 horas", "noche", "madrugada", "de turno", "accidente"],
+      "enlaces": [
+        { "texto": "Servicio de urgencias", "url": "/urgencias.html" },
+        { "texto": "Cómo llegar", "url": "https://www.google.com/maps?q=Hospital%20Departamental%20San%20Antonio%20Roldanillo", "externo": true }
+      ]
+    },
+    {
+      "id": "triage",
+      "pregunta": "¿Cómo funciona el triage en urgencias?",
+      "respuesta": "El triage clasifica a los pacientes según la gravedad de su condición. Al llegar, el personal de enfermería evalúa al paciente y lo ubica en uno de los niveles de urgencia; así se atiende primero a quien más lo necesita. Por eso el tiempo de espera puede variar.",
+      "claves": ["triage", "triaje", "clasificacion", "demora", "demoran", "espera", "esperar", "por que no me atienden", "prioridad", "turno urgencias"],
+      "enlaces": [
+        { "texto": "Servicio de urgencias", "url": "/urgencias.html" }
+      ]
+    },
+    {
+      "id": "acompanante-urgencias",
+      "pregunta": "¿Puedo acompañar a mi familiar en urgencias?",
+      "respuesta": "Sí, se permite un solo acompañante por paciente, salvo en situaciones en las que el personal médico indique otra cosa. Sigue siempre las indicaciones del personal de salud.",
+      "claves": ["acompanar", "acompanante", "acompaniante", "familiar", "entrar con", "quedarme"],
+      "enlaces": [
+        { "texto": "Servicio de urgencias", "url": "/urgencias.html" }
+      ]
+    },
+    {
+      "id": "resultados-laboratorio",
+      "boton": "Resultados de laboratorio",
+      "pregunta": "¿Cómo consulto mis resultados de laboratorio?",
+      "respuesta": "Puedes consultar tus resultados en línea en el portal del laboratorio. Los exámenes de rutina suelen estar listos en 24 a 48 horas; los especializados pueden tardar más. Al tomarte la muestra te informan el tiempo estimado.",
+      "claves": ["resultado", "resultados", "laboratorio", "examen", "examenes", "sangre", "orina", "consultar resultados", "reclamar", "cuanto tardan", "listos"],
+      "enlaces": [
+        { "texto": "Consultar resultados", "url": "https://laboratorio.hdsa.gov.co/", "externo": true },
+        { "texto": "Laboratorio", "url": "/laboratorio.html" }
+      ]
+    },
+    {
+      "id": "ayuno",
+      "pregunta": "¿Cuánto tiempo debo ayunar para un examen de sangre?",
+      "respuesta": "Para la mayoría de los exámenes de sangre el ayuno recomendado es de 8 a 12 horas, pero puede variar según el estudio. Sigue siempre las indicaciones de tu médico o del personal del laboratorio.",
+      "claves": ["ayuno", "ayunar", "ayunas", "comer", "desayunar", "agua", "en ayunas"],
+      "enlaces": [
+        { "texto": "Laboratorio", "url": "/laboratorio.html" }
+      ]
+    },
+    {
+      "id": "orden-laboratorio",
+      "pregunta": "¿Necesito orden médica para hacerme exámenes?",
+      "respuesta": "La mayoría de los exámenes de laboratorio requieren orden médica, aunque hay algunos perfiles básicos que se pueden hacer sin orden. Consulta con nuestro personal para tu caso.",
+      "claves": ["orden", "orden medica", "sin orden", "particular", "remision", "autorizacion"],
+      "enlaces": [
+        { "texto": "Laboratorio", "url": "/laboratorio.html" }
+      ]
+    },
+    {
+      "id": "imagenes-diagnosticas",
+      "pregunta": "¿Dónde me hago rayos X, ecografías o mamografías?",
+      "respuesta": "En Imágenes Diagnósticas, de lunes a viernes de 7:00 a. m. a 6:00 p. m. y sábados de 8:00 a. m. a 12:00 p. m. Debes presentar la orden médica y tu documento de identidad.",
+      "claves": ["rayos x", "radiografia", "rx", "ecografia", "eco", "mamografia", "imagenes", "diagnostico", "radiologia", "placa"],
+      "enlaces": [
+        { "texto": "Imágenes diagnósticas", "url": "/diagnostico.html" }
+      ]
+    },
+    {
+      "id": "historia-clinica",
+      "pregunta": "¿Cómo solicito mi historia clínica?",
+      "respuesta": "Descarga y diligencia el formato que corresponda a tu caso (paciente fallecido, menor de edad o autorización a terceros) y preséntalo en los puntos de atención de consulta externa. La historia clínica es un documento reservado, por eso se pide el formato.",
+      "claves": ["historia", "historia clinica", "copia", "epicrisis", "expediente", "registros medicos", "certificado"],
+      "enlaces": [
+        { "texto": "Formatos de historia clínica", "url": "/historia-clinica.html" }
+      ]
+    },
+    {
+      "id": "pqrs",
+      "boton": "PQRSD",
+      "pregunta": "¿Cómo pongo una queja, reclamo o sugerencia?",
+      "respuesta": "Puedes radicar peticiones, quejas, reclamos, sugerencias y denuncias (PQRSD) en el formulario en línea; recibirás la confirmación en tu correo. También puedes acudir a la Oficina de Atención al Usuario (SIAU) de lunes a viernes o escribir a ventanillaunica@hdsa.gov.co.",
+      "claves": ["queja", "quejas", "reclamo", "reclamos", "sugerencia", "felicitacion", "peticion", "denuncia", "pqrs", "pqrsd", "pqr", "mal servicio", "inconformidad", "siau", "atencion al usuario"],
+      "enlaces": [
+        { "texto": "Radicar PQRSD", "url": "/pqrs.html" }
+      ]
+    },
+    {
+      "id": "ubicacion",
+      "boton": "Ubicación",
+      "pregunta": "¿Dónde queda el hospital?",
+      "respuesta": "Estamos en la Avenida Santander No. 10-50, Roldanillo, Valle del Cauca. La entrada principal es por la Avenida Santander.",
+      "claves": ["donde", "queda", "ubicacion", "direccion", "llegar", "mapa", "como llego", "sede", "roldanillo"],
+      "enlaces": [
+        { "texto": "Abrir en Google Maps", "url": "https://www.google.com/maps?q=Hospital%20Departamental%20San%20Antonio%20Roldanillo", "externo": true }
+      ]
+    },
+    {
+      "id": "contacto",
+      "boton": "Contacto",
+      "pregunta": "¿Cuál es el teléfono del hospital?",
+      "respuesta": "PBX: +57 602 891 2317 (lunes a viernes de 7:00 a. m. a 5:00 p. m.). Para citas, extensión 214. Correo institucional: ventanillaunica@hdsa.gov.co.",
+      "claves": ["telefono", "numero", "llamar", "pbx", "celular", "whatsapp", "correo", "email", "contacto", "comunicarme", "extension"],
+      "enlaces": [
+        { "texto": "Llamar al PBX", "url": "tel:+576028912317" },
+        { "texto": "Escribir un correo", "url": "mailto:ventanillaunica@hdsa.gov.co" },
+        { "texto": "Canales de contacto", "url": "/mecanismos-de-contacto.html" }
+      ]
+    },
+    {
+      "id": "horario-administrativo",
+      "pregunta": "¿Cuál es el horario de las oficinas administrativas?",
+      "respuesta": "La sede administrativa atiende de lunes a viernes de 7:00 a. m. a 5:00 p. m. y los sábados de 8:00 a. m. a 12:00 p. m.",
+      "claves": ["administrativa", "administrativo", "oficina", "oficinas", "facturacion", "gerencia", "tramite"],
+      "enlaces": [
+        { "texto": "Canales de contacto", "url": "/mecanismos-de-contacto.html" }
+      ]
+    },
+    {
+      "id": "consultorio-rosado",
+      "boton": "Consultorio Rosado",
+      "pregunta": "¿Qué es el Consultorio Rosado?",
+      "respuesta": "Es nuestro programa de salud de la mujer, enfocado en la prevención y detección temprana del cáncer de mama. Ofrece tamizaje, mamografías y ecografías, ginecología, planificación familiar, salud sexual y apoyo psicológico, con atención confidencial.",
+      "claves": ["rosado", "rosa", "consultorio rosado", "mujer", "mujeres", "cancer", "mama", "seno", "senos", "ginecologia", "citologia", "planificacion"],
+      "enlaces": [
+        { "texto": "Consultorio Rosado", "url": "/consultorio-rosado.html" },
+        { "texto": "Llamar para cita", "url": "tel:+576028912317" }
+      ]
+    },
+    {
+      "id": "mamografia-edad",
+      "pregunta": "¿A qué edad debo hacerme la mamografía?",
+      "respuesta": "Se recomienda una mamografía anual a partir de los 40 años. Si tienes antecedentes familiares de cáncer de mama, tu médico podría indicarla antes. El autoexamen es útil, pero no reemplaza la mamografía.",
+      "claves": ["mamografia", "edad", "anos", "autoexamen", "bulto", "chequeo"],
+      "enlaces": [
+        { "texto": "Cómo hacer el autoexamen", "url": "/consultorio-rosado.html" }
+      ]
+    },
+    {
+      "id": "hospitalizacion-llevar",
+      "pregunta": "¿Qué debo llevar si me van a hospitalizar?",
+      "respuesta": "Documento de identidad, orden médica, exámenes recientes, los medicamentos que estés tomando, artículos de aseo personal y ropa cómoda.",
+      "claves": ["hospitalizar", "hospitalizacion", "hospitalizado", "internar", "llevar", "llevo", "maleta", "cirugia"],
+      "enlaces": [
+        { "texto": "Hospitalización", "url": "/hospitalizacion.html" }
+      ]
+    },
+    {
+      "id": "hospitalizacion-acompanante",
+      "pregunta": "¿Puedo quedarme acompañando a un paciente hospitalizado?",
+      "respuesta": "En las habitaciones privadas se permite un acompañante mayor de 18 años; el acompañamiento está sujeto a las normas de la unidad.",
+      "claves": ["acompanante", "acompanar", "quedarme", "cuidar", "hospitalizado", "habitacion", "visita", "visitas"],
+      "enlaces": [
+        { "texto": "Hospitalización", "url": "/hospitalizacion.html" }
+      ]
+    },
+    {
+      "id": "partos",
+      "pregunta": "¿Qué debo llevar para el parto?",
+      "respuesta": "Documento de identidad original, historia clínica si la tienes y los resultados de los exámenes prenatales, además de la maleta para la mamá y el bebé. El horario de visitas en sala de partos es de lunes a domingo de 9:00 a. m. a 8:00 p. m.",
+      "claves": ["parto", "partos", "embarazo", "embarazada", "gestante", "bebe", "nacimiento", "dar a luz", "maleta", "llevo", "prenatal", "visita", "visitas"],
+      "enlaces": [
+        { "texto": "Lista completa en Cirugía y Partos", "url": "/partos.html" }
+      ]
+    },
+    {
+      "id": "promocion-prevencion",
+      "pregunta": "¿Qué programas de promoción y prevención tienen?",
+      "respuesta": "Tenemos programas de promoción y prevención para todas las etapas de la vida. Se atiende de lunes a viernes de 8:00 a. m. a 12:00 p. m. y de 2:00 p. m. a 5:00 p. m., y sábados de 8:00 a. m. a 12:00 p. m.",
+      "claves": ["promocion", "prevencion", "pyp", "vacuna", "vacunas", "vacunacion", "control", "crecimiento", "desarrollo", "adulto mayor", "hipertension", "diabetes", "joven"],
+      "enlaces": [
+        { "texto": "Promoción y prevención", "url": "/promocion-prevencion.html" }
+      ]
+    },
+    {
+      "id": "derechos-deberes",
+      "pregunta": "¿Cuáles son mis derechos y deberes como paciente?",
+      "respuesta": "Puedes consultar la carta de derechos y deberes de los pacientes y la carta de trato digno en nuestra página.",
+      "claves": ["derechos", "deberes", "trato digno", "paciente"],
+      "enlaces": [
+        { "texto": "Derechos y deberes", "url": "/derechos-deberes-pacientes.html" }
+      ]
+    },
+    {
+      "id": "directorio",
+      "pregunta": "¿Cómo contacto a un área o funcionario?",
+      "respuesta": "En el directorio institucional encuentras los cargos y correos de cada área del hospital.",
+      "claves": ["directorio", "funcionario", "jefe", "coordinador", "area", "dependencia", "correo de", "gerente"],
+      "enlaces": [
+        { "texto": "Directorio institucional", "url": "/directorio-institucional.html" }
+      ]
+    },
+    {
+      "id": "asociacion-usuarios",
+      "pregunta": "¿Cómo participo en la asociación de usuarios?",
+      "respuesta": "La Asociación de Usuarios representa a los pacientes ante el hospital. Allí encuentras información sobre cómo participar.",
+      "claves": ["asociacion", "usuarios", "participar", "participacion", "veeduria", "comite"],
+      "enlaces": [
+        { "texto": "Asociación de usuarios", "url": "/asociaciones_usuarios.html" },
+        { "texto": "Participa", "url": "/participa.html" }
+      ]
+    }
+  ]
+}

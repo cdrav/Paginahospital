@@ -4,7 +4,7 @@
 <div class="top-bar">
   <div class="container-fluid d-flex align-items-center justify-content-between">
     <a href="https://www.gov.co/" target="_blank" class="d-flex align-items-center text-white text-decoration-none gov-link">
-      <img src="/imagenes/logo gov.webp" alt="Logo de GOV.CO" class="gov-logo" width="135" height="28">
+      <img src="/imagenes/logos/logo-gov.webp" alt="Logo de GOV.CO" class="gov-logo" width="135" height="28">
     </a>
     <div class="d-flex align-items-center gap-2">
       <div id="google_translate_element" hidden></div>
@@ -22,90 +22,67 @@
 <!-- Aviso de cookies: Google Analytics solo se carga si la persona lo acepta (js/consentimiento.js) -->
 <script src="/js/consentimiento.js" defer></script>
 
-<!-- Barra de navegación principal -->
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-  <div class="container-fluid">
-    <div class="nav-top d-flex align-items-center justify-content-between w-100 gap-3">
-      <!-- Logo y nombre del hospital -->
-      <a class="navbar-brand" href="/index.html">
-        <img src="/imagenes/Logo-hospital-200.webp" alt="Hospital Departamental San Antonio" class="hospital-logo" width="200" height="250">
-        <span class="hospital-name fw-bold notranslate" translate="no">
-          <span class="hospital-name-line1">HOSPITAL DEPARTAMENTAL</span>
-          <span class="hospital-name-line2">SAN ANTONIO</span>
-        </span>
-      </a>
+<!-- Barra de navegación principal: una sola franja blanca (logo, menú, lupa y portal).
+     js/cabecera.js marca la página activa y abre/cierra el buscador. -->
+<script src="/js/cabecera.js" defer></script>
+<nav class="navbar navbar-expand-lg sticky-top cabecera" aria-label="Menú principal">
+  <div class="container-fluid cabecera-fila">
+    <!-- Logo y nombre del hospital -->
+    <a class="navbar-brand cabecera-marca" href="/index.html">
+      <img src="/imagenes/logos/logo-hospital-verde.webp" alt="" class="cabecera-logo" width="120" height="150">
+      <span class="cabecera-nombre notranslate" translate="no">
+        <span class="cabecera-nombre-1">Hospital Departamental</span>
+        <span class="cabecera-nombre-2">San Antonio</span>
+      </span>
+    </a>
 
-      <!-- Botón de menú móvil -->
-      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHospital" aria-controls="navbarHospital" aria-expanded="false" aria-label="Menú de navegación">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+    <!-- Botón de menú en celular y tableta -->
+    <button class="navbar-toggler cabecera-menu-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHospital" aria-controls="navbarHospital" aria-expanded="false" aria-label="Abrir menú de navegación">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
 
-      <!-- Contenedor para lema y búsqueda en desktop, alineado horizontalmente -->
-      <div class="d-none d-lg-flex align-items-center gap-4">
-        <!-- Lema del hospital -->
-        <span class="text-white fw-bold fst-italic navbar-lema">SERVIR CON EXCELENCIA</span>
-        
-        <!-- Barra de búsqueda -->
-        <form class="search-form navbar-search-desktop" role="search" action="/buscar.html" method="get">
-          <div class="input-group">
-            <input class="form-control" type="search" placeholder="Buscar..." aria-label="Buscar" name="q" id="search-input">
-            <button class="btn" type="submit">
-              <i class="bi bi-search" aria-hidden="true"></i>
-              <span class="visually-hidden">Buscar</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+    <div class="collapse navbar-collapse" id="navbarHospital">
+      <!-- Buscador dentro del menú (solo celular y tableta) -->
+      <form class="search-form cabecera-buscar-movil d-lg-none" role="search" action="/buscar.html" method="get">
+        <div class="input-group">
+          <input class="form-control" type="search" placeholder="Buscar en el sitio..." aria-label="Buscar en el sitio" name="q">
+          <button class="btn" type="submit" aria-label="Buscar"><i class="bi bi-search" aria-hidden="true"></i></button>
+        </div>
+      </form>
 
-    <!-- Menú de navegación (colapsable) en su propia fila inferior -->
-    <div class="collapse navbar-collapse nav-bottom w-100" id="navbarHospital">
-      <!-- Encabezado del menú móvil -->
-      <div class="d-lg-none navbar-mobile-header">
-        <h2 class="navbar-mobile-title">Menú</h2>
-        <button type="button" class="navbar-close-btn" data-bs-toggle="collapse" data-bs-target="#navbarHospital" aria-label="Cerrar menú">
-          <i class="bi bi-x-lg"></i>
-        </button>
-        <!-- Barra de búsqueda móvil -->
-        <form class="d-lg-none w-100 px-3 mt-3 mb-2" role="search" action="/buscar.html" method="get">
-          <div class="input-group">
-            <input class="form-control" type="search" placeholder="Buscar en el sitio..." aria-label="Buscar" name="q">
-            <button class="btn btn-primary" type="submit" aria-label="Buscar">
-              <i class="bi bi-search" aria-hidden="true"></i>
-            </button>
-          </div>
-        </form>
-      </div>
-      
-      <!-- Elementos del menú -->
-      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+      <!-- Elementos del menú. En la franja van nombres cortos; dentro de cada menú, los nombres
+           completos que piden los lineamientos de MinTIC. -->
+      <ul class="navbar-nav mx-auto">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="/index.html">
-            <i class="bi bi-house-door me-2 d-lg-none"></i>Inicio
-          </a>
+          <a class="nav-link" href="/index.html"><i class="bi bi-house-door d-lg-none" aria-hidden="true"></i>Inicio</a>
         </li>
-        
-        <li class="nav-item">
-          <a class="nav-link" href="/transparencia-acceso-informacion-publica.html">
-            <i class="bi bi-file-earmark-text me-2 d-lg-none"></i>Transparencia y Acceso a la Información
-          </a>
-        </li>
-        
+
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle d-flex justify-content-between align-items-center" href="#" id="navbarDropdownAtencion" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <span><i class="bi bi-heart-pulse me-2 d-lg-none"></i>Atención y Servicios a la Ciudadanía</span>
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownTransparencia" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-file-earmark-text d-lg-none" aria-hidden="true"></i>Transparencia
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdownTransparencia">
+            <li><a class="dropdown-item" href="/transparencia-acceso-informacion-publica.html"><i class="bi bi-file-earmark-text me-2"></i>Transparencia y acceso a la información pública</a></li>
+            <li><a class="dropdown-item" href="/Normatividad.html"><i class="bi bi-journal-text me-2"></i>Normatividad</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownAtencion" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-heart-pulse d-lg-none" aria-hidden="true"></i>Atención y servicios
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdownAtencion">
-            <li><a class="dropdown-item" href="/urgencias.html"><i class="bi bi-ambulance me-2"></i>Urgencias 24/7</a></li>
+            <li><span class="dropdown-header">Atención y servicios a la ciudadanía</span></li>
+            <li><a class="dropdown-item" href="/urgencias.html"><i class="bi bi-activity me-2"></i>Urgencias 24/7</a></li>
             <li><a class="dropdown-item" href="/citasmedicas.html"><i class="bi bi-calendar-check me-2"></i>Citas médicas</a></li>
             <li><a class="dropdown-item" href="/consulta-externa.html"><i class="bi bi-clipboard-pulse me-2"></i>Consulta externa</a></li>
-            <li><a class="dropdown-item" href="/cuidado-oral.html"><i class="bi bi-tooth me-2"></i>Cuidado Oral</a></li>
+            <li><a class="dropdown-item" href="/cuidado-oral.html"><i class="bi bi-emoji-smile me-2"></i>Cuidado Oral</a></li>
             <li><a class="dropdown-item" href="/diagnostico.html"><i class="bi bi-clipboard2-pulse me-2"></i>Diagnóstico</a></li>
             <li><a class="dropdown-item" href="/hospitalizacion.html"><i class="bi bi-hospital me-2"></i>Hospitalización</a></li>
             <li><a class="dropdown-item" href="/laboratorio.html"><i class="bi bi-droplet me-2"></i>Laboratorio</a></li>
-            <li><a class="dropdown-item" href="/partos.html"><i class="bi bi-gender-female me-2"></i>Partos</a></li>
+            <li><a class="dropdown-item" href="/partos.html"><i class="bi bi-gender-female me-2"></i>Cirugía y Partos</a></li>
             <li><a class="dropdown-item" href="/promocion-prevencion.html"><i class="bi bi-shield-plus me-2"></i>Promoción y Prevención</a></li>
-            <li><a class="dropdown-item" href="/consultorio-rosado.html"><i class="bi bi-ribbon me-2"></i>Consultorio Rosado</a></li>
+            <li><a class="dropdown-item" href="/consultorio-rosado.html"><i class="bi bi-heart me-2"></i>Consultorio Rosado</a></li>
             <li><a class="dropdown-item" href="/consultorio-rosa.html"><i class="bi bi-heart-pulse me-2"></i>Consultorio Rosa</a></li>
             <li><a class="dropdown-item" href="/derechos-deberes-pacientes.html"><i class="bi bi-journal-text me-2"></i>Derechos y Deberes de los Pacientes</a></li>
             <li><a class="dropdown-item" href="/historia-clinica.html"><i class="bi bi-file-earmark-medical me-2"></i>Solicitud de Historia Clínica</a></li>
@@ -116,44 +93,52 @@
         </li>
         
         <li class="nav-item">
-          <a class="nav-link" href="/participa.html">
-            <i class="bi bi-people me-2 d-lg-none"></i>Participa
-          </a>
+          <a class="nav-link" href="/participa.html"><i class="bi bi-people d-lg-none" aria-hidden="true"></i>Participa</a>
         </li>
-        
+
         <li class="nav-item">
-          <a class="nav-link" href="/Normatividad.html">
-            <i class="bi bi-journal-text me-2 d-lg-none"></i>Normatividad
-          </a>
+          <a class="nav-link" href="/noticias.html"><i class="bi bi-newspaper d-lg-none" aria-hidden="true"></i>Noticias</a>
+        </li>
+
+        <li class="nav-item d-lg-none">
+          <a class="nav-link" href="/login-institucional.html"><i class="bi bi-person-lock" aria-hidden="true"></i>Portal Institucional (funcionarios)</a>
         </li>
       </ul>
-      
-      <!-- Información de contacto en móviles -->
-      <div class="d-lg-none mt-auto p-3 border-top">
-        <h3 class="h5 titulo-800 text-uppercase text-muted mb-3">Contacto</h3>
-        <ul class="list-unstyled mb-0">
-          <li class="mb-2">
-            <a href="tel:+576028912317" class="text-decoration-none text-dark">
-              <i class="bi bi-telephone me-2"></i>PBX: 602 891 2317
-            </a>
-          </li>
-          <li class="mb-2">
-            <a href="mailto:ventanillaunica@hdsa.gov.co" class="text-decoration-none text-dark">
-              <i class="bi bi-envelope me-2"></i>ventanillaunica@hdsa.gov.co
-            </a>
-          </li>
-          <li class="mb-2">
-            <a href="https://wa.me/573001234567" target="_blank" class="text-decoration-none text-dark">
-              <i class="bi bi-whatsapp me-2"></i>WhatsApp
-            </a>
-          </li>
-        </ul>
+
+      <!-- Contacto (solo celular y tableta) -->
+      <div class="cabecera-contacto d-lg-none">
+        <a href="tel:+576028912317"><i class="bi bi-telephone" aria-hidden="true"></i>602 891 2317</a>
+        <a href="mailto:ventanillaunica@hdsa.gov.co"><i class="bi bi-envelope" aria-hidden="true"></i>ventanillaunica@hdsa.gov.co</a>
       </div>
     </div>
+
+    <!-- Lupa y Portal Institucional (escritorio) -->
+    <div class="cabecera-acciones d-none d-lg-flex">
+      <button type="button" class="cabecera-icono cabecera-lupa" aria-controls="cabecera-busqueda" aria-expanded="false" aria-label="Abrir el buscador">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+      <a class="cabecera-icono" href="/login-institucional.html" title="Portal Institucional (funcionarios)" aria-label="Portal Institucional (funcionarios)">
+        <i class="bi bi-person-lock" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Buscador de escritorio: se despliega bajo la franja al tocar la lupa -->
+  <div class="cabecera-busqueda" id="cabecera-busqueda" hidden>
+    <form class="search-form" role="search" action="/buscar.html" method="get">
+      <div class="input-group">
+        <input class="form-control" type="search" placeholder="¿Qué estás buscando? Ej.: citas, resultados, PQRSD" aria-label="Buscar en el sitio" name="q" id="search-input">
+        <button class="btn" type="submit"><i class="bi bi-search me-1" aria-hidden="true"></i>Buscar</button>
+      </div>
+    </form>
   </div>
 </nav>
 
-<!-- Botones de Accesibilidad (globales) -->
+<!-- Botones de Accesibilidad (globales): la barra queda plegada detrás de un botón redondo
+     (acc-abrir) en la esquina inferior derecha para no tapar el contenido. -->
+<button type="button" class="acc-abrir" aria-controls="accessibility-toolbar" aria-expanded="false" aria-label="Abrir herramientas de accesibilidad">
+  <i class="bi bi-universal-access" aria-hidden="true"></i>
+</button>
 <div class="accessibility-buttons-container" role="toolbar" aria-label="Herramientas de accesibilidad" id="accessibility-toolbar">
   <button class="btn btn-outline-primary rounded-circle" title="Aumentar texto" aria-label="Aumentar tamaño de texto" data-action="increase-text" type="button">
     <i class="bi bi-zoom-in"></i>

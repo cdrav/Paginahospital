@@ -1,104 +1,72 @@
-<!-- Footer Partial -->
-<footer>
-  <!-- Tarjeta institucional-->
-  <div class="container mb-5 footer-institutional-card-container">
-    <div class="card shadow-lg border-0 mx-auto footer-institutional-card">
-      <div class="card-body py-5 px-3 px-md-5">
-        <div class="row align-items-center">
-          <div class="col-md-7">
-            <h2 class="card-title fw-bold mb-3 footer-titulo">Hospital Departamental San Antonio</h2>
-            <p class="mb-4 text-muted fs-1-15rem">SERVIR CON EXCELENCIA</p>
-            <ul class="list-unstyled mb-0 text-start fs-1-08rem">
-              <li class="mb-2"><i class="bi bi-geo-alt-fill me-2 text-primary fs-5"></i><strong>Dirección:</strong> Avenida Santander No. 10 -50, Roldanillo, Valle del Cauca</li>
-              <li class="mb-2"><i class="bi bi-envelope-fill me-2 text-primary fs-5"></i><strong>Email:</strong> <a href="mailto:ventanillaunica@hdsa.gov.co" class="text-decoration-none text-dark">ventanillaunica@hdsa.gov.co</a></li>
-              <li class="mb-2">
-                <div class="d-flex align-items-start">
-                  <i class="bi bi-envelope-exclamation-fill me-2 text-primary fs-5"></i>
-                  <div>
-                    <div class="fw-bold text-dark">Notificaciones Judiciales</div>
-                    <a href="mailto:notificacionesjudiciales@hospitalroldanillo.gov.co" class="text-decoration-none text-dark">
-                      <i class="bi bi-envelope me-1"></i>notificacionesjudiciales@hospitalroldanillo.gov.co
-                    </a>
-                    <div class="small text-muted mt-1">Canal exclusivo para notificaciones judiciales</div>
-                  </div>
-                </div>
-              </li>
-              <li class="mb-2"><i class="bi bi-telephone-fill me-2 text-primary fs-5"></i><strong>PBX:</strong> +57 602 891 2317</li>
-              <li class="mb-2"><i class="bi bi-clock-fill me-2 text-primary fs-5"></i><strong>Horario:</strong> Lunes a Viernes 7:00 a.m. - 5:00 p.m.</li>
-              <li class="mb-2"><i class="bi bi-clock-fill me-2 text-primary fs-5"></i><strong>Sábados:</strong> 8:00 a.m. - 12:00 p.m.</li>
-              <li class="mb-2"><i class="bi bi-clock-fill me-2 text-primary fs-5"></i><strong>Domingos y Festivos:</strong> Solo Urgencias 24/7</li>
-              <li><i class="bi bi-globe2 me-2 text-primary fs-5"></i><strong>Web:</strong> <a href="https://hdsa.gov.co/" class="text-decoration-none" target="_blank">hdsa.gov.co</a></li>
-              <li class="mt-3"><a href="/estadisticas.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-graph-up me-1"></i> Ver estadísticas del sitio</a></li>
-            </ul>
-          </div>
-          <div class="col-md-5 d-flex flex-column align-items-center justify-content-center mt-4 mt-md-0">
-            <div class="d-flex flex-wrap justify-content-center gap-3 w-100">
-              <a href="/mapa-del-sitio.html" class="btn btn-outline-primary btn-lg rounded-pill fw-bold quicklink-btn btn-mapa">
-                <i class="bi bi-diagram-3 me-2"></i>Mapa del Sitio
-              </a>
-              <a href="/Politicas.html" class="btn btn-outline-primary btn-lg rounded-pill fw-bold quicklink-btn btn-politicas">
-                <i class="bi bi-shield-check me-2"></i>Políticas
-              </a>
-              <a href="/mecanismos-de-contacto.html" class="btn btn-outline-primary btn-lg rounded-pill fw-bold quicklink-btn btn-contacto">
-                <i class="bi bi-telephone me-2"></i>Mecanismos de Contacto
-              </a>
-              <a href="/estadisticas.html" class="btn btn-outline-primary btn-lg rounded-pill fw-bold quicklink-btn btn-estadisticas">
-                <i class="bi bi-graph-up me-2"></i>Estadísticas
-              </a>
-              <a href="https://pallas.dongee.com:2096/" class="btn btn-outline-primary btn-lg rounded-pill fw-bold quicklink-btn btn-email" target="_blank">
-                <i class="bi bi-envelope-check me-2"></i>Correo Institucional - WebMail
-              </a>
+<!-- Footer Partial: pie institucional compacto. Conserva la información que piden los
+     lineamientos de MinTIC (Resolución 1519 de 2020): nombre, dirección, horario, teléfono,
+     correo institucional y de notificaciones judiciales, redes sociales, mapa del sitio,
+     políticas y, al final, la franja GOV.CO. -->
+<footer class="pie">
+  <div class="pie-contenido">
+    <div class="container">
+      <div class="pie-columnas">
+        <!-- Entidad y redes -->
+        <div>
+          <div class="pie-marca">
+            <img src="/imagenes/logos/logo-hospital-200.webp" alt="" width="200" height="250" loading="lazy" decoding="async">
+            <div>
+              <h2 class="pie-nombre">Hospital Departamental San Antonio <span>Roldanillo E.S.E.</span></h2>
+              <p class="pie-lema">Servir con excelencia</p>
             </div>
           </div>
+          <p class="pie-dato"><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Avenida Santander No. 10-50, Roldanillo, Valle del Cauca</span></p>
+          <div class="pie-redes">
+            <a href="https://www.facebook.com/hdsaroldanillo/?locale=es_LA" target="_blank" rel="noopener noreferrer" aria-label="Facebook (abre en una pestaña nueva)"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/hdsaroldanillo/?hl=es" target="_blank" rel="noopener noreferrer" aria-label="Instagram (abre en una pestaña nueva)"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.youtube.com/@HDSARoldanillo" target="_blank" rel="noopener noreferrer" aria-label="YouTube (abre en una pestaña nueva)"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+          </div>
         </div>
+
+        <!-- Contacto -->
+        <div>
+          <h2 class="pie-titulo">Contacto</h2>
+          <p class="pie-dato"><i class="bi bi-telephone" aria-hidden="true"></i><span>PBX <a href="tel:+576028912317">+57 602 891 2317</a></span></p>
+          <p class="pie-dato"><i class="bi bi-envelope" aria-hidden="true"></i><span><a href="mailto:ventanillaunica@hdsa.gov.co">ventanillaunica@hdsa.gov.co</a></span></p>
+          <p class="pie-dato"><i class="bi bi-envelope-exclamation" aria-hidden="true"></i><span>Notificaciones judiciales (canal exclusivo):<br><a href="mailto:notificacionesjudiciales@hospitalroldanillo.gov.co">notificacionesjudiciales@<wbr>hospitalroldanillo.gov.co</a></span></p>
+        </div>
+
+        <!-- Horario -->
+        <div>
+          <h2 class="pie-titulo">Horario de atención</h2>
+          <dl class="pie-horario">
+            <dt>Lunes a viernes</dt><dd>7:00 a.m. – 5:00 p.m.</dd>
+            <dt>Sábados</dt><dd>8:00 a.m. – 12:00 p.m.</dd>
+            <dt>Urgencias</dt><dd>24 horas, todos los días</dd>
+          </dl>
+        </div>
+
+        <!-- Enlaces -->
+        <div>
+          <h2 class="pie-titulo">Enlaces</h2>
+          <ul class="pie-enlaces list-unstyled">
+            <li><a href="/mapa-del-sitio.html">Mapa del sitio</a></li>
+            <li><a href="/Politicas.html">Políticas y términos de uso</a></li>
+            <li><a href="/mecanismos-de-contacto.html">Mecanismos de contacto</a></li>
+            <li><a href="/pqrs.html">PQRSD</a></li>
+            <li><a href="/estadisticas.html">Estadísticas del sitio</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Derechos y cookies -->
+      <div class="pie-legal">
+        <span>&copy; 2026 Hospital Departamental San Antonio Roldanillo E.S.E. Todos los derechos reservados.</span>
+        <button type="button" class="enlace-preferencias-cookies" data-preferencias-cookies>Preferencias de cookies</button>
       </div>
     </div>
   </div>
-<!-- ========== SECCIÓN DE REDES SOCIALES ========== -->
-<div class="container text-center py-4">
-  <h2 class="h6 titulo-como-texto text-uppercase fw-bold mb-3">Síguenos en nuestras redes</h2>
-  <div class="d-flex justify-content-center gap-3">
-    <a href="https://www.facebook.com/hdsaroldanillo/?locale=es_LA" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-lg rounded-circle" aria-label="Facebook">
-      <i class="bi bi-facebook"></i>
-    </a>
-    <a href="https://www.instagram.com/hdsaroldanillo/?hl=es" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-lg rounded-circle" aria-label="Instagram">
-      <i class="bi bi-instagram"></i>
-    </a>
-    <a href="https://www.youtube.com/@HDSARoldanillo" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-lg rounded-circle" aria-label="YouTube">
-      <i class="bi bi-youtube"></i>
-    </a>
-  </div>
-</div>
 
-<!-- NÚMERO DE CONTACTO -->
-<div class="container text-center pb-4">
-    <p class="mb-0">
-        <i class="bi bi-telephone-fill me-2"></i>
-        <strong>Contáctanos:</strong> +57 602 891 2317
-    </p>
-</div>
-
-
-<!-- BARRA INSTITUCIONAL FINAL CON LOGOS COL Y GOV -->
+  <!-- Franja GOV.CO final (obligatoria): logos de Colombia y GOV.CO -->
   <div class="gov-final-bar">
-    <div class="container-fluid d-flex flex-wrap align-items-center justify-content-center justify-content-md-start py-2 py-md-0 min-h-48">
-      <a href="https://colombia.co/" target="_blank" class="d-flex align-items-center text-white text-decoration-none me-0 me-md-4 mb-2 mb-md-0 fs-1-25rem">
-        <img class="gov-final-logo" src="/imagenes/logo-col-96.webp" alt="Logo Colombia.co" width="96" height="94">
-        <span class="fw-bold ls-1px"></span>
-      </a>
-      <a href="https://www.gov.co/" target="_blank" class="d-flex align-items-center text-white text-decoration-none fs-1-25rem">
-        <img class="gov-final-logo" src="/imagenes/logo_gov.webp" alt="Logo GOV.CO" width="135" height="28">
-        <span class="fw-bold ls-1px"></span>
-      </a>
-    </div>
-  </div>
-  
-  <!-- Barra legal de copyright -->
-  <div class="copyright-bar bg-dark text-white py-3">
-    <div class="text-center small copyright-texto">
-      <strong>&copy; 2026 Todos los Derechos Reservados - Hospital Departamental San Antonio Roldanillo E. S. E.</strong>
-      <span class="mx-2" aria-hidden="true">·</span>
-      <button type="button" class="enlace-preferencias-cookies" data-preferencias-cookies>Preferencias de cookies</button>
+    <div class="container">
+      <a href="https://colombia.co/" target="_blank" rel="noopener"><img class="gov-final-logo" src="/imagenes/logos/logo-col-96.webp" alt="Colombia.co (abre en una pestaña nueva)" width="96" height="94" loading="lazy" decoding="async"></a>
+      <a href="https://www.gov.co/" target="_blank" rel="noopener"><img class="gov-final-logo" src="/imagenes/logos/logo-gov.webp" alt="GOV.CO (abre en una pestaña nueva)" width="135" height="28" loading="lazy" decoding="async"></a>
     </div>
   </div>
 </footer>

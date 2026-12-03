@@ -27,8 +27,19 @@
       playButton.className = 'play-button';
       video.appendChild(playButton);
 
+      // Que también se pueda activar con el teclado (Enter o espacio), no solo con el mouse
+      video.setAttribute('role', 'button');
+      video.setAttribute('tabindex', '0');
+      video.setAttribute('aria-label', video.title || 'Reproducir video');
+      video.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+      });
+
       // Add click listener
       video.addEventListener('click', function() {
+        this.removeAttribute('role');
+        this.removeAttribute('tabindex');
+        this.removeAttribute('aria-label');
         const iframe = document.createElement('iframe');
         iframe.setAttribute('src', `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`);
         iframe.setAttribute('frameborder', '0');

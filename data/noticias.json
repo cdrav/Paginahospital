@@ -1,5 +1,92 @@
 [
   {
+    "id": "luis-carlos-sarmiento-reconstruccion-hospital",
+    "fecha": "2026-12-01",
+    "categoria": "comunicado",
+    "etiqueta": "Reconstrucción",
+    "inicio": true,
+    "destacada": true,
+    "titulo": "Luis Carlos Sarmiento se vincula a la reconstrucción del Hospital San Antonio de Roldanillo",
+    "resumen": "El empresario Luis Carlos Sarmiento Angulo se suma a la reconstrucción de nuestro hospital. Lee la noticia completa en nuestra página de Facebook.",
+    "imagen": "/imagenes/noticias/Luis-carlos-sarmiento/luis-carlos-sarmiento-foto.webp",
+    "leerCompleta": "https://www.facebook.com/photo/?fbid=1701925505277985&set=a.482262543910960",
+    "detalle": {
+      "imagenes": [
+        "/imagenes/noticias/Luis-carlos-sarmiento/luis-carlos-sarmiento.webp"
+      ],
+      "texto": "<p class=\"lead\">Luis Carlos Sarmiento se vincula a la reconstrucción del Hospital San Antonio de Roldanillo.</p><p class=\"mb-0\">Lee la publicación completa en nuestra página de Facebook.</p>"
+    },
+    "enlaces": [
+      {
+        "texto": "Leer la noticia completa en Facebook",
+        "url": "https://www.facebook.com/photo/?fbid=1701925505277985&set=a.482262543910960",
+        "icono": "bi-facebook"
+      }
+    ]
+  },
+  {
+    "id": "visita-presidencial-inversion-infraestructura",
+    "fecha": "2026-11-11",
+    "categoria": "evento",
+    "etiqueta": "Visita presidencial",
+    "inicio": true,
+    "destacada": true,
+    "titulo": "Visita presidencial a Roldanillo: $11.656 millones para la infraestructura de nuestro hospital",
+    "resumen": "Durante la visita del Presidente de la República a Roldanillo, el Hospital Departamental San Antonio recibió $11.656.471.169 para inversión en infraestructura.",
+    "imagen": "/imagenes/noticias/visita-presidencial/visita-1.webp",
+    "galeria": [
+      "/imagenes/noticias/visita-presidencial/visita-1.webp",
+      "/imagenes/noticias/visita-presidencial/visita-2.webp",
+      "/imagenes/noticias/visita-presidencial/visita-3.webp",
+      "/imagenes/noticias/visita-presidencial/visita-4.webp",
+      "/imagenes/noticias/visita-presidencial/visita-5.webp",
+      "/imagenes/noticias/visita-presidencial/visita-6.webp",
+      "/imagenes/noticias/visita-presidencial/visita-7.webp",
+      "/imagenes/noticias/visita-presidencial/visita-8.webp"
+    ],
+    "detalle": {
+      "texto": "<p class=\"lead\">Un día histórico para nuestro hospital y para Roldanillo.</p><p>Durante la visita del Presidente de la República a nuestro municipio, la E.S.E. Hospital Departamental San Antonio de Roldanillo recibió <strong>$11.656.471.169</strong> destinados a la <strong>inversión en infraestructura</strong>.</p><p>Estos recursos nos permitirán seguir fortaleciendo nuestras instalaciones para brindar una atención más segura, digna y de calidad a los usuarios de Roldanillo y de la región.</p><p>Nuestro talento humano acompañó este momento, que reconoce el compromiso de todo el equipo, en especial después de la emergencia por el sismo.</p><p class=\"fw-bold mb-0\">Hospital Departamental San Antonio de Roldanillo: comprometidos con el cuidado de la vida, la salud y el bienestar de nuestra comunidad.</p>"
+    },
+    "enlaces": [
+      {
+        "texto": "Ver publicación en Facebook",
+        "url": "https://www.facebook.com/share/p/19vTh9qcb9/",
+        "icono": "bi-facebook"
+      },
+      {
+        "texto": "Ver video",
+        "url": "https://www.facebook.com/share/v/1KuGHuLyLs/",
+        "icono": "bi-play-btn-fill"
+      },
+      {
+        "texto": "Más fotos en Facebook",
+        "url": "https://www.facebook.com/share/p/1QahEbZ4Ws/",
+        "icono": "bi-images"
+      }
+    ]
+  },
+  {
+    "id": "puesto-salud-el-rey-reabre",
+    "fecha": "2026-11-20",
+    "categoria": "comunicado",
+    "etiqueta": "Puesto de Salud El Rey",
+    "inicio": true,
+    "destacada": true,
+    "titulo": "¡El Puesto de Salud El Rey abre nuevamente sus puertas!",
+    "resumen": "Recuperado tras los daños del terremoto gracias a la fundación All Hands & Hearts, ya funciona con normalidad. Agenda tu cita de medicina general con la enfermera Melva.",
+    "imagen": "/imagenes/noticias/puesto-salud-el-rey/puesto-el-rey.webp",
+    "detalle": {
+      "texto": "<p class=\"lead\">🏥💚 ¡El Puesto de Salud El Rey abre nuevamente sus puertas para nuestra comunidad!</p><p>Después de permanecer cerrado por los daños ocasionados por el terremoto, hoy compartimos una noticia que nos llena de alegría y esperanza: gracias al trabajo de la fundación <strong>All Hands &amp; Hearts</strong>, este espacio fue recuperado y ya se encuentra en funcionamiento normal.</p><p>🤝 Detrás de esta obra hay cientos de manos y corazones que hicieron posible volver a ponerlo al servicio de nuestra gente. Agradecemos profundamente a la fundación, a su equipo de voluntariado y a quienes, desde otros países, realizan donaciones para ayudar a las comunidades a recuperarse tras una catástrofe. Su solidaridad se transforma en obras, atención y esperanza para nuestras familias.</p><p>📲 Ya puedes contactar a nuestra enfermera Melva para agendar tu cita de <strong>medicina general</strong> en el puesto de salud del barrio El Rey.</p><p>🦷 ¡Y seguimos avanzando! En los próximos días pondremos en marcha el servicio de <strong>consulta de odontología</strong>, para acercar más servicios a nuestra comunidad. Pronto compartiremos la información sobre su inicio.</p><p class=\"mb-0\">🎥 En el reel te mostramos la entrega oficial de la obra y cómo la unión de esfuerzos hizo posible esta recuperación. Comparte esta buena noticia para que más vecinos sepan que su puesto de salud está nuevamente a su servicio.</p>"
+    },
+    "enlaces": [
+      {
+        "texto": "Ver el reel en Instagram",
+        "url": "https://www.instagram.com/reel/Df9ntSgBWEb/",
+        "icono": "bi-instagram"
+      }
+    ]
+  },
+  {
     "id": "consulta-resultados-laboratorio",
     "fecha": "2026-10-28",
     "categoria": "comunicado",
@@ -7,7 +94,7 @@
     "inicio": true,
     "titulo": "Ya puedes consultar de nuevo tus resultados de laboratorio",
     "resumen": "El servicio de consulta de resultados de exámenes de laboratorio en línea está disponible nuevamente. Ingresa y consúltalos desde tu celular o computador.",
-    "imagen": "/imagenes/laboratorio-servicios.webp",
+    "imagen": "/imagenes/servicios/laboratorio.webp",
     "enlaces": [
       {
         "texto": "Consultar resultados",
@@ -22,21 +109,36 @@
     "categoria": "evento",
     "etiqueta": "Atención Humanizada",
     "inicio": true,
-    "destacada": true,
     "titulo": "Cuidar a quienes cuidan también es parte de nuestra atención humanizada",
     "resumen": "Espacios de capacitación y sensibilización para nuestro talento humano, con el Comité de Bienestar Social y el Equipo Psicosocial, para cuidar la salud mental después del terremoto.",
-    "imagen": "/imagenes/imagenes-index-noticias/noticias-index/Bienestar Social y el Equipo Psicosocial.webp",
+    "imagen": "/imagenes/noticias/bienestar-social/Bienestar Social y el Equipo Psicosocial.webp",
     "galeria": [
-      "/imagenes/imagenes-index-noticias/noticias-index/Bienestar Social y el Equipo Psicosocial.webp",
-      "/imagenes/imagenes-index-noticias/noticias-index/Bienestar Social y el Equipo Psicosocial2.webp",
-      "/imagenes/imagenes-index-noticias/noticias-index/Bienestar Social y el Equipo Psicosocial3.webp",
-      "/imagenes/imagenes-index-noticias/noticias-index/Bienestar Social y el Equipo Psicosocial4.webp",
-      "/imagenes/imagenes-index-noticias/noticias-index/Bienestar Social y el Equipo Psicosocial5.webp",
-      "/imagenes/imagenes-index-noticias/noticias-index/Bienestar Social y el Equipo Psicosocial6.webp",
-      "/imagenes/imagenes-index-noticias/noticias-index/Bienestar Social y el Equipo Psicosocial7.webp"
+      "/imagenes/noticias/bienestar-social/Bienestar Social y el Equipo Psicosocial.webp",
+      "/imagenes/noticias/bienestar-social/Bienestar Social y el Equipo Psicosocial2.webp",
+      "/imagenes/noticias/bienestar-social/Bienestar Social y el Equipo Psicosocial3.webp",
+      "/imagenes/noticias/bienestar-social/Bienestar Social y el Equipo Psicosocial4.webp",
+      "/imagenes/noticias/bienestar-social/Bienestar Social y el Equipo Psicosocial5.webp",
+      "/imagenes/noticias/bienestar-social/Bienestar Social y el Equipo Psicosocial6.webp",
+      "/imagenes/noticias/bienestar-social/Bienestar Social y el Equipo Psicosocial7.webp"
     ],
     "detalle": {
       "texto": "<p class=\"lead\">💚 Cuidar a quienes cuidan también es parte de nuestra atención humanizada.</p><p>En el Hospital Departamental San Antonio de Roldanillo continuamos fortaleciendo la atención humanizada a través de espacios de capacitación y sensibilización dirigidos a nuestro talento humano, desarrollados en articulación con el Comité de Bienestar Social y el Equipo Psicosocial.</p><p>🤝 Estos encuentros buscan promover la expresión de emociones, el reconocimiento de nuestras reacciones y el cuidado de la salud mental, especialmente después de la experiencia vivida con el terremoto.</p><p>Reconocemos que sentir miedo, tristeza o incertidumbre ante una situación tan difícil es una respuesta humana. Las dificultades para dormir, el nerviosismo, el llanto o recordar constantemente lo ocurrido pueden presentarse después de un evento traumático. Por eso, hablar de lo que sentimos, buscar apoyo y practicar ejercicios de respiración son herramientas que pueden ayudarnos a recuperar la calma y el bienestar emocional.</p><p>💚 Recordemos que no tenemos que afrontar estas emociones solos. Cuando el malestar es intenso o persiste, buscar ayuda profesional es fundamental.</p><p>Seguimos trabajando por una atención más humana, empática e integral, reconociendo que el bienestar emocional de nuestro talento humano también es esencial para brindar una atención cálida y de calidad a nuestros usuarios.</p><p class=\"fw-bold mb-0\">Hospital Departamental San Antonio de Roldanillo: comprometidos con el cuidado de la vida, la salud y el bienestar de nuestra comunidad.</p>"
+    }
+  },
+  {
+    "id": "testimonio-comunidad-sismo",
+    "fecha": "2026-09-23",
+    "categoria": "comunicado",
+    "etiqueta": "Emergencia por el sismo",
+    "titulo": "Las palabras de nuestra comunidad nos llenan de gratitud",
+    "resumen": "Una familia que necesitó atención para su hijo encontró en nuestro hospital una respuesta oportuna y humana. Urgencias, hospitalización, cirugía, partos, consulta externa, laboratorio e imágenes funcionan con normalidad.",
+    "imagen": "/imagenes/noticias/destacada/noticia.webp",
+    "imagenCompleta": true,
+    "detalle": {
+      "imagenes": [
+        "/imagenes/noticias/destacada/noticia.webp"
+      ],
+      "texto": "<p class=\"lead\">Las palabras de nuestra comunidad nos llenan de gratitud.</p><p>Hoy queremos compartir con ustedes este hermoso testimonio de una familia que necesitó atención para su hijo y encontró en nuestro Hospital una respuesta oportuna y humana. 🙏🏻</p><p class=\"fw-bold mb-2\">🏥 Servicios funcionando con normalidad:</p><p>✅ Urgencias &nbsp; ✅ Observación &nbsp; ✅ Hospitalización &nbsp; ✅ Cirugía &nbsp; ✅ Partos<br>✅ Consulta Externa &nbsp; ✅ Laboratorio Clínico &nbsp; ✅ Rayos X &nbsp; ✅ Ecografías &nbsp; ✅ Mamografías</p><p class=\"mb-0\">En medio de las dificultades, seguimos adelante con compromiso, vocación y amor por nuestra comunidad. 💚</p>"
     }
   },
   {
@@ -50,20 +152,67 @@
     "enlaces": [
       {
         "texto": "Ver convocatoria",
-        "url": "/imagenes/imagenes-index-noticias/convocatorias/subdireccion/CONVOCATORIA.pdf",
+        "url": "/imagenes/noticias/convocatorias/subdireccion/CONVOCATORIA.pdf",
         "icono": "bi-file-earmark-pdf"
       },
       {
         "texto": "Postulación Rodrigo Tujillo",
-        "url": "/imagenes/imagenes-index-noticias/convocatorias/subdireccion/POSTULACION RODRIGO ANDRES TUJILLO.pdf",
+        "url": "/imagenes/noticias/convocatorias/subdireccion/POSTULACION RODRIGO ANDRES TUJILLO.pdf",
         "icono": "bi-person"
       },
       {
         "texto": "Postulación Yeimi Espinosa",
-        "url": "/imagenes/imagenes-index-noticias/convocatorias/subdireccion/POSTULACION YEIMI CAROLINA  ESPINOSA SANDOVAL.pdf",
+        "url": "/imagenes/noticias/convocatorias/subdireccion/POSTULACION YEIMI CAROLINA  ESPINOSA SANDOVAL.pdf",
         "icono": "bi-person"
       }
     ]
+  },
+  {
+    "id": "servicios-emergencia-sismo",
+    "fecha": "2026-09-04",
+    "categoria": "comunicado",
+    "etiqueta": "Emergencia por el sismo",
+    "inicio": true,
+    "titulo": "Así seguimos atendiendo durante la emergencia por el sismo",
+    "resumen": "Especialidades, laboratorio clínico, controles en Los Llanitos, odontología itinerante, jornada de vacunación y la línea de la central de citas.",
+    "imagen": "/imagenes/noticias/actualizaciones/citas.webp",
+    "imagenCompleta": true,
+    "galeria": [
+      "/imagenes/noticias/actualizaciones/especialidades.webp",
+      "/imagenes/noticias/actualizaciones/laboratorio.webp",
+      "/imagenes/noticias/actualizaciones/llanitos.webp",
+      "/imagenes/noticias/actualizaciones/odontologia.webp",
+      "/imagenes/noticias/actualizaciones/vacunacion.webp",
+      "/imagenes/noticias/actualizaciones/citas.webp"
+    ],
+    "enlaces": [
+      {
+        "texto": "Llamar a la central de citas",
+        "url": "tel:+576028912317",
+        "icono": "bi-telephone-fill"
+      }
+    ],
+    "detalle": {
+      "texto": "<p>Tras el sismo en Roldanillo, el Hospital Departamental San Antonio continúa atendiendo a la comunidad:</p><ul><li><strong>Especialidades:</strong> consultas disponibles en el hospital.</li><li><strong>Laboratorio clínico:</strong> disponible para exámenes.</li><li><strong>Puesto de Salud Los Llanitos:</strong> controles prenatales y de crecimiento y desarrollo, para madres gestantes y lactantes, en los horarios habituales.</li><li><strong>Odontología itinerante:</strong> Puesto de Salud El Palmar Guayabal y Puesto de Salud Los Llanitos, de 8:30 a.m. a 3:00 p.m.</li><li><strong>Jornada de vacunación:</strong> afuera de la entrada principal del hospital, de lunes a sábado, de 8:00 a.m. a 11:00 a.m., para niños, gestantes y población adulta.</li><li><strong>Central de citas:</strong> <a href=\"tel:+576028912317\">602 891 2317, extensión 214</a>.</li></ul>"
+    }
+  },
+  {
+    "id": "donaciones-sismo",
+    "fecha": "2026-09-04",
+    "categoria": "comunicado",
+    "etiqueta": "Emergencia por el sismo",
+    "inicio": true,
+    "titulo": "¡Gracias por su solidaridad! Así puede seguir apoyando al hospital",
+    "resumen": "Ya no necesitamos plásticos ni lonas. Seguimos requiriendo insumos hospitalarios, elementos de limpieza y suministros médicos, y está habilitada una cuenta para donaciones.",
+    "imagen": "/imagenes/noticias/actualizaciones/cuenta-de-ahorros.webp",
+    "imagenCompleta": true,
+    "galeria": [
+      "/imagenes/noticias/actualizaciones/doncacion.webp",
+      "/imagenes/noticias/actualizaciones/cuenta-de-ahorros.webp"
+    ],
+    "detalle": {
+      "texto": "<p>¡Gracias por su solidaridad! Ya no necesitamos plásticos ni lonas. Seguimos requiriendo <strong>insumos hospitalarios, elementos de limpieza y suministros médicos</strong>.</p><p class=\"fw-bold mb-2\">Cuenta habilitada para donaciones:</p><ul class=\"mb-0\"><li>Banco <strong>Davivienda</strong></li><li>Cuenta corriente <strong>012569999910</strong></li><li>A nombre de Hospital Departamental San Antonio Roldanillo</li><li>NIT 891900343-6</li><li>Llave Bre-B <strong>@8919003436</strong></li></ul>"
+    }
   },
   {
     "id": "representante-sector-cientifico",
@@ -75,7 +224,7 @@
     "enlaces": [
       {
         "texto": "Ver documento",
-        "url": "/imagenes/imagenes-index-noticias/convocatorias/convocatoria.pdf",
+        "url": "/imagenes/noticias/convocatorias/convocatoria.pdf",
         "icono": "bi-file-earmark-pdf"
       }
     ]
@@ -87,10 +236,10 @@
     "etiqueta": "Listado Oficial",
     "titulo": "Elección del Representante de los Usuarios 2026-2028",
     "resumen": "Presentamos el listado oficial de los usuarios inscritos para participar en la elección ante la Junta Directiva.",
-    "imagen": "/imagenes/imagenes-index-noticias/convocatorias/asociacion-de-usuarios.webp",
+    "imagen": "/imagenes/noticias/convocatorias/asociacion-de-usuarios.webp",
     "detalle": {
       "imagenes": [
-        "/imagenes/imagenes-index-noticias/convocatorias/asociacion-de-usuarios.webp"
+        "/imagenes/noticias/convocatorias/asociacion-de-usuarios.webp"
       ],
       "texto": "<p>El Hospital Departamental San Antonio de Roldanillo E.S.E., la Secretaría Departamental de Salud y la Asociación de Usuarios presentan a la comunidad el listado oficial de los usuarios inscritos para participar en el proceso de elección del Representante de los Usuarios ante la Junta Directiva, para el período 2026 – 2028.</p><p>Invitamos a todos los usuarios a participar activamente en esta importante jornada democrática, fortaleciendo los espacios de representación y participación ciudadana en salud.</p>"
     }
@@ -101,11 +250,11 @@
     "categoria": "convocatoria",
     "titulo": "Elección del Representante de los Usuarios",
     "resumen": "Convocatoria pública para la elección del representante de los usuarios ante la Junta Directiva.",
-    "imagen": "/imagenes/imagenes-index-noticias/convocatorias/convocatoria (1).webp",
+    "imagen": "/imagenes/noticias/convocatorias/convocatoria (1).webp",
     "detalle": {
       "imagenes": [
-        "/imagenes/imagenes-index-noticias/convocatorias/convocatoria (1).webp",
-        "/imagenes/imagenes-index-noticias/convocatorias/convocatoria (2).webp"
+        "/imagenes/noticias/convocatorias/convocatoria (1).webp",
+        "/imagenes/noticias/convocatorias/convocatoria (2).webp"
       ],
       "texto": "<p>El Hospital Departamental San Antonio de Roldanillo, Valle del Cauca, convoca públicamente a la comunidad para la <strong>elección del representante de los usuarios ante la Junta Directiva</strong>.</p><p><strong>Correos electrónicos:</strong> <a href=\"mailto:siau@hdsa.gov.co\">siau@hdsa.gov.co</a> · <a href=\"mailto:trabajosocial@hdsa.gov.co\">trabajosocial@hdsa.gov.co</a></p><p><strong>PBX:</strong> 602 891 2317</p>"
     }
@@ -120,12 +269,12 @@
     "enlaces": [
       {
         "texto": "Ver convocatoria",
-        "url": "/imagenes/imagenes-index-noticias/convocatoria-eleccion-sector-científico.pdf",
+        "url": "/imagenes/noticias/convocatoria-eleccion-sector-científico.pdf",
         "icono": "bi-file-earmark-pdf"
       },
       {
         "texto": "Ver postulados",
-        "url": "/imagenes/imagenes-index-noticias/Postulados-Como-Representantes-del-Sector-Científico-Ante-Junta-Directiva-HDSA-ESE.pdf",
+        "url": "/imagenes/noticias/Postulados-Como-Representantes-del-Sector-Científico-Ante-Junta-Directiva-HDSA-ESE.pdf",
         "icono": "bi-people-fill"
       }
     ]
@@ -171,16 +320,16 @@
     "etiqueta": "Capacitación",
     "titulo": "Capacitación en Violencia de Género",
     "resumen": "Jornada de capacitación sobre la atención de violencias basadas en género, en el marco del Consultorio Rosa.",
-    "imagen": "/imagenes/imagenes-index-noticias/consultorio-rosa/IMG_1661.webp",
+    "imagen": "/imagenes/noticias/consultorio-rosa/IMG_1661.webp",
     "galeria": [
-      "/imagenes/imagenes-index-noticias/consultorio-rosa/IMG_1661.webp",
-      "/imagenes/imagenes-index-noticias/consultorio-rosa/IMG_1660.webp",
-      "/imagenes/imagenes-index-noticias/consultorio-rosa/IMG_1659.webp",
-      "/imagenes/imagenes-index-noticias/consultorio-rosa/IMG_1656.webp",
-      "/imagenes/imagenes-index-noticias/consultorio-rosa/IMG_1655.webp",
-      "/imagenes/imagenes-index-noticias/consultorio-rosa/IMG_1654.webp",
-      "/imagenes/imagenes-index-noticias/consultorio-rosa/IMG_1652.webp",
-      "/imagenes/imagenes-index-noticias/consultorio-rosa/IMG_1651.webp"
+      "/imagenes/noticias/consultorio-rosa/IMG_1661.webp",
+      "/imagenes/noticias/consultorio-rosa/IMG_1660.webp",
+      "/imagenes/noticias/consultorio-rosa/IMG_1659.webp",
+      "/imagenes/noticias/consultorio-rosa/IMG_1656.webp",
+      "/imagenes/noticias/consultorio-rosa/IMG_1655.webp",
+      "/imagenes/noticias/consultorio-rosa/IMG_1654.webp",
+      "/imagenes/noticias/consultorio-rosa/IMG_1652.webp",
+      "/imagenes/noticias/consultorio-rosa/IMG_1651.webp"
     ],
     "enlaces": [
       {
@@ -197,7 +346,7 @@
     "etiqueta": "Investigación",
     "titulo": "Mastitis Necrotizante: Estudio de caso",
     "resumen": "Complicación poco común en mujeres lactantes. Streptococcus pneumoniae, asociado a infecciones respiratorias.",
-    "imagen": "/imagenes/imagenes-index-noticias/noticia-internacional/imagen-noticia-internacional.webp",
+    "imagen": "/imagenes/noticias/internacional/imagen-noticia-internacional.webp",
     "enlaces": [
       {
         "texto": "Leer artículo",
@@ -213,7 +362,7 @@
     "etiqueta": "Comunidad",
     "titulo": "Atención de nuestros equipos APS",
     "resumen": "Los Grupos de Atención Primaria en Salud ya están en los barrios de Roldanillo, fortaleciendo la promoción y prevención.",
-    "imagen": "/imagenes/imagenes-index-noticias/noticia-aps.webp",
+    "imagen": "/imagenes/noticias/noticia-aps.webp",
     "enlaces": [
       {
         "texto": "Ver en Facebook",
@@ -241,19 +390,19 @@
     "destacada": true,
     "titulo": "Jornada de Educación y Concientización sobre Cáncer de Mama",
     "resumen": "Desde nuestro Consultorio Rosado, reafirmamos nuestro compromiso con la detección temprana y el cuidado integral de la mujer.",
-    "imagen": "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8242.webp",
+    "imagen": "/imagenes/consultorio-rosado/evento/DSC_8242.webp",
     "galeria": [
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8242.webp",
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8244.webp",
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8247.webp",
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8248.webp",
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8250.webp",
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8252.webp",
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8253.webp",
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8254.webp",
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8269.webp",
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8272.webp",
-      "/imagenes/consultario-rosado-imagenes/Evento-consultorio-rosado/DSC_8275.webp"
+      "/imagenes/consultorio-rosado/evento/DSC_8242.webp",
+      "/imagenes/consultorio-rosado/evento/DSC_8244.webp",
+      "/imagenes/consultorio-rosado/evento/DSC_8247.webp",
+      "/imagenes/consultorio-rosado/evento/DSC_8248.webp",
+      "/imagenes/consultorio-rosado/evento/DSC_8250.webp",
+      "/imagenes/consultorio-rosado/evento/DSC_8252.webp",
+      "/imagenes/consultorio-rosado/evento/DSC_8253.webp",
+      "/imagenes/consultorio-rosado/evento/DSC_8254.webp",
+      "/imagenes/consultorio-rosado/evento/DSC_8269.webp",
+      "/imagenes/consultorio-rosado/evento/DSC_8272.webp",
+      "/imagenes/consultorio-rosado/evento/DSC_8275.webp"
     ]
   },
   {
@@ -280,16 +429,16 @@
     "categoria": "evento",
     "titulo": "Jornada de Donación de Cabello",
     "resumen": "Un acto de amor y esperanza que nos recordó que pequeños gestos pueden transformar vidas.",
-    "imagen": "/imagenes/consultario-rosado-imagenes/Donacion-consultorio-rosado/donacion-6.webp",
+    "imagen": "/imagenes/consultorio-rosado/donacion/donacion-6.webp",
     "galeria": [
-      "/imagenes/consultario-rosado-imagenes/Donacion-consultorio-rosado/donacion-1.webp",
-      "/imagenes/consultario-rosado-imagenes/Donacion-consultorio-rosado/donacion-2.webp",
-      "/imagenes/consultario-rosado-imagenes/Donacion-consultorio-rosado/donacion-3.webp",
-      "/imagenes/consultario-rosado-imagenes/Donacion-consultorio-rosado/donacion-4.webp",
-      "/imagenes/consultario-rosado-imagenes/Donacion-consultorio-rosado/donacion-5.webp",
-      "/imagenes/consultario-rosado-imagenes/Donacion-consultorio-rosado/donacion-6.webp",
-      "/imagenes/consultario-rosado-imagenes/Donacion-consultorio-rosado/donacion-7.webp",
-      "/imagenes/consultario-rosado-imagenes/Donacion-consultorio-rosado/donacion-8.webp"
+      "/imagenes/consultorio-rosado/donacion/donacion-1.webp",
+      "/imagenes/consultorio-rosado/donacion/donacion-2.webp",
+      "/imagenes/consultorio-rosado/donacion/donacion-3.webp",
+      "/imagenes/consultorio-rosado/donacion/donacion-4.webp",
+      "/imagenes/consultorio-rosado/donacion/donacion-5.webp",
+      "/imagenes/consultorio-rosado/donacion/donacion-6.webp",
+      "/imagenes/consultorio-rosado/donacion/donacion-7.webp",
+      "/imagenes/consultorio-rosado/donacion/donacion-8.webp"
     ]
   },
   {
@@ -298,7 +447,7 @@
     "categoria": "comunicado",
     "titulo": "Capacitación en alianza con Comfandi",
     "resumen": "Fortalecemos nuestro compromiso con la atención humanizada para brindar un trato cercano y respetuoso.",
-    "imagen": "/imagenes/imagenes-index-noticias/imagenes-noticias/octubre/noticia.webp",
+    "imagen": "/imagenes/noticias/octubre/noticia.webp",
     "enlaces": [
       {
         "texto": "Leer más",
@@ -329,7 +478,7 @@
     "categoria": "comunicado",
     "titulo": "No estás solo",
     "resumen": "Hablar salva, escuchar acompaña y pedir ayuda nunca es una debilidad.",
-    "imagen": "/imagenes/imagenes-index-noticias/imagenes-noticias/no-estas-solo/linea-de-ayuda.webp",
+    "imagen": "/imagenes/noticias/no-estas-solo/linea-de-ayuda.webp",
     "enlaces": [
       {
         "texto": "Leer más",
@@ -344,7 +493,7 @@
     "categoria": "video",
     "titulo": "Día mundial del Alzheimer",
     "resumen": "Dormir bien no es un lujo, es cuidar tu memoria. El descanso también previene.",
-    "imagen": "/imagenes/imagenes-index-noticias/video-destacado.webp",
+    "imagen": "/imagenes/noticias/video-destacado.webp",
     "enlaces": [
       {
         "texto": "Ver video",
@@ -359,7 +508,7 @@
     "categoria": "video",
     "titulo": "¡Protégete!",
     "resumen": "Nos reímos con las respuestas… pero la verdad es clara: el condón protege tu salud.",
-    "imagen": "/imagenes/imagenes-index-noticias/video-destacado-2.webp",
+    "imagen": "/imagenes/noticias/video-destacado-2.webp",
     "enlaces": [
       {
         "texto": "Ver video",
@@ -413,7 +562,7 @@
     "etiqueta": "PyP",
     "titulo": "Prevención de la Desnutrición",
     "resumen": "Implementamos jornadas de tamizaje y educación para prevenir la desnutrición infantil.",
-    "imagen": "/imagenes/imagenes-index-noticias/noticias-tarjeta1.webp",
+    "imagen": "/imagenes/noticias/noticias-tarjeta1.webp",
     "enlaces": [
       {
         "texto": "Leer más",

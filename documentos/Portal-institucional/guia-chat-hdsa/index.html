@@ -378,8 +378,8 @@ b,strong{font-weight:700}
  <div class="wrap">
   <div class="cols" style="align-items:center">
    <div class="anim" style="display:flex;flex-direction:column;gap:22px">
-    <img class="logo l-pos" src="img/logo-horizontal.png" alt="Hospital Departamental San Antonio, Roldanillo - Valle E.S.E.">
-    <img class="logo l-neg" src="img/logo-horizontal-neg.png" alt="Hospital Departamental San Antonio, Roldanillo - Valle E.S.E.">
+    <img class="logo l-pos" src="img/logo-horizontal.webp" alt="Hospital Departamental San Antonio, Roldanillo - Valle E.S.E.">
+    <img class="logo l-neg" src="img/logo-horizontal-neg.webp" alt="Hospital Departamental San Antonio, Roldanillo - Valle E.S.E.">
     <p class="eyebrow">Canal oficial de comunicación interna</p>
     <h1>Chat <em>HDSA</em></h1>
     <p class="lead">Guía interactiva para el personal: cómo entrar, verificar tu identidad y usar el chat institucional en el día a día.</p>
@@ -496,7 +496,7 @@ b,strong{font-weight:700}
    <div class="anim">
     <div class="telefono">
      <div class="pant">
-      <div class="top"><img src="img/emblema-neg.png" alt="">Chat HDSA</div>
+      <div class="top"><img src="img/emblema-neg.webp" alt="">Chat HDSA</div>
       <div class="msgs">
        <div class="burbuja" style="font-size:13px"><small>Hospitalización</small>Cambio de turno 7 p. m.</div>
        <div class="burbuja yo" style="font-size:13px">Recibido 👍</div>
@@ -528,7 +528,7 @@ b,strong{font-weight:700}
      <button role="tab" aria-selected="false" data-i="2">3 · Nueva clave</button>
     </div>
     <div class="card" id="stepTxt"></div>
-    <button class="shot" id="stepImg"><img alt="" src="img/menu-perfil.jpg"></button>
+    <button class="shot" id="stepImg"><img alt="" src="img/menu-perfil.webp"></button>
    </div>
    <div class="card anim" style="display:flex;flex-direction:column;gap:14px">
     <h3>Mide tu nueva contraseña</h3>
@@ -652,7 +652,7 @@ b,strong{font-weight:700}
    <p class="lead" style="margin-top:10px">Capturas reales de Chat HDSA. Toca una imagen para verla en grande.</p></div>
   <div class="tabs anim" role="tablist" id="tabsVis"></div>
   <div class="visor anim">
-   <button class="shot" id="visImg"><img alt="" src="img/inicio.jpg"></button>
+   <button class="shot" id="visImg"><img alt="" src="img/inicio.webp"></button>
    <div class="txt" id="visTxt"></div>
   </div>
  </div>
@@ -817,7 +817,7 @@ $('#slides').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.chan
   if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5&&!e.target.closest('.tabs,.demo,input')) ir(cur+(dx<0?1:-1)); tx=null},{passive:true});
 // logo corporativo en cada diapositiva
 slides.forEach((s,i)=>{if(s.classList.contains('portada'))return;const w=s.querySelector('.wrap');const c=document.createElement('div');c.className='cabecera';
-  c.innerHTML='<img class="l-pos" src="img/logo-horizontal.png" alt="Hospital Departamental San Antonio"><img class="l-neg" src="img/logo-horizontal-neg.png" alt="Hospital Departamental San Antonio"><span>Guía Chat HDSA</span>';w.prepend(c)});
+  c.innerHTML='<img class="l-pos" src="img/logo-horizontal.webp" alt="Hospital Departamental San Antonio"><img class="l-neg" src="img/logo-horizontal-neg.webp" alt="Hospital Departamental San Antonio"><span>Guía Chat HDSA</span>';w.prepend(c)});
 // pantalla completa
 const raiz=document.documentElement,fsBtn=$('#fs');
 const puedeFs=!!(raiz.requestFullscreen||raiz.webkitRequestFullscreen);
@@ -871,9 +871,9 @@ const pin=$('#pin');let dig=0;
 
 // 6 contraseña
 const pasosPass=[
- {t:'Toca el icono con tu <b>inicial</b> (arriba a la izquierda) y elige <b>Todos los ajustes</b>.',img:'img/menu-perfil.jpg'},
- {t:'Entra a <b>Cuenta</b>. Ahí también puedes cambiar tu nombre visible y tu foto.',img:'img/ajustes-cuenta.jpg'},
- {t:'Busca la opción para cambiar la contraseña. Escribe la actual (tu cédula) y la nueva.',img:'img/ajustes-cuenta.jpg'}];
+ {t:'Toca el icono con tu <b>inicial</b> (arriba a la izquierda) y elige <b>Todos los ajustes</b>.',img:'img/menu-perfil.webp'},
+ {t:'Entra a <b>Cuenta</b>. Ahí también puedes cambiar tu nombre visible y tu foto.',img:'img/ajustes-cuenta.webp'},
+ {t:'Busca la opción para cambiar la contraseña. Escribe la actual (tu cédula) y la nueva.',img:'img/ajustes-cuenta.webp'}];
 function verPaso(i){$$('#stepPass button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));$('#stepTxt').innerHTML='<p>'+pasosPass[i].t+'</p>';
   const im=$('#stepImg img');im.src=pasosPass[i].img;im.alt=pasosPass[i].t.replace(/<[^>]+>/g,'')}
 $$('#stepPass button').forEach(b=>b.onclick=()=>verPaso(+b.dataset.i)); verPaso(0);
@@ -892,13 +892,13 @@ const ico={
  clip:'<path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>',
  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2ZM10 21h4"/>'};
 const funcs=[
- {i:'msg',t:'Escribir a una persona',c:'Usa <b>Envía un mensaje directo</b> en la pantalla de inicio, o el <b>+</b> junto a la lista de salas, y busca por nombre.',img:'img/inicio.jpg'},
- {i:'grp',t:'Ver tus salas de grupo',c:'Aparecen en la lista de la izquierda, organizadas por área, turno o equipo, según como las haya creado Sistemas.',img:'img/chip-salas.jpg'},
- {i:'ok',t:'Aceptar una invitación',c:'Toca la sala en tu lista y luego <b>Aceptar</b>.',img:'img/menu-mas.jpg'},
- {i:'fil',t:'Filtrar la lista',c:'Usa los chips de arriba: <b>No leídos, Personas, Salas, Menciones, Invitaciones</b>. Filtran lo que ya tienes; no buscan gente nueva.',img:'img/chip-personas.jpg'},
- {i:'tel',t:'Llamar por voz o video',c:'Dentro de la conversación, íconos de <b>teléfono</b> o <b>cámara</b> arriba. La llamada empieza de inmediato al tocarlos.',img:'img/conversacion.jpg'},
- {i:'clip',t:'Enviar imagen o archivo',c:'Toca el <b>+</b> o el <b>clip</b> dentro del cuadro de mensaje.',img:'img/conversacion.jpg'},
- {i:'bell',t:'Ver notificaciones',c:'La <b>campana</b> en la parte superior. Configúralas en <b>Ajustes → Notificaciones</b>.',img:'img/notificaciones.jpg'}];
+ {i:'msg',t:'Escribir a una persona',c:'Usa <b>Envía un mensaje directo</b> en la pantalla de inicio, o el <b>+</b> junto a la lista de salas, y busca por nombre.',img:'img/inicio.webp'},
+ {i:'grp',t:'Ver tus salas de grupo',c:'Aparecen en la lista de la izquierda, organizadas por área, turno o equipo, según como las haya creado Sistemas.',img:'img/chip-salas.webp'},
+ {i:'ok',t:'Aceptar una invitación',c:'Toca la sala en tu lista y luego <b>Aceptar</b>.',img:'img/menu-mas.webp'},
+ {i:'fil',t:'Filtrar la lista',c:'Usa los chips de arriba: <b>No leídos, Personas, Salas, Menciones, Invitaciones</b>. Filtran lo que ya tienes; no buscan gente nueva.',img:'img/chip-personas.webp'},
+ {i:'tel',t:'Llamar por voz o video',c:'Dentro de la conversación, íconos de <b>teléfono</b> o <b>cámara</b> arriba. La llamada empieza de inmediato al tocarlos.',img:'img/conversacion.webp'},
+ {i:'clip',t:'Enviar imagen o archivo',c:'Toca el <b>+</b> o el <b>clip</b> dentro del cuadro de mensaje.',img:'img/conversacion.webp'},
+ {i:'bell',t:'Ver notificaciones',c:'La <b>campana</b> en la parte superior. Configúralas en <b>Ajustes → Notificaciones</b>.',img:'img/notificaciones.webp'}];
 $('#listaF').innerHTML=funcs.map((f,i)=>`<button role="tab" aria-selected="false" data-i="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ico[f.i]}</svg>${f.t}</button>`).join('');
 function verF(i){$$('#listaF button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));const f=funcs[i];
   $('#detalleF').innerHTML=`<div class="card"><h3>${f.t}</h3><p style="margin-top:8px">${f.c}</p></div><button class="shot"><img src="${f.img}" alt="${f.t}"></button>`}
@@ -915,7 +915,7 @@ function pintarLista(){
   if(chip==='personas'&&!abiertos.length) cen(`<div class="vacio"><b>Vacío.</b><br>El chip “Personas” solo muestra conversaciones directas que ya abriste. Aún no le has escrito a nadie.<br><br>👉 Usa <b>Buscar</b> arriba.</div>`);
 }
 function cen(h){$('#cenDemo').innerHTML=h}
-function cenInicio(){cen(`<div style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding-top:20px"><img class="l-pos" src="img/emblema.png" alt="" style="width:54px"><img class="l-neg" src="img/emblema-neg.png" alt="" style="width:54px"><h3>Bienvenido a Chat HDSA</h3><p style="color:var(--muted);font-size:15px">Prueba los chips o el buscador.</p></div>`)}
+function cenInicio(){cen(`<div style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding-top:20px"><img class="l-pos" src="img/emblema.webp" alt="" style="width:54px"><img class="l-neg" src="img/emblema-neg.webp" alt="" style="width:54px"><h3>Bienvenido a Chat HDSA</h3><p style="color:var(--muted);font-size:15px">Prueba los chips o el buscador.</p></div>`)}
 $$('#chipsDemo button').forEach(b=>b.onclick=()=>{const on=chip!==b.dataset.c;chip=on?b.dataset.c:null;$$('#chipsDemo button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===chip));if(chip!=='personas'||abiertos.length)cenInicio();pintarLista()});
 function abrirBuscador(){cen(`<div class="modal-b"><input id="qDemo" placeholder="Escribe un nombre… ej: Luisa" autocomplete="off"><p style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em">GENTE</p><div id="resDemo"></div></div>`);
   const q=$('#qDemo');q.focus();const pr=()=>{const v=q.value.trim().toLowerCase();const r=v?gente.filter(g=>g.toLowerCase().includes(v)):gente.slice(0,3);

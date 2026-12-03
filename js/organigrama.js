@@ -26,7 +26,7 @@ const organigramaData = [
     id: 'subgerencia-cientifica',
     nombre: 'Subgerencia Científica',
     cargo: 'Subgerente Científico',
-    nombreResponsable: 'Víctor Rengifo',
+    nombreResponsable: 'Germán Andrés Becerra',
     email: 'subdireccioncientifica@hdsa.gov.co',
     descripcion: 'Responsable de la gestión asistencial, calidad y docencia del hospital.',
     nivel: 2,

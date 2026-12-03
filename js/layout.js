@@ -51,32 +51,27 @@
     // Esperar a que tanto el header como el footer se carguen
     await Promise.all([headerPromise, footerPromise]);
 
-    // --- Inyección dinámica del botón Portal Institucional ---
-    // Busca el ítem de menú "Normatividad" e inserta el Portal después
-    try {
-      const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-      let normatividadItem = null;
-
-      for (const link of navLinks) {
-        if (link.textContent && link.textContent.trim().includes('Normatividad')) {
-          normatividadItem = link.closest('.nav-item');
-          break;
-        }
-      }
-
-      if (normatividadItem) {
-        const portalItem = document.createElement('li');
-        portalItem.className = 'nav-item';
-        // Amarillo (#ffc107) para resaltar sobre el fondo verde: clase .nav-link-portal en site.css
-        portalItem.innerHTML = `<a class="nav-link nav-link-portal" href="login-institucional.html"><i class="bi bi-person-lock me-1"></i> Portal Institucional</a>`;
-        normatividadItem.after(portalItem);
-      }
-    } catch (e) {
-      console.error("Error inyectando botón del portal:", e);
-    }
+    // El acceso al Portal Institucional ya viene en partials/header.html (ícono junto a la lupa)
 
     // Despachar un evento personalizado para notificar a otros scripts que el layout está listo
     console.log('Parciales cargados, despachando evento.');
     document.dispatchEvent(new CustomEvent('partialsLoaded'));
+
+    // Enfermera virtual de preguntas frecuentes (js/asistente.js + data/faq.json).
+    // No se muestra en el portal interno ni en las páginas de acceso de funcionarios.
+    const pagina = window.location.pathname.split('/').pop() || 'index.html';
+    const sinAsistente = /^(portal-|login-|estadisticas)/.test(pagina) || window.location.pathname.includes('/documentos/');
+    if (!sinAsistente) {
+      // Decoración de temporada (js/navidad.js decide si es época: 1 dic. – 6 ene.)
+      const n = document.createElement('script');
+      n.src = `${basePath}js/navidad.js?v=1`;
+      n.defer = true;
+      document.body.appendChild(n);
+
+      const s = document.createElement('script');
+      s.src = `${basePath}js/asistente.js?v=4`;
+      s.defer = true;
+      document.body.appendChild(s);
+    }
   });
 })();

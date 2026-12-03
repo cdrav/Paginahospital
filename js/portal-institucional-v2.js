@@ -966,7 +966,7 @@ async function exportCitasToPDF(e) {
 
     // --- Cargar y añadir logo ---
     try {
-        const logoUrl = '/imagenes/Logo-hospital.webp'; // Ruta al logo
+        const logoUrl = '/imagenes/logos/logo-hospital.webp'; // Ruta al logo
         const response = await fetch(logoUrl);
         const blob = await response.blob();
         const reader = new FileReader();
@@ -1333,7 +1333,7 @@ Fecha de respuesta: ${new Date().toLocaleDateString('es-CO', { day: 'numeric', m
 ---
 Hospital Departamental San Antonio - E.S.E.
 Roldanillo, Valle del Cauca
-Teléfono: 602 891 2317 Ext. 214 - 215`;
+Teléfono: 602 891 2317 Ext. 214`;
 }
 
 /**

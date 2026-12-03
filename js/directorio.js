@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { nombre: "Wilmar Benitez", cargo: "Jefe de Mantenimiento", email: "mantenimiento@hdsa.gov.co", foto: "wilmar-benitez.webp", area: "administrativa" },
         { nombre: "Francisco Javier Angulo", cargo: "Gestión Documental", email: "gestiondocumental@hdsa.gov.co", foto: "Francisco-gestion-documental.webp", area: "administrativa" },
         { nombre: "Eliana Bermudez", cargo: "Coordinadora SIAU", email: "coord.siau@hdsa.gov.co", foto: "eliana-bermudez.webp", area: "administrativa" },
-        { nombre: "Isabel Canizales", cargo: "Coordinadora Facturación", email: "facturacion@hdsa.gov.co", foto: "isabel-canizales.webp", area: "administrativa" },
+        { nombre: "Victor Murillo", cargo: "Coordinador Facturación", email: "facturacion@hdsa.gov.co", foto: "Victor-murillo.webp", area: "administrativa" },
         { nombre: "Luis Nieto", cargo: "Coordinador de Estadística", email: "coord.estadistica@hdsa.gov.co", foto: "luis-nieto.webp", area: "administrativa" },
         { nombre: "Robert Giraldo", cargo: "Coordinador de Sistemas", email: "coord.sistemas@hdsa.gov.co", foto: "robert-giraldo.webp", area: "administrativa" },
         { nombre: "Rodrigo Torres", cargo: "Presupuesto", email: "presupuesto@hdsa.gov.co", foto: "rodrigo-torres.webp", area: "administrativa" }

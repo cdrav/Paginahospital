@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node cab-prueba.mjs 1366 160 \"http://127.0.0.1:8766/index.html\" \"document.querySelector\\('.acc-abrir'\\).click\\(\\);document.querySelector\\('[data-action=change-contrast]'\\).click\\(\\);document.querySelector\\('.acc-abrir'\\).click\\(\\);\" c6.png)",
+      "Bash(node cab-prueba.mjs 1366 160 \"http://127.0.0.1:8766/index.html\" \"document.querySelector\\('.acc-abrir'\\).click\\(\\);document.querySelector\\('[data-action=reset-settings]'\\).click\\(\\);localStorage.clear\\(\\);\" c7.png)",
+      "Bash(node cab-prueba.mjs 1366 160 \"http://127.0.0.1:8766/index.html\" \"document.querySelector\\('.acc-abrir'\\).click\\(\\);document.querySelector\\('[data-action=change-contrast]'\\).click\\(\\);document.querySelector\\('.acc-abrir'\\).click\\(\\);document.querySelector\\('.aviso-accesibilidad, [role=status]'\\)?.remove\\(\\);\" c6.png)"
+    ]
+  }
+}

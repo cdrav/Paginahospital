@@ -61,6 +61,10 @@ body.alto-contraste :is(#header-placeholder, footer, #footer-placeholder, .acces
   border-color: #fff !important;
 }
 body.alto-contraste :is(#header-placeholder, footer, #footer-placeholder) a { color: #ffeb3b !important; }
+/* Encabezado: logo en blanco y solo la página activa subrayada (en amarillo) */
+body.alto-contraste .cabecera-logo { filter: brightness(0) invert(1); }
+body.alto-contraste #header-placeholder .cabecera .nav-link { border-bottom-color: transparent !important; }
+body.alto-contraste #header-placeholder .cabecera .nav-link.active { border-bottom-color: #ffeb3b !important; }
 body.alto-contraste :is(#header-placeholder, footer, #footer-placeholder) .dropdown-menu,
 body.alto-contraste :is(#header-placeholder, footer, #footer-placeholder) .dropdown-menu * { background-color: #000 !important; color: #fff !important; }
 
@@ -76,6 +80,9 @@ body.alto-contraste :is(#header-placeholder, footer, #footer-placeholder, .acces
 }
 body.alto-contraste .btn:hover, body.alto-contraste .btn:focus-visible { background-color: #fff !important; outline: 3px solid #000 !important; }
 body.alto-contraste :focus-visible { outline: 3px solid #0000c8 !important; outline-offset: 2px !important; }
+/* Línea de tiempo de la historia: el año queda como pastilla con borde y la línea en negro */
+body.alto-contraste .historia-anio { border: 2px solid #000 !important; }
+body.alto-contraste .historia-hito::before { background: #000 !important; }
 body.alto-contraste mark { background-color: #ffeb3b !important; color: #000 !important; }
 
 /* ====== Modo Oscuro ======

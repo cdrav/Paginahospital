@@ -93,12 +93,12 @@
           </div>
           
           <!-- Imagenología: descripción y tarjeta de resultados -->
-          <div class="mt-4">
+          <div class="mt-4" id="resultados-imagenes">
             <div class="card border-0 shadow-sm overflow-hidden rounded-12 bg-degradado-marca">
               <div class="row g-0 align-items-center">
                 <div class="col-md-4">
                   <div class="d-flex flex-column justify-content-center align-items-center h-100 p-4 text-white">
-                    <img src="imagenes/imagenes-index-noticias/Resultados-rayos-x/Qr-rayos-x.webp" class="rounded mb-3 foto-destacada-140" alt="QR Resultados Rayos X" width="275" height="216">
+                    <img src="imagenes/noticias/rayos-x/Qr-rayos-x.webp" class="rounded mb-3 foto-destacada-140" alt="QR Resultados Rayos X" width="275" height="216">
                     <span class="fw-bold text-center fs-0-9rem">Escanea para ver tus resultados</span>
                   </div>
                 </div>
@@ -113,7 +113,7 @@
                       <a href="https://www.youtube.com/watch?v=vH9krT1PsDU" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm rounded-pill px-3">
                         <i class="bi bi-play-circle me-1"></i> Ver Instructivo
                       </a>
-                      <a href="imagenes/imagenes-index-noticias/Resultados-rayos-x/QR.pdf" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                      <a href="imagenes/noticias/rayos-x/QR.pdf" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm rounded-pill px-3">
                         <i class="bi bi-file-earmark-pdf me-1"></i> Descargar PDF
                       </a>
                     </div>
@@ -234,8 +234,9 @@
     </div>
   </div>
   
-  <!-- Preguntas Frecuentes -->
-  <div class="row mt-5">
+  <!-- Preguntas Frecuentes (con su propio .container: el navegador la deja directamente en <main>
+       por el cierre de etiquetas de arriba, y como .row se salía 12 px por cada lado en celular) -->
+  <div class="container mt-5">
     <div class="col-12">
       <h2 class="tam-h3 fw-bold mb-4 text-brand">Preguntas Frecuentes</h2>
       <div class="accordion" id="faqDiagnostico">

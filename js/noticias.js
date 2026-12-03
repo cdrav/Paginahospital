@@ -1,7 +1,9 @@
 // js/noticias.js - Muestra las noticias a partir de data/noticias.json
 //
 // - Inicio (index.html): las marcadas con "inicio": true, de la más reciente a la más antigua
-//   (máximo data-limite). Las demás solo aparecen en noticias.html.
+//   (máximo data-limite). La primera sale grande (portada) y las demás en una lista al lado;
+//   cada una abre su noticia en noticias.html.
+//   Las demás solo aparecen en noticias.html.
 // - noticias.html: noticia destacada, todas las demás con filtros por categoría y paginación.
 //
 // Para publicar una noticia basta con agregarla en data/noticias.json (ver data/LEEME-noticias.md).
@@ -11,10 +13,10 @@
   const POR_PAGINA = 9;
 
   const CATEGORIAS = {
-    convocatoria: { texto: 'Convocatoria', clase: 'bg-warning text-dark', icono: 'bi-megaphone-fill' },
-    evento: { texto: 'Evento', clase: 'bg-primary', icono: 'bi-calendar-event' },
-    comunicado: { texto: 'Comunicado', clase: 'bg-info text-dark', icono: 'bi-info-circle' },
-    video: { texto: 'Video', clase: 'bg-danger', icono: 'bi-play-btn-fill' }
+    convocatoria: { texto: 'Convocatoria', clase: 'news-tag-convocatoria', icono: 'bi-megaphone-fill' },
+    evento: { texto: 'Evento', clase: 'news-tag-evento', icono: 'bi-calendar-event' },
+    comunicado: { texto: 'Comunicado', clase: 'news-tag-comunicado', icono: 'bi-info-circle' },
+    video: { texto: 'Video', clase: 'news-tag-video', icono: 'bi-play-btn-fill' }
   };
 
   let noticiasPorId = {};
@@ -72,6 +74,17 @@
     return botones.length ? `<div class="d-flex flex-wrap gap-2 mt-auto">${botones.join('')}</div>` : '';
   }
 
+  // Al publicar, scripts/preparar-publicacion.js agrega "imagenTarjeta" (960 px) y "miniatura"
+  // (240 px) a cada noticia con imagen. En local, sin ese paso, se usa la imagen original.
+  const imgTarjeta = n => n.imagenTarjeta || n.imagen;
+  const imgMini = n => n.miniatura || n.imagen;
+
+  // "imagenCompleta": true en el JSON = pieza gráfica con texto (afiche, volante): se muestra
+  // entera, sin recortar, sobre un fondo de color
+  function completa(n) {
+    return n.imagenCompleta ? ' noticia-img-completa' : '';
+  }
+
   function media(n) {
     if (n.video) {
       return `<button type="button" class="noticia-video" data-youtube-id="${esc(n.video)}" aria-label="Reproducir video: ${esc(n.titulo)}">
@@ -80,7 +93,7 @@
         </button>`;
     }
     if (n.imagen) {
-      return `<img src="${esc(n.imagen)}" class="card-img-top" alt="${esc(n.titulo)}" loading="lazy" decoding="async">`;
+      return `<img src="${esc(imgTarjeta(n))}" class="card-img-top${completa(n)}" alt="${esc(n.titulo)}" loading="lazy" decoding="async">`;
     }
     const cat = CATEGORIAS[n.categoria] || CATEGORIAS.comunicado;
     return `<div class="noticia-icono" aria-hidden="true"><i class="bi ${esc(n.icono || cat.icono)}"></i></div>`;
@@ -106,7 +119,7 @@
   // Tarjeta horizontal para el inicio cuando hay pocas noticias marcadas
   function tarjetaAncha(n) {
     const imagen = n.imagen && !n.video
-      ? `<img src="${esc(n.imagen)}" class="noticia-ancha-img" alt="${esc(n.titulo)}" loading="lazy" decoding="async">`
+      ? `<img src="${esc(imgTarjeta(n))}" class="noticia-ancha-img${completa(n)}" alt="${esc(n.titulo)}" loading="lazy" decoding="async">`
       : media(n);
     return `<div class="col-12">
       <article class="card news-card news-card-ancha shadow-sm border-0 overflow-hidden" id="noticia-${esc(n.id)}">
@@ -125,12 +138,131 @@
     </div>`;
   }
 
+  // Inicio: cada noticia abre su ficha en noticias.html (ahí están la galería, los detalles y los botones).
+  // Si la noticia trae "leerCompleta" (p. ej. la publicación en Facebook), se lee allá.
+  function enlaceNoticia(n) {
+    return n.leerCompleta || 'noticias.html#noticia-' + encodeURIComponent(n.id);
+  }
+  function destinoEnlace(n) {
+    return n.leerCompleta && esExterno(n.leerCompleta) ? ' target="_blank" rel="noopener"' : '';
+  }
+  const esFacebook = n => /facebook\.com|fb\.watch/i.test(n.leerCompleta || '');
+
+  // Inicio: carrusel con las noticias destacadas (foto a un lado, texto en un panel de color).
+  // Se cruzan con un fundido cada 6 s; se detiene con el puntero encima y si se pide reducir el movimiento.
+  function carruselDestacadas(lista) {
+    const id = 'noticiasDestacadas';
+    const items = lista.map((n, i) => {
+      const fotoSrc = n.imagenDestacada || imgTarjeta(n);
+      const foto = fotoSrc
+        ? `<img src="${esc(fotoSrc)}" alt="" decoding="async">` // sin lazy: en un carrusel oculto no cargaría hasta mostrarse
+        : '';
+      const fb = esFacebook(n);
+      const textoBoton = fb ? '<i class="bi bi-facebook" aria-hidden="true"></i> Leer la noticia completa en Facebook'
+        : 'Leer la noticia completa <i class="bi bi-arrow-right" aria-hidden="true"></i>';
+      const avisoNueva = destinoEnlace(n) ? '<span class="visually-hidden"> (abre en una pestaña nueva)</span>' : '';
+      return `<article class="carousel-item${i === 0 ? ' active' : ''}" id="noticia-${esc(n.id)}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${lista.length}">
+          <div class="noticia-slide">
+            <div class="noticia-slide-media">${foto}</div>
+            <div class="noticia-slide-texto">
+              <p class="noticia-slide-rotulo mb-2"><i class="bi bi-star-fill me-1" aria-hidden="true"></i>Destacada</p>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">${badge(n, true)} ${fecha(n, 'text-white')}</div>
+              <h3 class="noticia-slide-titulo">${esc(n.titulo)}</h3>
+              <p class="noticia-slide-resumen">${esc(n.resumen)}</p>
+              <a href="${esc(enlaceNoticia(n))}"${destinoEnlace(n)} class="noticia-slide-btn${fb ? ' es-facebook' : ''}">${textoBoton}${avisoNueva}</a>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+    const controles = lista.length > 1 ? `
+        <div class="carousel-indicators">${lista.map((n, i) => `<button type="button" data-bs-target="#${id}" data-bs-slide-to="${i}"${i === 0 ? ' class="active" aria-current="true"' : ''} aria-label="Noticia ${i + 1}: ${esc(n.titulo)}"></button>`).join('')}</div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#${id}" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Noticia anterior</span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#${id}" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Noticia siguiente</span></button>` : '';
+    return `<div class="col-12">
+        <div id="${id}" class="carousel slide carousel-fade noticias-carrusel" role="region" aria-roledescription="carrusel" aria-label="Noticias destacadas">
+          <div class="carousel-inner">${items}</div>${controles}
+        </div>
+      </div>`;
+  }
+
+  // Inicio: la noticia más reciente, grande y de alto fijo, con la foto de fondo y el texto encima
+  // sobre un degradado oscuro. Toda la tarjeta es un enlace (stretched-link en el título).
+  function portada(n) {
+    const fotos = fotosPortada(n);
+    let fondo;
+    if (fotos.length > 1) {
+      // Varias fotos: se apilan y van pasando (ver rotarPortada). Solo la primera se carga de entrada.
+      fondo = fotos.map((src, i) => i === 0
+        ? `<img src="${esc(src)}" class="noticia-portada-img activa" alt="" decoding="async">`
+        : `<img data-src="${esc(src)}" class="noticia-portada-img" alt="" decoding="async">`).join('') +
+        `<div class="noticia-portada-puntos" aria-hidden="true">${fotos.map((_, i) => `<span${i === 0 ? ' class="activo"' : ''}></span>`).join('')}</div>`;
+    } else {
+      fondo = n.imagen
+        ? `<img src="${esc(imgTarjeta(n))}" class="noticia-portada-img${completa(n)}" alt="" decoding="async">`
+        : `<div class="noticia-portada-img noticia-portada-sin-foto" aria-hidden="true"></div>`;
+    }
+    return `<article class="noticia-portada shadow${fotos.length > 1 ? ' noticia-portada-rotativa' : ''}" id="noticia-${esc(n.id)}">
+        ${fondo}
+        <div class="noticia-portada-texto">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">${badge(n, true)} ${fecha(n, 'text-white')}</div>
+          <h3 class="noticia-portada-titulo"><a href="${esc(enlaceNoticia(n))}" class="stretched-link">${esc(n.titulo)}</a></h3>
+          <p class="noticia-portada-resumen">${esc(n.resumen)}</p>
+          <span class="noticia-portada-mas" aria-hidden="true">Leer más <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </article>`;
+  }
+
+  // Fotos de la portada: si la noticia tiene galería, todas sus fotos (versión de tarjeta que arma
+  // scripts/preparar-publicacion.js; en local, las originales). Las piezas con texto no rotan.
+  function fotosPortada(n) {
+    if (n.video || n.imagenCompleta || !Array.isArray(n.galeria) || n.galeria.length < 2) return [];
+    return Array.isArray(n.galeriaTarjeta) && n.galeriaTarjeta.length === n.galeria.length ? n.galeriaTarjeta : n.galeria;
+  }
+
+  // Cambia la foto de la portada cada 4 segundos (como el banner de servicios). Se detiene con el
+  // puntero encima, con la pestaña oculta y si la persona pidió reducir el movimiento.
+  function rotarPortada(articulo) {
+    const imgs = articulo.querySelectorAll('.noticia-portada-img');
+    const puntos = articulo.querySelectorAll('.noticia-portada-puntos span');
+    if (imgs.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let actual = 0, encima = false;
+    const cargar = img => { if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } };
+    cargar(imgs[1]); // la siguiente ya queda lista
+    articulo.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') encima = true; });
+    articulo.addEventListener('pointerleave', () => { encima = false; });
+    setInterval(() => {
+      if (encima || document.hidden) return;
+      const siguiente = (actual + 1) % imgs.length;
+      if (!imgs[siguiente].complete) return; // aún cargando: espera al próximo turno
+      imgs[actual].classList.remove('activa'); puntos[actual]?.classList.remove('activo');
+      imgs[siguiente].classList.add('activa'); puntos[siguiente]?.classList.add('activo');
+      actual = siguiente;
+      cargar(imgs[(actual + 1) % imgs.length]);
+    }, 4000);
+  }
+
+  // Inicio: las siguientes noticias, como filas de una lista (miniatura, etiqueta, fecha y título).
+  // Toda la fila es un enlace.
+  function compacta(n) {
+    const cat = CATEGORIAS[n.categoria] || CATEGORIAS.comunicado;
+    const mini = n.imagen
+      ? `<img src="${esc(imgMini(n))}" class="noticia-fila-img${completa(n)}" alt="" loading="lazy" decoding="async">`
+      : `<span class="noticia-fila-img noticia-fila-icono" aria-hidden="true"><i class="bi ${esc(n.icono || cat.icono)}"></i></span>`;
+    return `<li class="noticia-fila" id="noticia-${esc(n.id)}">
+        ${mini}
+        <div class="min-w-0">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-1">${badge(n)} ${fecha(n, 'text-muted')}</div>
+          <h3 class="noticia-fila-titulo"><a href="${esc(enlaceNoticia(n))}"${destinoEnlace(n)} class="stretched-link">${esc(n.titulo)}</a></h3>
+        </div>
+      </li>`;
+  }
+
   // Foto a un lado y texto en un panel de color: se lee bien con cualquier foto
   function destacada(n) {
     return `<article class="card noticia-destacada shadow-lg border-0 overflow-hidden" id="noticia-${esc(n.id)}">
         <div class="row g-0">
           <div class="col-lg-7 noticia-destacada-media">
-            <img src="${esc(n.imagen)}" class="noticia-destacada-img" alt="${esc(n.titulo)}">
+            <img src="${esc(imgTarjeta(n))}" class="noticia-destacada-img" alt="${esc(n.titulo)}">
           </div>
           <div class="col-lg-5">
             <div class="noticia-destacada-texto">
@@ -237,13 +369,30 @@
 
   async function iniciarRecientes(contenedor) {
     try {
-      const limite = parseInt(contenedor.dataset.limite, 10) || 6;
-      const noticias = (await cargarNoticias()).filter(n => n.inicio).slice(0, limite);
-      if (!noticias.length) {
+      const limite = parseInt(contenedor.dataset.limite, 10) || 4;
+      // Arriba, en carrusel, las destacadas; debajo, las demás (de la más reciente a la más antigua)
+      const marcadas = (await cargarNoticias()).filter(n => n.inicio);
+      const destacadas = marcadas.filter(n => n.destacada);
+      const resto = marcadas.filter(n => !n.destacada).slice(0, limite);
+      if (!marcadas.length) {
         contenedor.remove();
         return;
       }
-      contenedor.innerHTML = noticias.map(noticias.length <= 2 ? tarjetaAncha : tarjeta).join('');
+      if (!destacadas.length) {
+        // Sin destacadas: la más reciente grande y las demás en la franja
+        contenedor.innerHTML = `<div class="col-12">${portada(resto[0])}</div>` +
+          (resto.length > 1 ? `<div class="col-12"><ul class="noticias-lista noticias-lista-franja list-unstyled mb-0">${resto.slice(1).map(compacta).join('')}</ul></div>` : '');
+        contenedor.querySelectorAll('.noticia-portada-rotativa').forEach(rotarPortada);
+        return;
+      }
+      contenedor.innerHTML = carruselDestacadas(destacadas) +
+        (resto.length ? `<div class="col-12"><ul class="noticias-lista noticias-lista-franja list-unstyled mb-0">${resto.map(compacta).join('')}</ul></div>` : '');
+      const carrusel = document.getElementById('noticiasDestacadas');
+      if (carrusel && destacadas.length > 1) {
+        const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const inst = bootstrap.Carousel.getOrCreateInstance(carrusel, { interval: quieto ? false : 6000, pause: 'hover', touch: true, ride: false });
+        if (!quieto) inst.cycle();
+      }
     } catch (err) {
       console.error(err);
       mensajeError(contenedor);

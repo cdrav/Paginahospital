@@ -137,6 +137,9 @@ p, a, td, th, li {
   word-break: break-word; /* Para navegadores antiguos */
   overflow-wrap: anywhere; /* Estándar moderno */
 }
+/* Los botones no: con "anywhere" su columna se podía encoger hasta partir palabras normales
+   ("Mecanismo-s de Contacto" en el pie, en tableta). "break-word" solo corta si no cabe. */
+.btn { word-break: normal; overflow-wrap: break-word; }
 /* Evitar que elementos flex/grid se encojan de forma indeseada */
 .row > * { min-width: 0; }
 /* Accesibilidad: resaltar enfoque claramente para enlaces y botones */
@@ -220,15 +223,16 @@ p, a, td, th, li {
   color: #fff;
   border-color: #057a69;
 }
+/* Botón sólido con color de marca (texto blanco sobre #057a69: contraste 5,2:1) */
+.btn-brand { background: #057a69; border: 2px solid #057a69; color: #fff; }
 
 /* ======================================================================
    4. Encabezado — Barra GOV.CO, botón de traducción, menú principal, logo y buscador.
    ====================================================================== */
 
 /* Top GOV bar: misma cuadrícula y mayor altura */
-.top-bar > .container-fluid { max-width: 1440px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; min-height: 56px; }
+.top-bar > .container-fluid { max-width: 1440px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; min-height: 44px; }
 .top-bar .gov-link { display: flex; align-items: center; }
-.gov-logo { height: 40px; width: auto; display: block; }
 /* --- Google Translate (js/traductor.js) — El sitio usa su propio botón English/Español; se ocultan el widget, la barra — que Google inserta arriba (tapaba la barra GOV.CO), su tooltip de "texto — original" y el resaltado que pone al pasar el ratón por un párrafo. --- */
 #google_translate_element,
 .goog-te-banner-frame,
@@ -254,379 +258,233 @@ iframe.skiptranslate,
 }
 .top-bar .translate-btn:hover { background: #e9f1ff; border-color: #ffffff; }
 .top-bar .translate-btn:active { transform: translateY(1px); }
-/* Estilo para el botón del Portal Institucional en la barra superior */
-.top-bar .btn-light {
-  border-radius: 50px;
-  font-size: 0.85rem;
-  padding: 0.4rem 0.8rem;
-}
-/* Barra superior GOV.CO */
+/* Barra superior GOV.CO (obligatoria): delgada */
 .top-bar {
   background: var(--color-terciario);
   color: #fff;
   font-size: 0.9rem;
 }
-.top-bar .gov-logo { height: 28px; width: auto; display: block; }
-/* Navbar */
-.navbar { background: var(--color-primario); border-bottom: 1px solid rgba(255,255,255,.15); z-index: 1030; }
-/* Aislar el contexto para que el blending del logo no afecte otros elementos */
-/* Limitar ancho como container para centrar contenido */
-.navbar > .container-fluid { max-width: 1440px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
-.navbar .nav-top { padding-top: .35rem; padding-bottom: .35rem; }
-.navbar .nav-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: .15rem; padding-bottom: .15rem; }
-/*
- * Contenedor de la marca (logo + nombre).
- * Se permite que se encoja (flex-shrink) y no crezca (flex-grow) para
- * evitar que empuje a otros elementos como el botón del menú.
- * min-width: 0 es crucial para que el flexbox pueda encoger el elemento.
-*/
-.navbar .navbar-brand {
-  isolation: isolate;
+.top-bar .gov-logo { height: 26px; width: auto; display: block; }
+
+/* --- Encabezado: una sola franja blanca con logo, menú, lupa y portal --- */
+.cabecera {
+  --cabecera-alto: 72px;
+  --cabecera-texto: #1f3d3c;
+  background: #fff;
+  padding: 0;
+  z-index: 1030;
+  box-shadow: 0 2px 10px rgba(22,68,67,.08);
+  transition: box-shadow .2s ease;
+}
+.cabecera.scrolled { box-shadow: 0 4px 18px rgba(22,68,67,.14); }
+.cabecera .cabecera-fila {
+  max-width: 1440px;
+  min-height: var(--cabecera-alto);
+  margin: 0 auto;
+  padding: 0 1rem;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+/* Marca */
+.cabecera-marca { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .4rem 0; min-width: 0; text-decoration: none; }
+.cabecera-logo { height: 50px; width: auto; flex: 0 0 auto; }
+.cabecera-nombre { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+.cabecera-nombre-1 { font-size: .74rem; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: #3d6563; }
+.cabecera-nombre-2 { font-size: 1.15rem; font-weight: 800; color: var(--color-primario); }
+/* Botón del menú (celular y tableta) */
+.cabecera-menu-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: .35rem .6rem;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--color-primario);
+  background: #eef6f5;
+}
+.cabecera-menu-btn:focus { box-shadow: 0 0 0 3px #ffbf47; }
+/* Enlaces del menú: letra normal, la página activa subrayada */
+.cabecera .nav-link {
   display: flex;
   align-items: center;
-  gap: .5rem;
-  min-width: 0;
-  flex-shrink: 1;
-  flex-grow: 0;
+  gap: .6rem;
+  color: var(--cabecera-texto);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: .6rem .2rem;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
 }
-/* Logo: optimizado para claridad y buena apariencia */
-.hospital-logo {
-  height: 50px;
-  width: auto;
-  background: transparent;
-  box-shadow: none;
+.cabecera .nav-link:hover, .cabecera .nav-link:focus-visible, .cabecera .nav-link.show { color: var(--color-primario); }
+.cabecera .nav-link.active { color: var(--color-primario); border-bottom-color: var(--color-secundario); }
+.cabecera .nav-link .bi { font-size: 1.15rem; color: var(--color-primario); }
+.cabecera .dropdown-toggle::after { margin-left: .1rem; vertical-align: .15em; }
+.cabecera .dropdown-header { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: #3d6563; white-space: normal; }
+.cabecera .dropdown-item.active, .cabecera .dropdown-item:active { background: #e9f4f2; color: var(--color-primario); font-weight: 700; }
+/* Íconos de la derecha (lupa y portal) */
+.cabecera-acciones { align-items: center; gap: .35rem; }
+.cabecera-icono {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
   border: 0;
-  filter: contrast(1.05) brightness(1.02);
-  --logo-scale-x: 1;
-  --logo-scale: 1;
-  transform: translateY(0) scaleX(var(--logo-scale-x)) scale(var(--logo-scale));
-  transform-origin: center;
-  transition: transform .28s cubic-bezier(.22,.61,.36,1), filter .28s ease, height .28s ease;
-  object-fit: contain;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-primario);
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition: background-color .2s ease;
 }
-.hospital-logo:hover, .hospital-logo:focus-visible {
-  transform: translateY(-2px) scaleX(var(--logo-scale-x)) scale(1.08);
-  /* Hover mejorado con más claridad y brillo */
-  filter: contrast(1.08) brightness(1.05);
+.cabecera-icono:hover, .cabecera-icono[aria-expanded="true"] { background: #eef6f5; color: var(--color-primario); }
+.cabecera-icono:focus-visible, .cabecera .nav-link:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+/* Buscador (panel de escritorio y el del menú en celular) */
+.cabecera .search-form { width: 100%; margin: 0; }
+.cabecera .search-form .form-control {
+  height: 46px;
+  border: 1px solid #cfe1df;
+  border-right: 0;
+  border-radius: 999px 0 0 999px;
+  padding-left: 1.1rem;
+  background: #f6faf9;
+  color: #1f2d2c;
 }
-.hospital-name {
-  display: flex;
-  flex-direction: column; /* Apila el texto en móviles por defecto */
-  font-weight: 800;
+.cabecera .search-form .form-control:focus { border-color: var(--color-secundario); background: #fff; box-shadow: none; }
+.cabecera .search-form .btn {
+  height: 46px;
+  padding: 0 1.1rem;
+  border-radius: 0 999px 999px 0;
+  background: var(--color-primario);
+  border: 1px solid var(--color-primario);
   color: #fff;
-  text-transform: uppercase;
-  letter-spacing: .4px;
-  font-size: clamp(0.7rem, 3.5vw, 1.1rem); /* Tamaño de fuente responsivo y más agresivo en móviles */
-  line-height: 1.2; /* Mejora el espaciado cuando el texto se ajusta en dos líneas */
+  font-weight: 600;
 }
-.hospital-name-line1, .hospital-name-line2 {
-  text-align: left; /* Asegura alineación a la izquierda cuando se apila */
+.cabecera .search-form .btn:hover, .cabecera .search-form .btn:focus { background: #0f5c55; border-color: #0f5c55; color: #fff; }
+.cabecera-busqueda { flex: 0 0 100%; width: 100%; border-top: 1px solid #e6efee; background: #fff; padding: .9rem 1rem 1rem; }
+.cabecera-busqueda[hidden] { display: none; }
+.cabecera-busqueda .search-form { max-width: 720px; margin: 0 auto; }
+
+/* Celular y tableta: el menú se despliega bajo la franja */
+@media (max-width: 991.98px) {
+  .cabecera { --cabecera-alto: 64px; }
+  .cabecera-logo { height: 44px; }
+  .cabecera .navbar-collapse { flex-basis: 100%; }
+  .cabecera .navbar-collapse > * { margin-left: -.25rem; margin-right: -.25rem; }
+  .cabecera-buscar-movil { padding: .25rem 0 .75rem; }
+  .cabecera .navbar-nav { border-top: 1px solid #e6efee; padding: .25rem 0; max-height: calc(100dvh - 210px); overflow-y: auto; }
+  .cabecera .nav-link { padding: .8rem .35rem; border-bottom: 1px solid #eef3f2; white-space: normal; }
+  .cabecera .nav-link.active { border-bottom-color: #eef3f2; box-shadow: inset 4px 0 0 var(--color-secundario); padding-left: .85rem; }
+  .cabecera .dropdown-toggle::after { margin-left: auto; }
+  .cabecera .dropdown-menu { box-shadow: none; background: #f6faf9; margin: .25rem 0 .5rem; }
+  .cabecera-contacto { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: .75rem .35rem 1rem; font-size: .92rem; }
+  .cabecera-contacto a { color: var(--cabecera-texto); text-decoration: none; display: inline-flex; align-items: center; gap: .45rem; }
+  .cabecera-contacto .bi { color: var(--color-primario); }
 }
-@media (min-width: 992px) {
-  .hospital-name {
-    flex-direction: row; /* Vuelve a una sola línea en escritorio */
-    gap: 0.25em; /* Añade un espacio entre las dos partes */
-  }
-}
-/* Mejorar tocabilidad y legibilidad del menú */
-.navbar .nav-link { color:#fff; padding: .6rem .9rem; font-weight: 700; text-transform: uppercase; letter-spacing: .15px; white-space: normal; border-bottom: 3px solid transparent; border-radius: 0; }
-.navbar .nav-link:hover, .navbar .nav-link:focus { text-decoration: none; border-bottom-color: var(--color-secundario); }
-.navbar .nav-link.active, .navbar .nav-link[aria-current="page"] { border-bottom-color: #fff; }
-/* Asegurar que el botón del menú no se encoja */
-.navbar-toggler {
-  flex-shrink: 0;
-  border: 2px solid rgba(255,255,255,0.3); /* Borde más visible */
-  padding: 0.5rem 0.75rem; /* Padding más generoso para mejor tocabilidad */
-}
-.navbar-toggler:focus {
-  box-shadow: 0 0 0 0.25rem rgba(255,255,255,0.25); /* Focus visible */
-  border-color: rgba(255,255,255,0.6);
-}
-.navbar-toggler-icon {
-  width: 1.5em;
-  height: 1.5em;
-}
-/* En móvil/tablet puede envolver; en desktop forzar una sola línea */
-.navbar .navbar-nav { flex-wrap: wrap; gap: .15rem .4rem; }
-/* Tamaños de logo y fuentes responsivos para el navbar, de menor a mayor */
-@media (min-width: 576px) {
-  .hospital-logo {
-    height: 65px;
-  }
-}
-@media (min-width: 768px) {
-  .hospital-logo {
-    height: 84px;
-  }
-}
-@media (min-width: 992px) {
-  .hospital-logo {
-    height: 100px;
-  }
-  .navbar .navbar-brand {
-    gap: .75rem; /* Aumentar el gap en desktop */
-  }
-}
-@media (min-width: 1200px) {
-  .hospital-logo {
-    height: 120px;
-  }
-  .navbar .nav-link { padding: .5rem .8rem; font-size: .98rem; }
-}
-/* Ajuste fino para pantallas extra pequeñas para evitar superposición */
 @media (max-width: 380px) {
-  .hospital-logo {
-    height: 40px; /* Logo aún más pequeño */
-  }
-  .navbar .navbar-brand {
-    gap: .25rem; /* Espacio entre logo y texto más pequeño */
-    max-width: 70%; /* Limitar ancho máximo para evitar superposición con botón de menú */
-  }
-  .hospital-name {
-    font-size: 0.7rem; /* Forzar un tamaño de fuente mínimo más pequeño */
-    letter-spacing: 0.2px; /* Reducir letter-spacing para mejor ajuste */
-  }
-  .navbar-toggler {
-    padding: 0.25rem 0.5rem; /* Reducir padding del botón de menú */
-  }
+  .cabecera-logo { height: 38px; }
+  .cabecera-nombre-1 { font-size: .66rem; }
+  .cabecera-nombre-2 { font-size: 1rem; }
 }
-/* Disposición horizontal del menú en pantallas grandes */
+/* Escritorio: todo en una fila; el menú al centro */
 @media (min-width: 992px) {
-/* Ajustar espacio vertical para proporción más compacta */
-  .navbar .navbar-brand {
-    padding-top: .25rem;
-    padding-bottom: .25rem;
-  }
-/* Ensanchado más notorio en escritorio */
-  .hospital-logo { --logo-scale-x: 1.10; }
-/* Permitir wrap en pantallas muy grandes para evitar corte de elementos */
-  .navbar .navbar-nav { flex-direction: row; align-items: center; gap: .2rem .55rem; flex-wrap: wrap; justify-content: center; }
-  .navbar .nav-link {
-    white-space: nowrap;
-    width: auto;
-    border-radius: 0;
-  }
-  .navbar .nav-link:hover, .navbar .nav-link:focus { background: transparent; }
-/* Alinear el buscador a la derecha en la fila superior */
-  .navbar .nav-top .search-form { margin-left: auto; flex: 0 0 auto; width: clamp(260px, 20vw, 400px); min-width: 220px; }
-/* Centrar el grupo de navegación entre marca y buscador */
-  .navbar .container-fluid { display: flex; align-items: stretch; flex-direction: column; }
-  .navbar .navbar-collapse.nav-bottom { display: flex !important; flex: 0 0 auto; width: 100%; }
-  .navbar .navbar-collapse.nav-bottom .navbar-nav { justify-content: center; width: 100%; min-width: 0; }
-/* Altura y sombra del header para separarlo del contenido */
-  .navbar { min-height: 86px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+  /* navbar-expand-lg pone todo en una fila; el panel del buscador debe ir debajo */
+  .navbar.cabecera { flex-wrap: wrap; }
+  .cabecera .cabecera-fila { flex-wrap: nowrap; }
+  .cabecera .navbar-collapse { align-self: stretch; }
+  .cabecera .navbar-nav { align-self: stretch; align-items: stretch; gap: 1.6rem; }
+  .cabecera .nav-item { display: flex; }
+  .cabecera .nav-link { padding: 0 .1rem; }
+  /* El logo y el nombre no se encogen: si falta espacio se ajusta el menú, no se montan encima */
+  .cabecera-marca { flex: 0 0 auto; }
+  .cabecera .navbar-collapse { min-width: 0; }
+  .cabecera .dropdown-menu { margin-top: 0; min-width: 17rem; border-top: 3px solid var(--color-secundario); border-radius: 0 0 var(--radius) var(--radius); }
+  .cabecera .dropdown:hover > .dropdown-menu { display: block; }
+  /* El menú de servicios es largo: dos columnas para que no se salga de la pantalla */
+  #navbarDropdownAtencion + .dropdown-menu { columns: 2; column-gap: .25rem; width: 36rem; left: 50%; transform: translateX(-50%); }
+  #navbarDropdownAtencion + .dropdown-menu .dropdown-item { white-space: normal; }
+  #navbarDropdownAtencion + .dropdown-menu li { break-inside: avoid; }
+  #navbarDropdownAtencion + .dropdown-menu li:first-child { column-span: all; }
 }
-/* Ajuste adicional para pantallas muy grandes (1400px+) para evitar corte */
-@media (min-width: 1400px) {
-  .navbar .navbar-nav { gap: .3rem .6rem; }
-  .navbar .nav-link { padding: .5rem .9rem; }
+/* Tabletas grandes y portátiles pequeños (992–1199 px, p. ej. iPad Pro 13" vertical): menú más compacto */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .cabecera .cabecera-fila { gap: .5rem; padding: 0 .75rem; }
+  .cabecera .navbar-nav { gap: .8rem; }
+  .cabecera .nav-link { font-size: .9rem; }
+  .cabecera-marca { gap: .45rem; }
+  .cabecera-logo { height: 42px; }
+  .cabecera-nombre-1 { font-size: .62rem; letter-spacing: .2px; }
+  .cabecera-nombre-2 { font-size: .98rem; }
+  .cabecera-icono { width: 38px; height: 38px; font-size: 1.15rem; }
 }
-@media (min-width: 992px) {
-  .navbar .dropdown:hover > .dropdown-menu { display: block; }
-  .navbar .dropdown-toggle:focus { text-decoration: none; }
+@media (min-width: 1280px) {
+  .cabecera .navbar-nav { gap: 2.2rem; }
 }
-/* Búsqueda */
-.search-form { margin-left: auto; width: clamp(300px, 34vw, 640px); }
-.search-form .input-group { width: 100%; }
-.search-form .form-control { 
-  border: none; 
-  background: rgba(255,255,255,.12);
-  color: #fff;
-  height: 38px;
-  border-radius: .375rem 0 0 .375rem;
-}
-.search-form .form-control::placeholder { color: rgba(255,255,255,.8); }
-.search-form .form-control:focus { background: rgba(255,255,255,.18); box-shadow: none; color: #fff; }
-.search-form .btn { 
-  background: var(--color-secundario);
-  color: #fff; 
-  border: 1px solid var(--color-secundario);
-  height: 38px; 
-  border-radius: 0 .375rem .375rem 0;
-}
-.search-form .btn:hover, .search-form .btn:focus { background: #058772; border-color: #058772; color: #fff; }
-@media (min-width: 1400px) {
-  .search-form { width: clamp(360px, 28vw, 560px); }
-}
-/* --- Navbar - Componentes (reemplaza inline styles) --- */
-.navbar-lema { font-size: 0.9rem; white-space: nowrap; }
-.navbar-search-desktop { width: 280px; }
-/* Enlace "Portal Institucional" que layout.js agrega al menú */
-.nav-link.nav-link-portal { color: #ffc107 !important; }
 
 /* ======================================================================
-   5. Pie de página — Tarjeta institucional, botones rápidos, barra GOV.CO final y copyright.
+   5. Pie de página — Datos institucionales en cuatro columnas, derechos y franja GOV.CO final.
    ====================================================================== */
 
-/* --- Estilos del Footer y Barra Final --- */
-/* Estilos para el footer */
-footer {
-  background-color: #f8f9fa;
-  padding-top: 3rem;
-  padding-bottom: 0;
-  margin-top: 3rem;
-  width: 100%;
-  position: relative;
-  z-index: 1;
-  display: block;
-  visibility: visible;
-  opacity: 1;
-  height: auto;
-  overflow: visible;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-/* Asegurar que el footer sea visible en modo normal */
-body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer {
-  background-color: #f8f9fa;
-  color: #212529;
-}
-body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer a {
-  color: #0a58ca;
-}
-body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted {
-  color: #5c636a;
-}
-/* Tarjeta institucional en el footer */
-.footer-institutional-card {
-  max-width: 1100px;
-  border-radius: 2rem;
-  width: 95%;
-  margin: 0 auto 3rem auto;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-  overflow: hidden;
-}
-/* Botones rápidos del footer: tipografía, colores institucionales y animaciones */
-/* Estilos base para todos los botones del footer */
-.footer-institutional-card .btn,
-.quicklink-btn,
-.btn-mapa,
-.btn-politicas,
-.btn-contacto,
-.btn-estadisticas,
-.btn-email {
-  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Helvetica, sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  transition: all 0.3s ease-in-out;
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
-  border: 2px solid var(--color-secundario, #069681);
-  color: var(--color-secundario, #069681);
-  background-color: transparent;
-  padding: 0.5rem 1.25rem;
-  text-transform: none;
-  min-width: 140px;
-  margin: 0.25rem;
-  text-align: center;
+/* Pie institucional compacto: franja verde oscuro con cuatro columnas (entidad y redes,
+   contacto, horario, enlaces), línea de derechos y, al final, la franja GOV.CO obligatoria */
+footer.pie { margin-top: 3rem; background: var(--color-primario, #164443); color: #e3efed; font-size: .92rem; line-height: 1.55; }
+.pie-contenido { padding: 2.5rem 0 0; }
+/* Columnas: una en celular, dos en tableta y portátil pequeño, cuatro desde 1200 px (más ancho para contacto) */
+.pie-columnas { display: grid; gap: 1.75rem 2rem; }
+@media (min-width: 576px) { .pie-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .pie-columnas { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); } }
+.pie a { color: #fff; text-decoration: none; }
+.pie a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pie a:focus-visible, .pie .enlace-preferencias-cookies:focus-visible { outline: 2px solid #ffc107; outline-offset: 2px; border-radius: 2px; }
+.pie-marca { display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem; }
+.pie-marca img { width: 46px; height: auto; flex: none; }
+.pie-nombre { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.25; color: #fff; }
+.pie-nombre span { display: block; font-size: .85rem; font-weight: 300; color: #cfe5e2; }
+.pie-lema { margin: .2rem 0 0; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: #9fd3c9; }
+.pie-titulo { margin-bottom: .75rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9fd3c9; }
+.pie-dato { display: flex; gap: .55rem; margin-bottom: .6rem; }
+.pie-dato i { flex: none; color: #9fd3c9; line-height: 1.55; }
+.pie-dato a { overflow-wrap: break-word; }
+.pie-horario { margin: 0; }
+.pie-horario dt { font-weight: 700; color: #fff; }
+.pie-horario dd { margin: 0 0 .5rem; }
+.pie-enlaces li { margin-bottom: .4rem; }
+.pie-redes { display: flex; gap: .5rem; margin-top: .25rem; }
+.pie-redes a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50px;
-  box-shadow: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  font-size: 1.1rem;
+  transition: background-color .2s ease;
 }
-/* Efecto hover para todos los botones */
-.footer-institutional-card .btn:hover,
-.quicklink-btn:hover,
-.btn-mapa:hover,
-.btn-politicas:hover,
-.btn-contacto:hover,
-.btn-estadisticas:hover,
-.btn-email:hover {
-  color: #fff;
-  background-color: var(--color-secundario, #069681);
-  border-color: var(--color-secundario, #069681);
-  box-shadow: 0 4px 12px rgba(6, 150, 129, 0.25);
-  transform: translateY(-2px);
-}
-/* Efecto active para todos los botones */
-.footer-institutional-card .btn:active,
-.quicklink-btn:active,
-.btn-mapa:active,
-.btn-politicas:active,
-.btn-contacto:active,
-.btn-estadisticas:active,
-.btn-email:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-/* Estilos para los íconos dentro de los botones */
-.quicklink-btn i,
-.btn-mapa i,
-.btn-politicas i,
-.btn-contacto i,
-.btn-estadisticas i,
-.btn-email i {
-  font-size: 1.1em;
-  transition: transform 0.3s ease;
-}
-/* Efecto hover para los íconos */
-.quicklink-btn:hover i,
-.btn-mapa:hover i,
-.btn-politicas:hover i,
-.btn-contacto:hover i,
-.btn-estadisticas:hover i,
-.btn-email:hover i {
-  transform: translateX(3px);
-}
-/* Estilo para el foco accesible */
-.quicklink-btn:focus-visible,
-.btn-mapa:focus-visible,
-.btn-politicas:focus-visible,
-.btn-contacto:focus-visible,
-.btn-estadisticas:focus-visible,
-.btn-email:focus-visible { 
-  outline: 3px solid #ffbf47;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(255, 191, 71, 0.3);
-}
-/* Aplicar el mismo estilo a todos los botones */
-.quicklink-btn.btn-mapa,
-.quicklink-btn.btn-politicas,
-.quicklink-btn.btn-contacto,
-.quicklink-btn.btn-estadisticas,
-.quicklink-btn.btn-email {
-  color: var(--color-secundario, #069681);
-  border-color: var(--color-secundario, #069681);
-}
-/* Definir el color de hover consistente con el menú */
-/* Footer GOV bar: misma cuadrícula, mayor altura y logos más grandes */
-.gov-final-bar > .container-fluid { max-width: 1440px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; min-height: 56px !important; }
-.gov-final-bar img { height: 40px !important; width: auto; margin-right: 12px; }
-.gov-final-bar a { color: #fff; }
-/* Barra final de GOV.CO */
-.gov-final-bar {
-  background: #0b5ed7;
-  color: #fff;
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  background-color: #3366cc;
+.pie-redes a:hover { background: #069681; text-decoration: none; }
+.pie-legal {
   display: flex;
-  align-items: center;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 1rem;
-  text-align: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem 1.5rem;
+  margin-top: 1.75rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(255,255,255,.15);
+  font-size: .8rem;
+  color: #cfe5e2;
 }
-/* En pantallas más grandes, cambiar a disposición horizontal */
-@media (min-width: 768px) {
-  .gov-final-bar {
-    flex-direction: row;
-    justify-content: space-between;
-    min-height: 48px; /* Restaurar altura mínima en desktop */
-  }
+.pie .enlace-preferencias-cookies { color: #fff; }
+/* En celular, las columnas de enlaces van en dos columnas para no alargar el pie */
+@media (max-width: 575.98px) {
+  .pie-contenido { padding-top: 2rem; }
+  .pie-enlaces { columns: 2; column-gap: 1rem; }
+  .pie-horario { display: grid; grid-template-columns: auto 1fr; gap: .15rem 1rem; }
+  .pie-horario dd { margin: 0; }
+  .pie-enlaces li { break-inside: avoid; }
 }
-/* Footer */
-.footer-titulo { color: #069681; font-size: 2.3rem; letter-spacing: -1px; overflow-wrap: break-word; }
-.gov-final-logo { height: 32px; margin-right: 12px; }
-.copyright-bar { background: #212529 !important; color: #fff !important; width: 100% !important; }
-.copyright-texto { color: #fff !important; padding: 0 1rem; }
-.copyright-texto strong { color: #fff !important; }
+/* Franja final GOV.CO (obligatoria) */
+.gov-final-bar { background: #3366cc; }
+.gov-final-bar .container { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; min-height: 56px; padding-top: .5rem; padding-bottom: .5rem; }
+.gov-final-logo { height: 32px; width: auto; }
 
 /* ======================================================================
    6. Barra de accesibilidad y aviso de cookies — Los modos de contraste están en css/accesibilidad.css.
@@ -711,46 +569,50 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
   visibility: visible; 
   transform: translateY(-50%) translateX(-2px); 
 }
-/* Ubicación en móviles: barra inferior fija y fluida */
-@media (max-width: 768px) {
+/* La barra queda plegada detrás de un botón redondo en la esquina inferior derecha
+   (js/accesibilidad.js le pone .abierta) y se despliega como columna encima de él. */
+  .acc-abrir {
+    position: fixed;
+    right: 12px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--color-primario);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    box-shadow: 0 4px 14px rgba(0,0,0,.3);
+  }
+  .acc-abrir:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
   .accessibility-buttons-container {
+    display: none;
     top: auto;
-    bottom: calc(env(safe-area-inset-bottom, 0) + 12px);
-    left: 0;
-    right: 0;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 74px);
+    right: 12px;
     transform: none;
-    flex-direction: row;
-    flex-wrap: wrap; /* permite salto de línea si no cabe */
-    justify-content: center;
-    align-items: center;
-    border-radius: 12px;
-    padding: 6px 8px;
-    gap: 6px;
-    margin: 0 8px; /* separa de los bordes laterales */
+    border-radius: 14px;
+    padding: 8px;
+    gap: 8px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.3);
   }
+  .accessibility-buttons-container.abierta { display: flex; }
+  /* El botón flotante de accesibilidad queda sobre la parte derecha de la franja GOV.CO, que
+     está vacía (los logos van a la izquierda): no hace falta espacio extra al final. */
+@media (max-width: 768px) {
   .accessibility-buttons-container .btn {
-    width: 38px;
-    height: 38px;
-    font-size: .95rem;
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
   }
-  /* Espacio al final de la página para que la barra flotante (≈50px + 12px de margen) no tape
-     el copyright ni "Preferencias de cookies". !important para ganarle a .py-3 de Bootstrap. */
-  .copyright-bar { padding-bottom: calc(1rem + 66px + env(safe-area-inset-bottom, 0px)) !important; }
 /* En pantallas táctiles, ocultar tooltip para evitar desbordes */
   @media (pointer: coarse) {
     .accessibility-buttons-container .btn::after { display: none; }
-  }
-}
-/* Extra pequeño: reducir ligeramente tamaño y aumentar wrap */
-@media (max-width: 360px) {
-  .accessibility-buttons-container {
-    gap: 4px;
-    padding: 6px;
-  }
-  .accessibility-buttons-container .btn {
-    width: 34px;
-    height: 34px;
-    font-size: .9rem;
   }
 }
 /* Iconos más legibles dentro de la barra de accesibilidad */
@@ -805,7 +667,8 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
 }
 .cookie-banner .cookie-acciones .btn {
   flex: 1 1 0;
-  min-width: 8rem;
+  min-width: 10rem;
+  white-space: nowrap;
   background-color: #f8f9fa;
   border-color: #f8f9fa;
   color: #164443;
@@ -818,7 +681,7 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
   outline: 3px solid #ffc107;
   outline-offset: 2px;
 }
-/* Enlace "Preferencias de cookies" en la barra de copyright */
+/* Enlace "Preferencias de cookies" en la línea de derechos del pie */
 .enlace-preferencias-cookies {
   background: none;
   border: 0;
@@ -833,6 +696,8 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
 @media (max-width: 576px) {
   .cookie-banner { padding: 1rem 0; }
   .cookie-banner .cookie-text { font-size: 0.85rem; }
+  /* En pantallas de 320 px los dos botones de 10rem no caben lado a lado */
+  .cookie-banner .cookie-acciones .btn { min-width: 0; padding-left: 1rem; padding-right: 1rem; }
 }
 .enlace-preferencias-cookies:focus-visible {
   outline: 2px solid #ffc107;
@@ -890,7 +755,7 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
   /* Altura mínima responsiva para mantener proporción visual */
   min-height: clamp(220px, 30vw, 420px);
   background-color: transparent;
-  background-image: url('/imagenes/promoción-y prevención-banner.webp');
+  background-image: url('/imagenes/servicios/promocion-prevencion-banner.webp');
   background-repeat: no-repeat;
   background-position: center;         /* Mejor equilibrio visual */
   background-size: cover;            /* Ocupa todo el área sin bandas */
@@ -910,23 +775,19 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
    Cuando llegue, ponerla en /imagenes/ y cambiar "none" por url('/imagenes/<nombre-real>.webp').
    Mientras tanto queda sin foto (si se quita esta línea mostraría la de Promoción y Prevención). */
 .hero-promocion.hero-bg-consulta-externa { background-image: none; }
-.hero-promocion.hero-bg-cuidado-oral { background-image: url('/imagenes/odontologia-banner.webp'); }
-.hero-promocion.hero-bg-diagnostico { background-image: url('/imagenes/diagnostico-banner.webp'); }
-.hero-promocion.hero-bg-hospitalizacion { background-image: url('/imagenes/hospitalizacion-banner-sin-logo.webp'); }
-.hero-promocion.hero-bg-laboratorio { background-image: url('/imagenes/laboratorio-banner.webp'); }
-.hero-promocion.hero-bg-partos { background-image: url('/imagenes/Partos-banner.webp'); }
-.hero-promocion.hero-bg-urgencias { background-image: url('/imagenes/urgencias-banner.webp'); }
+.hero-promocion.hero-bg-cuidado-oral { background-image: url('/imagenes/servicios/odontologia-banner.webp'); }
+.hero-promocion.hero-bg-diagnostico { background-image: url('/imagenes/servicios/diagnostico-banner.webp'); }
+.hero-promocion.hero-bg-hospitalizacion { background-image: url('/imagenes/servicios/hospitalizacion-banner.webp'); }
+.hero-promocion.hero-bg-laboratorio { background-image: url('/imagenes/servicios/laboratorio-banner.webp'); }
+.hero-promocion.hero-bg-partos { background-image: url('/imagenes/servicios/partos-banner.webp'); }
+.hero-promocion.hero-bg-urgencias { background-image: url('/imagenes/servicios/urgencias-banner.webp'); }
 /* --- Hero Participa (banner) --- */
 .hero-participa {
   padding: 0;
   width: 100%;
   height: 400px;
   background-color: var(--color-primario);
-  background-image: url('/imagenes/participa-banner.webp');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  background: url('../imagenes/participa.webp') no-repeat center center/cover;
+  background: url('../imagenes/institucional/participa-banner.webp') no-repeat center center/cover;
   min-height: 300px;
   position: relative;
   margin-bottom: 3rem;
@@ -951,30 +812,6 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
   }
 }
 /* --- Estilos personalizados para la sección Participa --- */
-/* Carrusel full width mínimo y 100% responsivo */
-.fullwidth-carousel { background: #fff; }
-.fullwidth-carousel .carousel-inner { width: 100%; }
-/* Carrusel: mostrar imagen completa (sin recorte) */
-#carouselHospital { overflow: hidden; }
-#carouselHospital .carousel-item { height: auto; }
-/* Ajuste para las imágenes del carrusel principal */
-/* Se establece una altura máxima para evitar que las imágenes sean demasiado grandes en pantallas de escritorio,
-   pero se permite que la altura se ajuste automáticamente para mantener la proporción. */
-#carouselHospital .carousel-item img {
-  display: block;
-  height: auto;
-  max-height: 70vh;
-  object-fit: contain;
-  object-position: center;
-  width: 100%;
-  background-color: #e9ecef;
-}
-/* Estilo para imágenes de carrusel dentro de tarjetas de noticias */
-/* Controles discretos en desktop, ocultos en móviles */
-.fullwidth-carousel .carousel-control-prev, .fullwidth-carousel .carousel-control-next { filter: none; }
-@media (max-width: 768px) {
-  .fullwidth-carousel .carousel-control-prev, .fullwidth-carousel .carousel-control-next { display: none; }
-}
 /* Área táctil mínima de 24 × 24 px (WCAG 2.5.8) para controles que se ven más pequeños:
    un pseudo-elemento invisible, centrado sobre el control, amplía la zona que recibe el toque
    sin cambiar cómo se ve ni mover nada. Los controles prev/next ya son position:absolute. */
@@ -992,179 +829,6 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
   height: max(100%, 24px);
   transform: translate(-50%, -50%);
 }
-/* Indicadores compactos */
-.fullwidth-carousel .carousel-indicators [data-bs-target] {
-  width: 12px; height: 12px; border-radius: 50%;
-}
-/* --- Carrusel Principal - Botones de Acción --- */
-/*
-  Contenedor del botón. Lo centramos horizontalmente y lo posicionamos
-  en la parte inferior para no interferir con el contenido principal de la imagen.
-*/
-#carouselHospital .carousel-caption {
-  position: absolute;
-  bottom: 10%; /* Un poco más abajo para mejor visibilidad */
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%; /* Ancho relativo para adaptarse */
-  max-width: 500px; /* Ancho máximo para que no sea demasiado grande en pantallas anchas */
-  padding: 0; /* Quitamos padding para que el botón defina el espacio */
-  text-align: center; /* Centra el botón dentro del caption */
-  display: block !important; /* Asegura visibilidad en todos los tamaños */
-}
-/* Estilo del botón de acción del carrusel - más pequeño y refinado */
-.carousel-action-btn {
-  background-color: rgba(6, 150, 129, 0.9); /* Verde institucional con transparencia */
-  border: 1px solid rgba(255, 255, 255, 0.7); /* Borde más sutil */
-  color: #fff;
-  font-weight: 600; /* Un poco menos grueso */
-  padding: 0.6rem 1.25rem; /* Padding reducido para un botón más pequeño */
-  border-radius: 50px;
-  text-transform: none; /* Quitamos mayúsculas para un look más amigable */
-  letter-spacing: 0;
-  font-size: clamp(0.85rem, 1.2vw, 1rem); /* Tamaño de fuente ligeramente más pequeño */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-  transition: all 0.3s ease;
-  text-decoration: none;
-  display: inline-block; /* Asegura que el botón no ocupe todo el ancho */
-  white-space: nowrap; /* Evita que el texto del botón se parta */
-}
-.carousel-action-btn:hover {
-  background-color: #047a67;
-  border-color: #fff;
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-  color: #fff;
-}
-/* Ajustes para pantallas muy pequeñas (móviles en vertical) */
-@media (max-width: 576px) {
-  #carouselHospital .carousel-caption {
-    bottom: 8%; /* Un poco más abajo en móviles */
-  }
-  .carousel-action-btn {
-    width: 80%; /* Ocupa un buen ancho pero deja márgenes */
-    padding: 0.5rem 1rem; /* Aún más pequeño para móviles */
-  }
-}
-/* --- Carrusel Principal - Index --- */
-.fullwidth-carousel .carousel-item img.carousel-img {
-    height: auto;
-    min-height: 250px;
-    max-height: 600px;
-    object-fit: cover;
-    object-position: center;
-}
-/* --- Animaciones: Nuestros Servicios (cards) --- */
-.servicios {
-  position: relative;
-  border-radius: 14px;
-  overflow: hidden; /* ya está en HTML, reforzamos */
-  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
-  will-change: transform, box-shadow;
-  box-shadow: 0 8px 18px rgba(0,0,0,.08);
-}
-.servicios .card-img-top {
-  transition: transform .6s cubic-bezier(.22,.61,.36,1);
-  transform-origin: center center;
-  width: 100%;
-  height: clamp(220px, 28vw, 340px);
-  object-fit: cover;
-  display: block;
-}
-.servicios:hover, .servicios:focus-within {
-  transform: translateY(-10px);
-  box-shadow: 0 18px 40px rgba(0,0,0,.16);
-}
-.servicios:hover .card-img-top, .servicios:focus-within .card-img-top {
-  transform: scale(1.1);
-}
-/* Resalte sutil con halo */
-.servicios::after {
-  content: "";
-  position: absolute; inset: 0;
-  pointer-events: none;
-  background: radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,.22), transparent 60%),
-              linear-gradient(180deg, rgba(6,150,129,.2), rgba(6,150,129,0));
-  opacity: 0; transition: opacity .35s ease;
-}
-.servicios:hover::after, .servicios:focus-within::after { opacity: 1; }
-/* Accesible: estados focus visibles para tarjetas clicables dentro */
-.servicios a:focus, .servicios button:focus { outline: 2px solid rgba(6,150,129,.65); outline-offset: 2px; }
-/* Respeto a usuarios que prefieren menos movimiento */
-@media (prefers-reduced-motion: reduce) {
-  .servicios, .servicios .card-img-top { transition: none; }
-  .servicios:hover, .servicios:focus-within { transform: none; box-shadow: 0 6px 16px rgba(0,0,0,.06); }
-  .servicios .card-body > * { opacity: 1; transform: none; transition: none; }
-}
-/* Tarjetas e iconos de servicios */
-.servicios .card {
-  border: 3px solid var(--color-secundario); /* Marco verde de la página */
-  border-radius: 20px; /* Esquinas más redondeadas */
-  overflow: hidden;
-  background: #fff; /* Fondo claro para dar protagonismo a la imagen */
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), 0 6px 16px rgba(0,0,0,.08); /* Sombra interior sutil + sombra exterior */
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; /* Animación en la tarjeta, no en la imagen */
-  will-change: transform, box-shadow, border-color;
-}
-.servicios .card:hover {
-  transform: translateY(-4px);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.65), 0 14px 32px rgba(0,0,0,.14), 0 0 0 4px rgba(5,135,114,.10); /* Ring sutil con verde */
-  border-color: #047a67; /* Verde un poco más oscuro al hover */
-}
-/* Cambio sutil de color de título en hover de la tarjeta */
-.servicios .card:hover .card-title {
-  color: var(--color-secundario);
-}
-/* Accesibilidad: resaltar cuando el contenido interno recibe foco */
-.servicios .card:focus-within {
-  outline: 3px solid #ffbf47; /* Amarillo GOV accesible */
-  outline-offset: 3px;
-}
-/* Nueva disposición: imagen arriba y contenido abajo */
-.servicios .card-body {
-  padding: 1rem 1.25rem 1.25rem;
-}
-/* Sección de servicios: fondo claro y separación del contenido */
-.servicios-section {
-  background: #f8fbfb;
-  border: 2px solid rgba(5,135,114,.15); /* Borde verde sutil alrededor de la sección */
-  border-radius: 20px;
-  padding: 1rem 1.25rem 1.25rem;
-}
-.servicios .card-title {
-  color: #164443; /* Color de marca, legible sobre fondo claro */
-  font-weight: 700;
-  font-size: 1.45rem; /* Título más protagonista */
-  margin-bottom: .25rem;
-  line-height: 1.25;
-}
-.servicios .card-text {
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 1.25rem;
-  display: inline-block;            /* Caja compacta detrás del texto */
-  background-color: rgba(0,0,0,.55);/* Un poco más claro que el título */
-  padding: .25rem .5rem;            /* Espaciado interno para legibilidad */
-  border-radius: .375rem;           /* Consistencia visual */
-  line-height: 1.35;               /* Mejora lectura en varias líneas */
-}
-.servicios .btn-overlay {
-  /* Verde institucional un tono más oscuro: texto blanco con contraste 5,2:1 (WCAG AA) */
-  background-color: #057a69;
-  border-color: #057a69;
-  color: #fff;
-  font-weight: 700;
-  padding: .5rem .9rem;
-  border-radius: .5rem;
-  box-shadow: 0 6px 14px rgba(0,0,0,.12);
-}
-.servicios .btn-overlay:hover {
-  background-color: #046457;
-  border-color: #046457;
-  box-shadow: 0 10px 20px rgba(0,0,0,.16);
-}
-/* Micro-animación de la flecha del botón */
-.servicios .btn-overlay i { transition: transform .2s ease; }
-.servicios .btn-overlay:hover i { transform: translateX(3px); }
 /* Enlaces de interés: tarjetas hover suaves */
 .hover-card {
   transition: transform .3s ease, box-shadow .3s ease;
@@ -1177,45 +841,628 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
 /* Animación de Zoom en la imagen */
 .hover-card .card-img-top { transition: transform 0.5s ease; }
 .hover-card:hover .card-img-top { transform: scale(1.05); }
-/* Enlaces de interés: cajas de logos institucionales */
-.institution-logo-box {
-  width: 120px;
-  height: 120px;
-  background: #ffffff;
-  border: 4px solid transparent;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-  padding: 12px;
-}
-.institution-logo-box img {
+/* --- Inicio: banner de servicios (js/inicio.js) ---
+   Cada diapositiva: foto a todo el ancho y el texto en HTML a la izquierda, sobre un velo blanco.
+   En celular la foto va arriba y el texto debajo. El cambio es un fundido de 0,35 s; la foto se
+   acerca despacio mientras está activa y el texto entra con un desplazamiento corto. */
+.hero-servicios { --hero-duracion: 4s; /* tiempo de cada servicio en pantalla */ background: #fff; padding: 0; } /* sin el relleno general de section */
+.hero-servicios .carousel-item { position: relative; overflow: hidden; background: #eef4f3; }
+/* Todas las diapositivas apiladas en la misma celda: el banner toma la altura de la más alta y
+   no cambia al pasar de un servicio a otro (si no, en celular lo de abajo saltaría con cada
+   cambio, porque los textos tienen largos distintos). Las que no están activas quedan ocultas. */
+#heroServicios .carousel-inner { display: grid; }
+#heroServicios .carousel-item { display: block; grid-area: 1 / 1; visibility: hidden; margin-right: 0; }
+#heroServicios .carousel-item.active,
+#heroServicios .carousel-item-next,
+#heroServicios .carousel-item-prev { visibility: visible; }
+.hero-servicios.carousel-fade .carousel-item,
+#heroServicios.carousel-fade .carousel-item { transition: opacity .35s ease; }
+#heroServicios.carousel-fade .active.carousel-item-start,
+#heroServicios.carousel-fade .active.carousel-item-end { transition: opacity 0s .35s; }
+.hero-servicios-img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
+  aspect-ratio: 1920 / 501;
+  min-height: 340px;
+  object-fit: cover;
+  object-position: right center;
+  transform-origin: 75% 50%;
 }
-.institution-logo-box.is-green { border-color: #28a745; box-shadow: 0 8px 24px rgba(40,167,69,0.15); }
-.institution-logo-box.is-red { border-color: #dc3545; box-shadow: 0 8px 24px rgba(220,53,69,0.15); }
-.institution-logo-box.is-blue { border-color: #007bff; box-shadow: 0 8px 24px rgba(0,123,255,0.15); }
-.institution-logo-box.is-blue2 { border-color: #3366cc; box-shadow: 0 8px 24px rgba(51,102,204,0.15); }
-.institution-logo-box.is-gray { border-color: #5c636a; box-shadow: 0 8px 24px rgba(108,117,125,0.15); }
-.institution-logo-box.is-success { border-color: #198754; box-shadow: 0 8px 24px rgba(25,135,84,0.15); }
-.institution-logo-box.is-info { border-color: #0dcaf0; box-shadow: 0 8px 24px rgba(13,202,240,0.15); }
-.institution-logo-box.is-warning { border-color: #ffc107; box-shadow: 0 8px 24px rgba(255,193,7,0.15); }
-.institution-logo-box.pad-8 { padding: 8px; }
-/* Controles del carrusel de enlaces (reemplazo de estilos inline) */
-.enlaces-control { width: 5%; }
-.enlaces-control.prev { left: -50px; }
-.enlaces-control.next { right: -50px; }
-.control-circle {
-  background: rgba(22, 68, 67, 0.8);
+.hero-servicios .carousel-item.active .hero-servicios-img { animation: hero-acercar 5s ease-out both; }
+.hero-servicios-texto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.9) 34%, rgba(255,255,255,0) 62%);
+}
+.hero-servicios-texto .container > * { max-width: 34rem; }
+.hero-servicios .carousel-item.active .hero-servicios-texto .container > * { animation: hero-entrar .4s ease-out both; }
+.hero-servicios .carousel-item.active .hero-servicios-texto .container > :nth-child(2) { animation-delay: .06s; }
+.hero-servicios .carousel-item.active .hero-servicios-texto .container > :nth-child(3) { animation-delay: .12s; }
+.hero-servicios .carousel-item.active .hero-servicios-texto .container > :nth-child(4) { animation-delay: .18s; }
+.hero-servicios-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-bottom: .5rem;
+  color: #057a69;
+  font-weight: 700;
+  font-size: .9rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.hero-servicios-titulo {
+  margin-bottom: .5rem;
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--color-primario);
+}
+.hero-servicios-desc { margin-bottom: 1.25rem; font-size: 1.1rem; color: #2b3b3a; }
+.hero-servicios-btn {
+  background: #057a69;
+  border: 0;
+  color: #fff;
+  font-weight: 700;
+  padding: .7rem 1.4rem;
+  border-radius: 50px;
+  box-shadow: 0 6px 16px rgba(5,122,105,.3);
+}
+.hero-servicios-btn:hover, .hero-servicios-btn:focus-visible { background: #046457; color: #fff; }
+.hero-servicios-btn i { transition: transform .2s ease; }
+.hero-servicios-btn:hover i { transform: translateX(4px); }
+/* Flechas: círculo oscuro para que se vean sobre el velo blanco y sobre la foto */
+.hero-servicios .carousel-control-prev,
+.hero-servicios .carousel-control-next { width: 4rem; opacity: 1; }
+.hero-servicios .carousel-control-prev-icon,
+.hero-servicios .carousel-control-next-icon {
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  background-color: rgba(22,68,67,.75);
+  background-size: 45%;
+}
+.hero-servicios .carousel-control-prev:hover .carousel-control-prev-icon,
+.hero-servicios .carousel-control-next:hover .carousel-control-next-icon { background-color: var(--color-primario); }
+/* Barra de fichas: una por servicio; la activa se llena mientras el servicio está en pantalla */
+.hero-servicios-barra { background: var(--color-primario); padding: .6rem 0; }
+.hero-pausa {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.7);
+  background: transparent;
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.hero-pausa:hover { background: rgba(255,255,255,.15); }
+/* Si las fichas no caben, la fila se desplaza de lado y el borde derecho se desvanece
+   para que se note que hay más */
+.hero-fichas {
+  display: flex;
+  gap: .4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 2.5rem 2px 2px;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+}
+.hero-fichas::-webkit-scrollbar { display: none; }
+.hero-ficha {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: .45rem .9rem;
+  border: 0;
+  border-radius: 50px;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.hero-ficha:hover { background: rgba(255,255,255,.22); }
+.hero-ficha.activa { background: #fff; color: var(--color-primario); }
+.hero-ficha-progreso {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0;
+  background: var(--color-secundario);
+}
+.hero-ficha.activa .hero-ficha-progreso { animation: hero-progreso var(--hero-duracion) linear forwards; }
+.hero-servicios.en-pausa .hero-ficha-progreso,
+.hero-servicios.en-pausa .hero-servicios-img { animation-play-state: paused; }
+/* Consultorio Rosado: servicio destacado, en rosa (como su tarjeta en accesos rápidos) */
+.hero-rosado .hero-servicios-rotulo { color: #ad1457; }
+.hero-rosado .hero-servicios-titulo { color: #ad1457; }
+.hero-rosado .hero-servicios-btn { background: #c2185b; box-shadow: 0 6px 16px rgba(194,24,91,.35); }
+.hero-rosado .hero-servicios-btn:hover, .hero-rosado .hero-servicios-btn:focus-visible { background: #ad1457; }
+.hero-ficha-rosado { background: #c2185b; }
+.hero-ficha-rosado:hover { background: #d81b60; }
+.hero-ficha-rosado.activa { background: #fff; color: #ad1457; }
+.hero-ficha-rosado .hero-ficha-progreso { background: #e75480; }
+@keyframes hero-progreso { from { width: 0; } to { width: 100%; } }
+@keyframes hero-acercar { from { transform: scale(1); } to { transform: scale(1.06); } }
+@keyframes hero-entrar { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* Celular y tableta (hasta 991 px): foto arriba y texto debajo. En tableta el texto encima
+   de la foto quedaba sobre las personas, porque la foto es más baja que el bloque de texto. */
+@media (max-width: 991.98px) {
+  .hero-servicios-img { min-height: 0; aspect-ratio: 2 / 1; object-position: 78% center; }
+  .hero-servicios .carousel-item { background: #fff; }
+  .hero-servicios-texto { position: static; display: block; height: auto; background: #fff; padding: 1rem 0 1.25rem; }
+  .hero-servicios-rotulo { font-size: .78rem; margin-bottom: .35rem; }
+  .hero-servicios-titulo { font-size: 1.75rem; margin-bottom: .35rem; }
+  .hero-servicios-desc { font-size: .95rem; margin-bottom: 1rem; }
+  .hero-servicios-btn { padding: .6rem 1.2rem; }
+  .hero-servicios-barra { padding: .5rem 0; }
+  /* En celular y tableta se cambia deslizando o con las fichas */
+  .hero-servicios .carousel-control-prev,
+  .hero-servicios .carousel-control-next { display: none; }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .hero-servicios-img { aspect-ratio: 21 / 8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-servicios .carousel-item.active .hero-servicios-img,
+  .hero-servicios .carousel-item.active .hero-servicios-texto .container > * { animation: none; }
+  #heroServicios.carousel-fade .carousel-item { transition: none; }
+}
+/* Accesos rápidos bajo el banner. El Consultorio Rosado va primero y destacado:
+   - celular: Rosado y "Pedir cita médica" a todo el ancho; los otros tres de a dos.
+   - tableta: Rosado a todo el ancho; debajo, los otros cuatro en una fila.
+   - escritorio: los cinco en una fila; el Rosado un poco más ancho que los demás. */
+.accesos-rapidos { background: #eef6f5; padding: 1.5rem 0; }
+.accesos-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.accesos-lista .acceso-principal,
+.accesos-lista .acceso-rosado { grid-column: 1 / -1; }
+.acceso-principal .acceso { flex-direction: row; justify-content: center; padding: .9rem 1rem; font-size: 1.1rem; background: linear-gradient(135deg, #164443, #069681); color: #fff; }
+.acceso-principal .acceso:hover, .acceso-principal .acceso:focus-visible { color: #fff; }
+.acceso-principal .acceso-icono { background: rgba(255,255,255,.18); }
+/* Rosado en celular y tableta: ícono a la izquierda y texto al lado, más grande */
+.acceso-rosado .acceso { flex-direction: row; justify-content: center; text-align: left; gap: .85rem; padding: 1rem 1.1rem; font-size: 1.2rem; }
+.acceso-rosado .acceso-icono { width: 3.1rem; height: 3.1rem; font-size: 1.5rem; }
+.acceso-rosado .acceso small { font-size: .85rem; }
+/* En celular quedan tres pequeños: el último ocupa la fila completa para no dejar un hueco */
+@media (max-width: 767.98px) {
+  .accesos-lista li:last-child { grid-column: 1 / -1; }
+  .accesos-lista li:last-child .acceso { flex-direction: row; padding: .8rem 1rem; }
+}
+@media (min-width: 768px) {
+  .accesos-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .accesos-lista .acceso-principal { grid-column: auto; }
+  .acceso-principal .acceso { flex-direction: column; font-size: 1rem; padding: 1rem .75rem; }
+}
+@media (min-width: 992px) {
+  .accesos-lista { grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr)); }
+  .accesos-lista .acceso-rosado { grid-column: auto; }
+  .acceso-rosado .acceso { padding: 1rem 1.1rem; font-size: 1.1rem; }
+}
+.acceso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: .6rem;
+  height: 100%;
+  padding: 1rem .75rem;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--color-primario);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(22,68,67,.08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.acceso:hover, .acceso:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(22,68,67,.15); color: var(--color-primario); }
+.acceso small { display: block; font-weight: 400; font-size: .8rem; color: #4b5b5a; margin-top: .15rem; }
+.acceso-icono {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #164443, #069681);
+  color: #fff;
+  font-size: 1.3rem;
+}
+/* Consultorio Rosado: acceso diferencial en rosa, con un brillo que cruza la tarjeta */
+.acceso-rosado .acceso {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #c2185b 0%, #e75480 55%, #f48fb1 100%);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(194,24,91,.35);
+}
+.acceso-rosado .acceso:hover, .acceso-rosado .acceso:focus-visible { color: #fff; box-shadow: 0 12px 26px rgba(194,24,91,.45); }
+.acceso-rosado .acceso-icono { background: rgba(255,255,255,.22); }
+.acceso-rosado .acceso small { color: #fff; opacity: .95; }
+.acceso-rosado .acceso::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -60%;
+  width: 40%; height: 100%;
+  background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-20deg);
+  animation: acceso-brillo 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes acceso-brillo { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .acceso-rosado .acceso::after { animation: none; display: none; } }
+/* Noticias del inicio: carrusel con las destacadas ("destacada": true) y debajo una franja con las demás.
+   Si la noticia trae "leerCompleta" (p. ej. Facebook), el enlace lleva allá; si no, a su ficha en noticias.html. */
+.noticias-carrusel { border-radius: 18px; overflow: hidden; background: #0f2b2a; box-shadow: 0 10px 30px rgba(22,68,67,.18); }
+/* Alto fijo en escritorio: así el carrusel no salta de tamaño al cambiar de noticia */
+.noticia-slide { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); height: 27rem; }
+.noticia-slide-texto { overflow: hidden; }
+.noticia-slide-titulo { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.noticia-slide-media { position: relative; overflow: hidden; background: #0f2b2a; }
+.noticia-slide-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.noticias-carrusel .carousel-item.active .noticia-slide-media img { animation: hero-acercar 7s ease-out forwards; }
+.noticia-slide-texto {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 2rem 2rem 3.25rem;
+  background: linear-gradient(160deg, #164443 0%, #0f5c55 100%);
+  color: #fff;
+}
+.noticias-carrusel .carousel-item.active .noticia-slide-texto > * { animation: hero-entrar .6s ease both; }
+.noticias-carrusel .carousel-item.active .noticia-slide-texto > :nth-child(2) { animation-delay: .1s; }
+.noticias-carrusel .carousel-item.active .noticia-slide-texto > :nth-child(3) { animation-delay: .2s; }
+.noticias-carrusel .carousel-item.active .noticia-slide-texto > :nth-child(4) { animation-delay: .3s; }
+.noticias-carrusel .carousel-item.active .noticia-slide-texto > :nth-child(5) { animation-delay: .4s; }
+.noticia-slide-rotulo { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffd166; margin-bottom: .75rem; }
+.noticia-slide-titulo { font-size: clamp(1.3rem, 1rem + 1vw, 1.85rem); font-weight: 800; line-height: 1.2; color: #fff; margin-bottom: .75rem; }
+.noticia-slide-resumen { opacity: .92; margin-bottom: 1.25rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.noticia-slide-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1.25rem; border-radius: 999px; background: #fff; color: #164443; font-weight: 700; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.noticia-slide-btn:hover, .noticia-slide-btn:focus-visible { color: #164443; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+.noticia-slide-btn.es-facebook { background: #1877f2; color: #fff; }
+.noticia-slide-btn.es-facebook:hover, .noticia-slide-btn.es-facebook:focus-visible { color: #fff; }
+.noticias-carrusel .carousel-indicators { left: auto; right: 0; margin: 0 1.5rem 1.1rem 0; justify-content: flex-end; width: calc(5 / 12 * 100%); }
+.noticias-carrusel .carousel-indicators [data-bs-target] { width: 1.6rem; height: .3rem; border-radius: 3px; border: 0; }
+.noticias-carrusel .carousel-control-prev, .noticias-carrusel .carousel-control-next { width: 3rem; opacity: .85; }
+.noticias-carrusel .carousel-control-next { right: calc(5 / 12 * 100%); }
+@media (max-width: 991.98px) {
+  .noticia-slide { grid-template-columns: 1fr; height: auto; }
+  .noticia-slide-media { aspect-ratio: 16 / 10; }
+  .noticia-slide-texto { padding: 1.5rem 1.25rem 2.75rem; }
+  .noticias-carrusel .carousel-indicators { width: auto; left: 0; margin: 0 0 .9rem; justify-content: center; }
+  /* En celular y tableta se cambia deslizando o con los indicadores */
+  .noticias-carrusel .carousel-control-prev, .noticias-carrusel .carousel-control-next { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noticias-carrusel .carousel-item.active .noticia-slide-media img,
+  .noticias-carrusel .carousel-item.active .noticia-slide-texto > * { animation: none; }
+}
+/* Noticias del inicio: las dos principales grandes, lado a lado, y las demás en una franja debajo.
+   Cada noticia es un enlace a su ficha en noticias.html. */
+.noticia-portada {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  min-height: 22rem;
+  border-radius: 18px;
+  overflow: hidden;
+  color: #fff;
+  background: #164443;
+}
+.noticia-portada:focus-within { outline: 3px solid #ffbf47; outline-offset: 3px; }
+.noticia-portada-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.noticia-portada-sin-foto { background: linear-gradient(135deg, #164443 0%, #22a7a0 100%); }
+/* Portada con varias fotos: se apilan y se cruzan con un fundido (js/noticias.js, cada 4 s) */
+.noticia-portada-rotativa { background: #0f2b2a; }
+.noticia-portada-rotativa .noticia-portada-img { opacity: 0; transition: opacity .6s ease, transform .6s ease; }
+.noticia-portada-rotativa .noticia-portada-img.activa { opacity: 1; }
+.noticia-portada-puntos { position: absolute; top: .9rem; right: 1rem; z-index: 1; display: flex; gap: .3rem; }
+.noticia-portada-puntos span { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(255,255,255,.5); box-shadow: 0 0 0 1px rgba(0,0,0,.15); transition: background-color .3s, transform .3s; }
+.noticia-portada-puntos span.activo { background: #fff; transform: scale(1.25); }
+.noticia-portada:hover .noticia-portada-img { transform: scale(1.04); }
+.noticia-portada-texto {
+  position: relative;
+  width: 100%;
+  padding: 4.5rem 1.5rem 1.5rem;
+  background: linear-gradient(0deg, rgba(10,30,30,.94) 0%, rgba(10,30,30,.78) 55%, rgba(10,30,30,0) 100%);
+}
+.noticia-portada-titulo { font-size: clamp(1.25rem, 1rem + .8vw, 1.65rem); font-weight: 800; line-height: 1.2; margin-bottom: .5rem; color: #fff; }
+.noticia-portada-titulo a { color: inherit; text-decoration: none; }
+.noticia-portada-titulo a:focus { outline: none; }
+.noticia-portada:hover .noticia-portada-titulo a { text-decoration: underline; text-underline-offset: 4px; }
+.noticia-portada-resumen {
+  max-width: 40rem;
+  margin-bottom: .75rem;
+  opacity: .92;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.noticia-portada-mas { font-weight: 700; font-size: .9rem; }
+.noticia-portada-mas i { display: inline-block; transition: transform .2s ease; }
+.noticia-portada:hover .noticia-portada-mas i { transform: translateX(4px); }
+.noticias-lista {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(22,68,67,.08);
+  overflow: hidden;
+}
+.noticia-fila {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem 1.1rem;
+  border-bottom: 1px solid rgba(22,68,67,.08);
+  transition: background-color .2s ease;
+}
+.noticia-fila:last-child { border-bottom: 0; }
+.noticia-fila:hover { background: #f2f8f7; }
+.noticia-fila:focus-within { outline: 3px solid #ffbf47; outline-offset: -3px; }
+.noticia-fila-img { flex: 0 0 auto; width: 5rem; height: 5rem; border-radius: 12px; object-fit: cover; background: #e6efee; }
+.noticia-fila-icono { display: grid; place-items: center; background: linear-gradient(135deg, #164443 0%, #22a7a0 100%); color: #fff; font-size: 1.75rem; }
+.noticia-fila .news-tag { font-size: .68rem; }
+.noticia-fila-titulo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.noticia-fila-titulo a { color: #1f2d2c; text-decoration: none; }
+.noticia-fila-titulo a:focus { outline: none; }
+.noticia-fila:hover .noticia-fila-titulo a { color: var(--color-primario); text-decoration: underline; }
+/* Franja bajo las dos noticias grandes: en pantallas anchas las pequeñas van una al lado de otra */
+@media (min-width: 992px) {
+  .noticias-lista-franja { flex-direction: row; }
+  .noticias-lista-franja .noticia-fila { border-bottom: 0; border-right: 1px solid rgba(22,68,67,.08); }
+  .noticias-lista-franja .noticia-fila:last-child { border-right: 0; }
+  .noticia-portada { min-height: 24rem; }
+}
+@media (max-width: 575.98px) {
+  .noticia-portada { min-height: 19rem; }
+  .noticia-portada-texto { padding: 3.5rem 1.15rem 1.15rem; }
+  .noticia-fila { gap: .8rem; padding: .8rem .9rem; }
+  .noticia-fila-img { width: 4.25rem; height: 4.25rem; }
+  .noticia-fila-titulo { font-size: .95rem; }
+}
+/* Franja "Conéctate con nosotros" bajo las noticias: video institucional y redes */
+.conecta { border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, #164443 0%, #0f5c55 100%); color: #fff; box-shadow: 0 6px 20px rgba(22,68,67,.12); }
+.conecta-video .play-button { width: 64px !important; height: 64px !important; }
+.conecta-texto { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 1.5rem 1.75rem; }
+.conecta-texto h3 { color: #fff; }
+.conecta-texto p { opacity: .9; max-width: 32rem; }
+.conecta-red {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem 1.1rem;
+  border-radius: 50px;
+  background: #fff;
+  color: var(--color-primario);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.conecta-red:hover, .conecta-red:focus-visible { background: #e3f3f0; color: var(--color-primario); transform: translateY(-2px); }
+.conecta-red .bi-facebook { color: #1877f2; }
+.conecta-red .bi-instagram { color: #d62976; }
+.conecta-red .bi-youtube { color: #e00000; }
+@media (max-width: 575.98px) {
+  .conecta-texto { padding: 1.25rem; }
+  .conecta-red { flex: 1 1 auto; justify-content: center; }
+}
+/* Filas con separación grande (g-5 / gx-5) en celular: Bootstrap les da margen negativo de 1.5rem,
+   pero el .container solo tiene .75rem de relleno, así que la fila se salía 12 px por cada lado y
+   el borde quedaba cortado (se notaba en iPhone SE). En celular se usa la separación de g-4. */
+@media (max-width: 575.98px) {
+  .row.g-5, .row.gx-5 { --bs-gutter-x: 1.5rem; }
+  /* Títulos grandes (display-*) de los banners: palabras largas como "Hospitalización" no cabían
+     en 320-375 px. El tamaño se limita al ancho de la pantalla y, como último recurso, se parte. */
+  :is(h1, h2).display-1, :is(h1, h2).display-2, :is(h1, h2).display-3, :is(h1, h2).display-4 {
+    font-size: min(calc(1.475rem + 2.7vw), 9.5vw);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}
+/* Quiénes Somos (inicio): texto breve, tres datos y la foto al lado; la historia en línea de tiempo debajo */
+.seccion-quienes { background: #fff; }
+.seccion-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-bottom: .5rem;
+  color: #057a69;
+  font-weight: 700;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.quienes-intro { font-size: 1.1rem; color: #3b4a49; margin-bottom: 1.25rem; }
+.quienes-datos { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.5rem; }
+.quienes-datos li {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: .85rem 1rem;
+  border-radius: 14px;
+  background: #eef6f5;
+  border-left: 4px solid #069681;
+}
+.quienes-datos strong { display: block; font-size: 1.35rem; font-weight: 900; color: var(--color-primario); line-height: 1.1; }
+.quienes-datos span { font-size: .85rem; color: #4b5b5a; }
+@media (max-width: 575.98px) {
+  .quienes-datos { gap: .5rem; }
+  .quienes-datos li { padding: .65rem .7rem; border-left-width: 3px; }
+  .quienes-datos strong { font-size: 1.1rem; }
+  .quienes-datos span { font-size: .75rem; }
+}
+.quienes-foto { border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(22,68,67,.15); }
+.quienes-foto img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; } /* height: auto para que el atributo height no le gane a la proporción */
+/* Transición: fundido lento entre fotos y un acercamiento suave mientras cada una está en pantalla */
+.quienes-foto { position: relative; isolation: isolate; }
+.quienes-foto.carousel-fade .carousel-item { transition: opacity 1.2s ease-in-out; }
+.quienes-foto.carousel-fade .active.carousel-item-start,
+.quienes-foto.carousel-fade .active.carousel-item-end { transition: opacity 0s 1.2s; }
+.quienes-foto .carousel-item img { transform-origin: 60% 50%; }
+.quienes-foto .carousel-item.active img { animation: quienes-acercar 7s ease-out both; }
+.quienes-foto.en-pausa .carousel-item.active img { animation-play-state: paused; }
+@keyframes quienes-acercar { from { transform: scale(1); } to { transform: scale(1.08); } }
+/* Velo inferior para que se lean el rótulo y los puntos sobre cualquier foto */
+.quienes-foto .carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: linear-gradient(to top, rgba(10,35,34,.55), rgba(10,35,34,0));
+  pointer-events: none;
+}
+.quienes-foto-rotulo {
+  position: absolute;
+  left: 1rem;
+  bottom: .9rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .75rem;
+  border-radius: 50px;
+  background: rgba(255,255,255,.92);
+  color: var(--color-primario);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.quienes-foto .carousel-item.active .quienes-foto-rotulo { animation: hero-entrar .6s .3s ease-out both; }
+.quienes-foto .carousel-indicators { margin: 0 4.5rem 1.05rem auto; justify-content: flex-end; z-index: 3; }
+.quienes-foto .carousel-indicators [data-bs-target] {
+  width: 9px;
+  height: 9px;
+  margin: 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  opacity: .55;
+  transition: opacity .3s ease, width .3s ease;
+}
+.quienes-foto .carousel-indicators .active { width: 22px; border-radius: 6px; opacity: 1; }
+.quienes-foto-pausa {
+  position: absolute;
+  right: .8rem;
+  bottom: .7rem;
+  z-index: 3;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background: rgba(10,35,34,.35);
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.quienes-foto-pausa:hover { background: rgba(10,35,34,.6); }
+.quienes-foto-pausa:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+.quienes-foto .carousel-control-prev, .quienes-foto .carousel-control-next { z-index: 2; width: 12%; }
+@media (prefers-reduced-motion: reduce) {
+  .quienes-foto .carousel-item.active img, .quienes-foto .carousel-item.active .quienes-foto-rotulo { animation: none; }
+  .quienes-foto.carousel-fade .carousel-item { transition: none; }
+}
+/* Historia y evolución: línea de tiempo vertical (año a la izquierda, tarjeta a la derecha);
+   el texto completo de cada hito se abre con <details> */
+.historia { max-width: 56rem; margin: 3.5rem auto 0; }
+.historia-titulo { font-size: 1.5rem; font-weight: 800; color: var(--color-primario); text-align: center; margin-bottom: .25rem; }
+.historia-intro { text-align: center; color: #4b5b5a; margin-bottom: 1.75rem; }
+.historia-linea { margin: 0; padding: 0; }
+.historia-hito { position: relative; display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: start; padding-bottom: 1.1rem; }
+/* Tramo de línea de cada año hasta el siguiente (el último no lleva: la línea termina en "Hoy") */
+.historia-hito:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(2.25rem - 1.5px);
+  top: 1.5rem;
+  bottom: -1.5rem;
+  width: 3px;
+  background: #cfe5e2;
+}
+.historia-hito:last-child { padding-bottom: 0; }
+.historia-anio {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 2.25rem;
+  margin-top: .65rem;
+  border-radius: 999px;
+  background: var(--color-primario);
+  color: #fff;
+  font-weight: 800;
+  font-size: .95rem;
+  box-shadow: 0 0 0 4px #fff;
+}
+.historia-cuerpo { min-width: 0; padding: 1rem 1.15rem; border: 1px solid #e1eeec; border-radius: 14px; background: #f6faf9; }
+.historia-hito-titulo { font-size: 1.05rem; font-weight: 700; color: var(--color-primario); margin-bottom: .35rem; }
+.historia-cuerpo > p { margin-bottom: .35rem; color: #3b4a49; }
+.historia-cuerpo > p:last-child { margin-bottom: 0; }
+.historia details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  cursor: pointer;
+  list-style: none;
+  color: #057a69;
+  font-weight: 600;
+  font-size: .9rem;
+}
+.historia details summary::-webkit-details-marker { display: none; }
+.historia details summary::after { content: "\F282"; font-family: "bootstrap-icons"; font-size: .8em; transition: transform .2s ease; }
+.historia details[open] summary::after { transform: rotate(180deg); }
+.historia details summary:hover { text-decoration: underline; }
+.historia details p { margin: .6rem 0 0; font-size: .95rem; color: #3b4a49; }
+.historia-hito-hoy .historia-anio { background: #057a69; }
+.historia-hito-hoy .historia-cuerpo { background: #eef6f5; border-color: #bfe0da; }
+@media (max-width: 575.98px) {
+  .historia { margin-top: 2.5rem; }
+  .historia-titulo { font-size: 1.3rem; }
+  .historia-hito:not(:last-child)::before { left: calc(1.75rem - 1.5px); }
+  .historia-hito { grid-template-columns: 3.5rem 1fr; gap: .65rem; }
+  .historia-anio { font-size: .85rem; height: 2rem; }
+  .historia-cuerpo { padding: .85rem .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .historia details summary::after { transition: none; } }
+/* Preguntas frecuentes: fondo blanco y ancho de lectura cómodo */
+.seccion-faq { background: #fff; }
+.faq-lista { max-width: 56rem; margin: 0 auto; text-align: left; }
+/* Enlaces de interés: fila de logos */
+.enlace-entidad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  height: 100%;
+  padding: 1rem .5rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  color: var(--color-primario);
+  font-weight: 700;
+  font-size: .85rem;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.enlace-entidad:hover, .enlace-entidad:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,.1); color: var(--color-primario); }
+.enlace-entidad-logo { display: flex; align-items: center; justify-content: center; width: 100%; height: 4.5rem; }
+.enlace-entidad-logo img { width: auto; height: auto; max-width: 100%; max-height: 4.5rem; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) {
+  .acceso, .enlace-entidad, .noticia-portada-img, .conecta-red { transition: none; }
+  .acceso:hover, .enlace-entidad:hover { transform: none; }
+  .noticia-portada:hover .noticia-portada-img, .conecta-red:hover { transform: none; }
 }
 /* Estilos para menús desplegables anidados */
 .dropdown-submenu {
@@ -1490,7 +1737,7 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
   color: #b02a37; /* rojo más oscuro en hover */
 }
 
-/* ---------- Inicio y Noticias: noticias y carrusel del sismo ---------- */
+/* ---------- Inicio y Noticias: tarjetas de noticias ---------- */
 /* --- Página de Noticias - Filtros y Tarjetas --- */
 .filter-btn-group .btn {
   border-radius: 50px;
@@ -1502,9 +1749,28 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
   text-transform: uppercase; 
   letter-spacing: 0.5px; 
 }
+/* Colores de las etiquetas por categoría (paleta del hospital; todas con contraste AA) */
+.news-tag-convocatoria { background: #fde7b0; color: #5c3f00; }
+.news-tag-evento { background: #164443; color: #fff; }
+.news-tag-comunicado { background: #d5efeb; color: #0b5247; }
+.news-tag-video { background: #fbe1e1; color: #9a1515; }
+/* Botones azules de Bootstrap en noticias (filtros, galería, detalles) con el verde de marca */
+:is(.filter-btn-group, .news-card) .btn-outline-primary {
+  --bs-btn-color: #057a69; --bs-btn-border-color: #057a69;
+  --bs-btn-hover-bg: #057a69; --bs-btn-hover-border-color: #057a69; --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #046457; --bs-btn-active-border-color: #046457; --bs-btn-active-color: #fff;
+}
+.filter-btn-group .btn-primary {
+  --bs-btn-bg: #164443; --bs-btn-border-color: #164443;
+  --bs-btn-hover-bg: #057a69; --bs-btn-hover-border-color: #057a69;
+  --bs-btn-active-bg: #164443; --bs-btn-active-border-color: #164443;
+}
 .news-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .news-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
 .news-card .card-img-top { height: 200px; object-fit: cover; }
+/* Noticias con "imagenCompleta": afiches y volantes con texto se ven enteros, sin recorte */
+.noticia-img-completa { object-fit: contain !important; background-color: #e6efee; }
+.noticia-portada-img.noticia-img-completa { background-color: #0f2b2a; object-position: center top; }
 .news-card .card-body { display: flex; flex-direction: column; }
 .news-card .card-footer { background-color: transparent; border-top: none; padding-top: 0; }
 /* Noticias cargadas desde data/noticias.json */
@@ -1533,23 +1799,6 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
 }
 .news-card-ancha .noticia-ancha-img { width: 100%; height: 100%; min-height: 240px; max-height: 340px; object-fit: cover; }
 .news-card-ancha .noticia-icono, .news-card-ancha .noticia-video { height: 100%; min-height: 240px; border-radius: 0; }
-/* Carrusel de la emergencia por el sismo (inicio) */
-.sismo-carousel .carousel-inner { border-radius: 16px; }
-.sismo-slide { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 2rem; align-items: center; padding: 1.75rem 4.5rem; min-height: 360px; color: #fff; }
-.sismo-slide-media { display: flex; justify-content: center; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
-.sismo-slide-media img { max-width: 100%; max-height: 320px; object-fit: contain; border-radius: 0.5rem; box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.35); transition: transform 0.2s ease; }
-.sismo-slide-media:hover img, .sismo-slide-media:focus-visible img { transform: scale(1.03); }
-.sismo-slide-texto { display: flex; flex-direction: column; text-align: left; font-size: 1.05rem; }
-.sismo-slide-texto > div { padding: 0 !important; }
-.sismo-slide-texto .btn { align-self: flex-start; }
-.sismo-carousel .carousel-indicators { margin-bottom: 0.5rem; }
-@media (max-width: 767.98px) {
-  .sismo-slide { grid-template-columns: 1fr; gap: 1rem; padding: 1.25rem 1.25rem 2.5rem; min-height: 0; }
-  .sismo-slide-media img { max-height: 240px; }
-  .sismo-slide-texto { text-align: center; font-size: 0.95rem; }
-  .sismo-slide-texto .badge, .sismo-slide-texto .btn { align-self: center !important; }
-  .sismo-carousel .carousel-control-prev, .sismo-carousel .carousel-control-next { width: 2.5rem; }
-}
 
 /* ---------- Niños, niñas y adolescentes ---------- */
 /* --- Página Niños, Niñas y Adolescentes - Carrusel --- */
@@ -2012,4 +2261,3 @@ body:not(.modo-oscuro):not(.modo-sepia):not(.alto-contraste) footer .text-muted 
   font-size: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: all 0.3s ease;
   border: 3px solid #ff0000; color: #ff0000;
 }
-.img-ampliada { max-height: 80vh; object-fit: contain; transition: transform 0.3s ease; cursor: zoom-in; }

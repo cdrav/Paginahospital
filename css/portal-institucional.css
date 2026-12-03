@@ -18,6 +18,63 @@
 
 .login-main-container {
     min-height: calc(100vh - 180px);
+    padding: 2.5rem 0;
+}
+
+/* Tarjeta del correo institucional (WebMail) bajo el formulario de ingreso: toda la tarjeta es el enlace */
+.webmail-card {
+    position: relative;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #164443 0%, #1a6b62 100%);
+    color: #fff;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.webmail-card::after { /* círculo decorativo */
+    content: "";
+    position: absolute;
+    right: -2.5rem;
+    top: -2.5rem;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .07);
+    pointer-events: none;
+}
+.webmail-card .card-body { display: flex; align-items: center; gap: 1rem; padding: 1.15rem 1.25rem; }
+.webmail-icono {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: .85rem;
+    background: rgba(255, 255, 255, .14);
+    font-size: 1.4rem;
+}
+.webmail-texto { flex: 1; min-width: 0; }
+.webmail-titulo { margin: 0 0 .15rem; font-size: 1.05rem; font-weight: 700; color: #fff; }
+.webmail-desc { margin: 0; font-size: .85rem; line-height: 1.4; color: #d5ebe7; }
+.webmail-ir {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #fff;
+    color: #164443;
+    font-size: 1rem;
+    transition: transform .2s ease;
+}
+.webmail-card:hover { transform: translateY(-2px); box-shadow: 0 .6rem 1.4rem rgba(22, 68, 67, .25) !important; }
+.webmail-card:hover .webmail-ir { transform: translateX(2px); }
+.webmail-ir:focus-visible { outline: 3px solid #ffc107; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+    .webmail-card, .webmail-ir { transition: none; }
+    .webmail-card:hover, .webmail-card:hover .webmail-ir { transform: none; }
 }
 
 /* --- Portal Institucional --- */

@@ -105,7 +105,7 @@ function applyContrastMode(mode) {
                 const cs = getComputedStyle(el);
                 if (/url\(/.test(cs.backgroundImage) && !el.matches('.form-select, .form-check-input, .btn-close, [class*="-icon"]')) {
                     el.classList.add('acc-reinvertir');
-                } else if (oscuro(cs.backgroundColor) && (el.offsetWidth >= ancho * 0.6 || el.matches('.accessibility-buttons-container'))) {
+                } else if (oscuro(cs.backgroundColor) && (el.offsetWidth >= ancho * 0.6 || el.matches('.accessibility-buttons-container, .acc-abrir'))) {
                     el.classList.add('acc-reinvertir');
                 }
             });
@@ -167,6 +167,26 @@ function resetSettings() {
 }
 
 // Event listener para los botones de accesibilidad
+// La barra de accesibilidad está plegada detrás del botón .acc-abrir (en todas las pantallas)
+function alternarHerramientas(abrir, moverFoco = true) {
+    const barra = document.getElementById('accessibility-toolbar');
+    const boton = document.querySelector('.acc-abrir');
+    if (!barra || !boton || barra.classList.contains('abierta') === abrir) return;
+    barra.classList.toggle('abierta', abrir);
+    boton.setAttribute('aria-expanded', String(abrir));
+    boton.setAttribute('aria-label', abrir ? 'Cerrar herramientas de accesibilidad' : 'Abrir herramientas de accesibilidad');
+    boton.querySelector('i').className = 'bi ' + (abrir ? 'bi-x-lg' : 'bi-universal-access');
+    if (!moverFoco) return;
+    if (abrir) barra.querySelector('.btn')?.focus();
+    else boton.focus();
+}
+
+// Escape pliega la barra y devuelve el foco al botón que la abrió
+document.addEventListener('keydown', function(e) {
+    const barra = document.getElementById('accessibility-toolbar');
+    if (e.key === 'Escape' && barra && barra.classList.contains('abierta')) alternarHerramientas(false);
+});
+
 document.addEventListener('DOMContentLoaded', function() {
     // Cargar configuración guardada
     const savedFontSize = localStorage.getItem('fontSize');
@@ -180,10 +200,20 @@ document.addEventListener('DOMContentLoaded', function() {
         applyContrastMode(savedContrastMode);
     }
     
-    // Delegación de eventos para los botones
+    // Delegación de eventos para los botones (el header se inserta después en local, por eso
+    // se escucha en document)
     document.addEventListener('click', function(e) {
+        if (e.target.closest('.acc-abrir')) {
+            const barra = document.getElementById('accessibility-toolbar');
+            alternarHerramientas(!(barra && barra.classList.contains('abierta')));
+            return;
+        }
         const button = e.target.closest('.accessibility-buttons-container .btn');
-        if (!button) return;
+        if (!button) {
+            // Un toque fuera de la barra la pliega
+            if (!e.target.closest('.accessibility-buttons-container')) alternarHerramientas(false, false);
+            return;
+        }
                 
         const action = button.getAttribute('data-action');
         switch (action) {

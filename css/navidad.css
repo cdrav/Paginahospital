@@ -1,0 +1,167 @@
+/* css/navidad.css — Decoración de temporada (la carga js/navidad.js, solo del 1 dic. al 6 ene.).
+   Nada de esto recibe clics salvo la bola (apagar/encender) y el saludo. */
+
+/* ---------- Guirnalda de luces bajo el encabezado ---------- */
+.navidad-guirnalda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 30px;
+  margin-top: -3px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  display: none;
+}
+html.navidad .navidad-guirnalda { display: block; }
+.navidad-guirnalda svg { display: block; }
+.navidad-guirnalda .cable { fill: none; stroke: #2f4a3a; stroke-width: 1.6; opacity: .75; }
+.navidad-guirnalda .foco-casquillo { fill: #6b7a72; }
+.navidad-guirnalda .foco-brillo { fill: #fff; opacity: .65; }
+.navidad-guirnalda .foco-halo { opacity: 0; }
+
+.navidad-guirnalda .f0 .foco-vidrio, .navidad-guirnalda .f0 .foco-halo { fill: #e53935; }
+.navidad-guirnalda .f1 .foco-vidrio, .navidad-guirnalda .f1 .foco-halo { fill: #f2b705; }
+.navidad-guirnalda .f2 .foco-vidrio, .navidad-guirnalda .f2 .foco-halo { fill: #2e9e5b; }
+.navidad-guirnalda .f3 .foco-vidrio, .navidad-guirnalda .f3 .foco-halo { fill: #1e88e5; }
+.navidad-guirnalda .f4 .foco-vidrio, .navidad-guirnalda .f4 .foco-halo { fill: #ec407a; }
+
+/* Titileo suave y desfasado: cada color a su ritmo */
+.navidad-guirnalda .foco-vidrio { animation: navidad-foco 2.4s ease-in-out infinite; }
+.navidad-guirnalda .foco-halo { animation: navidad-halo 2.4s ease-in-out infinite; }
+.navidad-guirnalda .f1 .foco-vidrio, .navidad-guirnalda .f1 .foco-halo { animation-delay: -.5s; animation-duration: 2.9s; }
+.navidad-guirnalda .f2 .foco-vidrio, .navidad-guirnalda .f2 .foco-halo { animation-delay: -1.1s; animation-duration: 2.2s; }
+.navidad-guirnalda .f3 .foco-vidrio, .navidad-guirnalda .f3 .foco-halo { animation-delay: -1.7s; animation-duration: 3.1s; }
+.navidad-guirnalda .f4 .foco-vidrio, .navidad-guirnalda .f4 .foco-halo { animation-delay: -.8s; animation-duration: 2.6s; }
+@keyframes navidad-foco { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes navidad-halo { 0%, 100% { opacity: .38; } 50% { opacity: 0; } }
+
+/* ---------- Bola: botón para apagar/encender ---------- */
+.navidad-bola {
+  position: absolute;
+  top: 100%;
+  right: 22px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 0;
+  animation: navidad-mecer 4s ease-in-out infinite;
+}
+.navidad-bola-hilo { width: 2px; height: 10px; background: #b38b2d; }
+.navidad-bola-esfera {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a80 0%, #e53935 45%, #a31515 100%);
+  color: #fff;
+  font-size: .95rem;
+  box-shadow: 0 4px 10px rgba(163, 21, 21, .35);
+}
+.navidad-bola-esfera::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 12px;
+  height: 7px;
+  margin-left: -6px;
+  border-radius: 2px;
+  background: linear-gradient(#f5d36b, #b38b2d);
+}
+.navidad-bola:hover .navidad-bola-esfera { transform: scale(1.08); }
+.navidad-bola:focus-visible { outline: none; }
+.navidad-bola:focus-visible .navidad-bola-esfera { outline: 3px solid #ffbf47; outline-offset: 2px; }
+/* Apagada: queda la bola quieta y en gris, para poder volver a encender */
+html:not(.navidad) .navidad-bola { animation: none; }
+html:not(.navidad) .navidad-bola-esfera { background: radial-gradient(circle at 35% 30%, #e3e9e8 0%, #9aaba8 60%, #6f7f7c 100%); box-shadow: none; }
+@keyframes navidad-mecer { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+/* ---------- Copos ---------- */
+.navidad-nieve {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1020; /* bajo el encabezado fijo (1030), los menús y las ventanas */
+}
+
+/* ---------- Saludo ---------- */
+.navidad-saludo {
+  position: fixed;
+  top: 132px;
+  left: 50%;
+  z-index: 1040;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  width: min(520px, calc(100vw - 24px));
+  padding: .85rem .85rem .85rem 1rem;
+  border-radius: 16px;
+  background: #fff;
+  border: 2px solid #f3d27a;
+  box-shadow: 0 14px 34px rgba(22, 68, 67, .22);
+  color: #1f3d3c;
+  font-family: 'Poppins', 'Work Sans', system-ui, sans-serif;
+  transform: translateX(-50%);
+  animation: navidad-entrar .5s cubic-bezier(.3, 1.4, .6, 1);
+}
+.navidad-saludo.saliendo { animation: navidad-salir .4s ease-in forwards; }
+.navidad-saludo-icono { flex: none; width: 42px; height: 48px; }
+.navidad-saludo-icono svg { width: 100%; height: 100%; overflow: visible; }
+.navidad-saludo-icono .estrella { transform-origin: 20px 5px; animation: navidad-estrella 2s ease-in-out infinite; }
+.navidad-saludo-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.navidad-saludo-texto strong { font-size: 1.05rem; font-weight: 800; color: #b3261e; }
+.navidad-saludo-texto span { font-size: .85rem; color: #3d4f4e; }
+.navidad-saludo-cerrar {
+  flex: none;
+  align-self: flex-start;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f6f5;
+  color: #3d4f4e;
+}
+.navidad-saludo-cerrar:hover { background: #e3ebe9; }
+.navidad-saludo-cerrar:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+@keyframes navidad-entrar { from { transform: translate(-50%, -24px); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+@keyframes navidad-salir { to { transform: translate(-50%, -16px); opacity: 0; } }
+@keyframes navidad-estrella { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(18deg); } }
+
+@media (max-width: 991.98px) {
+  .navidad-bola { right: 76px; } /* a la izquierda del botón del menú */
+  .navidad-saludo { top: 124px; }
+}
+@media (max-width: 575.98px) {
+  .navidad-bola-esfera { width: 30px; height: 30px; font-size: .85rem; }
+  .navidad-saludo-texto strong { font-size: .98rem; }
+  .navidad-saludo-texto span { font-size: .8rem; }
+}
+
+/* Sin movimiento si el sistema lo pide: luces fijas, bola quieta */
+@media (prefers-reduced-motion: reduce) {
+  .navidad-guirnalda .foco-vidrio, .navidad-guirnalda .foco-halo,
+  .navidad-bola, .navidad-saludo, .navidad-saludo.saliendo, .navidad-saludo-icono .estrella { animation: none; }
+  .navidad-guirnalda .foco-halo { opacity: .25; }
+}
+
+/* Modos de contraste de la barra de accesibilidad: sin decoración */
+html.alto-contraste .navidad-guirnalda, html.alto-contraste .navidad-bola, html.alto-contraste .navidad-nieve,
+html.modo-oscuro .navidad-guirnalda, html.modo-oscuro .navidad-bola, html.modo-oscuro .navidad-nieve,
+html.modo-sepia .navidad-guirnalda, html.modo-sepia .navidad-bola, html.modo-sepia .navidad-nieve { display: none !important; }
+
+@media print {
+  .navidad-guirnalda, .navidad-bola, .navidad-nieve, .navidad-saludo { display: none !important; }
+}

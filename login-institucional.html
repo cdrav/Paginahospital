@@ -22,7 +22,7 @@
     <main id="contenido-principal" tabindex="-1" class="zona-principal d-flex align-items-center justify-content-center login-main-container">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-md-6 col-lg-5 col-xl-4">
+                <div class="col-md-8 col-lg-6 col-xl-5">
                     <div class="card login-card shadow-lg border-0">
                         <div class="card-body p-4 p-md-5">
                             <div class="text-center mb-4">
@@ -45,6 +45,19 @@
                                     <button class="btn btn-primary btn-lg fw-bold" type="submit">Ingresar</button>
                                 </div>
                             </form>
+                        </div>
+                    </div>
+
+                    <!-- Correo institucional (WebMail): tiene su propio inicio de sesión, por eso va
+                         fuera del portal; se entra directo sin usuario del portal -->
+                    <div class="card webmail-card border-0 shadow-sm mt-4">
+                        <div class="card-body">
+                            <span class="webmail-icono" aria-hidden="true"><i class="bi bi-envelope-paper-fill"></i></span>
+                            <div class="webmail-texto">
+                                <h2 class="webmail-titulo">Correo institucional</h2>
+                                <p class="webmail-desc">Entra directo al WebMail con tu cuenta del hospital, sin iniciar sesión en el portal.</p>
+                            </div>
+                            <a href="https://pallas.dongee.com:2096/" target="_blank" rel="noopener" class="webmail-ir stretched-link" aria-label="Abrir el correo institucional WebMail (abre en una pestaña nueva)"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>

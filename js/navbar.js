@@ -58,32 +58,7 @@ function initializeNavbar() {
       }
   });
 
-  // --- Lógica de Scroll (efecto visual) ---
-  const handleScroll = () => {
-      if (window.scrollY > 50) {
-          navbar.classList.add('scrolled');
-      } else {
-          navbar.classList.remove('scrolled');
-      }
-  };
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
-
-  // --- Lógica para resaltar el enlace activo ---
-  const currentPageTitle = document.body.dataset.pageTitle || '';
-  const navLinks = navbar.querySelectorAll('.nav-link, .dropdown-item');
-  navLinks.forEach(link => {
-      link.classList.remove('active');
-      link.removeAttribute('aria-current');
-      if (currentPageTitle && link.textContent.trim() === currentPageTitle) {
-          link.classList.add('active');
-          link.setAttribute('aria-current', 'page');
-          const dropdownToggle = link.closest('.dropdown')?.querySelector('.dropdown-toggle');
-          if (dropdownToggle) {
-              dropdownToggle.classList.add('active');
-          }
-      }
-  });
+  // La sombra al bajar y el enlace activo los maneja js/cabecera.js (cargado desde el encabezado)
 
   console.log('Navbar inicializado correctamente con la lógica definitiva.');
 }

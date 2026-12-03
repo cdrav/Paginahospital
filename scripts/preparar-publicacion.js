@@ -120,7 +120,7 @@ const PARCIALES = { 'header-placeholder': parcial('header.html'), 'footer-placeh
 // ---------------------------------------------------------------------------
 const SITIO = 'https://hdsa.gov.co/';
 const NOMBRE_SITIO = 'Hospital Departamental San Antonio';
-const IMAGEN_COMPARTIR = { url: SITIO + 'imagenes/compartir-hdsa.jpg', ancho: 1200, alto: 630, alt: 'Vista aérea del Hospital Departamental San Antonio en Roldanillo, Valle del Cauca' };
+const IMAGEN_COMPARTIR = { url: SITIO + 'imagenes/institucional/compartir-hdsa.webp', ancho: 1200, alto: 630, alt: 'Vista aérea del Hospital Departamental San Antonio en Roldanillo, Valle del Cauca' };
 const PRIVADAS = new Set(['login-institucional.html', 'manual-gestion-citas.html']);
 const FUERA_DEL_SITEMAP = new Set(['buscar.html']); // tienen metadatos, pero no aportan al buscador
 const urlsSitemap = [];
@@ -181,3 +181,82 @@ fs.writeFileSync(path.join(DESTINO, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urlsSitemap.map(u => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n');
 console.log(`sitemap.xml: ${urlsSitemap.length} páginas.`);
+
+// ---------------------------------------------------------------------------
+//  5. Imágenes livianas para las noticias: por cada noticia con imagen local se crean
+//     una miniatura (240 px, para la lista del inicio) y una versión de tarjeta (960 px
+//     de ancho, para las tarjetas y la noticia grande). Sus rutas se agregan como
+//     "miniatura" e "imagenTarjeta" en _site/data/noticias.json; js/noticias.js las usa
+//     si existen. La imagen original queda para la galería y los detalles.
+//     El nombre lleva una huella del archivo original: si la imagen cambia, el nombre
+//     también, y los navegadores no se quedan con la versión vieja.
+//     Usa sharp (devDependency). Si no está instalado, se omite y se usan los originales.
+// ---------------------------------------------------------------------------
+(async () => {
+  let sharp;
+  try { sharp = require('sharp'); } catch {
+    console.warn('Imágenes de noticias: sharp no está instalado; se usan las imágenes originales.');
+    return;
+  }
+  const rutaDatos = path.join(DESTINO, 'data', 'noticias.json');
+  if (!fs.existsSync(rutaDatos)) return;
+  const noticias = JSON.parse(fs.readFileSync(rutaDatos, 'utf8'));
+  const CARPETA = 'imagenes/noticias-optimizadas';
+  fs.mkdirSync(path.join(DESTINO, CARPETA), { recursive: true });
+  let creadas = 0, kbAntes = 0, kbDespues = 0;
+  for (const n of noticias) {
+    if (!n || !n.id || typeof n.imagen !== 'string' || !n.imagen.startsWith('/')) continue;
+    const origen = path.join(DESTINO, decodeURIComponent(n.imagen));
+    if (!fs.existsSync(origen)) { console.warn(`  Noticia ${n.id}: no existe ${n.imagen}`); continue; }
+    try {
+      const datos = fs.readFileSync(origen);
+      const huella = crypto.createHash('sha1').update(datos).digest('hex').slice(0, 8);
+      const base = `${CARPETA}/${String(n.id).replace(/[^a-z0-9-]/gi, '-')}-${huella}`;
+      // Las piezas con texto ("imagenCompleta") se reducen enteras; las fotos se recortan al
+      // cuadrado buscando la zona con más detalle (rostros, objetos), no solo el centro.
+      const mini = n.imagenCompleta
+        ? sharp(datos).resize(240, 240, { fit: 'inside', withoutEnlargement: true })
+        : sharp(datos).resize(240, 240, { fit: 'cover', position: sharp.strategy.attention });
+      await mini.webp({ quality: 72 }).toFile(path.join(DESTINO, base + '-mini.webp'));
+      await sharp(datos).resize({ width: 960, withoutEnlargement: true }).webp({ quality: 76 })
+        .toFile(path.join(DESTINO, base + '-tarjeta.webp'));
+      n.miniatura = '/' + base + '-mini.webp';
+      n.imagenTarjeta = '/' + base + '-tarjeta.webp';
+      creadas++;
+      kbAntes += datos.length / 1024;
+      kbDespues += (fs.statSync(path.join(DESTINO, base + '-mini.webp')).size + fs.statSync(path.join(DESTINO, base + '-tarjeta.webp')).size) / 2048;
+    } catch (err) {
+      console.warn(`  Noticia ${n.id}: no se pudo procesar ${n.imagen} (${err.message})`);
+    }
+  }
+  // Noticias del inicio con galería: la portada del inicio va pasando sus fotos, así que cada
+  // foto también se reduce a tamaño de tarjeta ("galeriaTarjeta"). El modal sigue usando "galeria".
+  let fotosGaleria = 0;
+  for (const n of noticias) {
+    if (!n || !n.inicio || !Array.isArray(n.galeria) || n.galeria.length < 2) continue;
+    try {
+      const tarjetas = [];
+      for (const src of n.galeria) {
+        const origen = path.join(DESTINO, decodeURIComponent(String(src)));
+        if (!String(src).startsWith('/') || !fs.existsSync(origen)) throw new Error('no existe ' + src);
+        const datos = fs.readFileSync(origen);
+        const huella = crypto.createHash('sha1').update(datos).digest('hex').slice(0, 8);
+        const ruta = `${CARPETA}/${String(n.id).replace(/[^a-z0-9-]/gi, '-')}-g${tarjetas.length + 1}-${huella}.webp`;
+        await sharp(datos).resize({ width: 960, withoutEnlargement: true }).webp({ quality: 72 })
+          .toFile(path.join(DESTINO, ruta));
+        tarjetas.push('/' + ruta);
+      }
+      n.galeriaTarjeta = tarjetas;
+      fotosGaleria += tarjetas.length;
+    } catch (err) {
+      console.warn(`  Noticia ${n.id}: no se pudo reducir la galería (${err.message})`);
+    }
+  }
+  fs.writeFileSync(rutaDatos, JSON.stringify(noticias));
+  console.log(`Imágenes de noticias: ${creadas} noticias con miniatura y versión de tarjeta ` +
+    `(promedio por imagen: ${Math.round(kbAntes / Math.max(creadas, 1))} KB → ${Math.round(kbDespues / Math.max(creadas, 1))} KB); ` +
+    `${fotosGaleria} fotos de galería para la portada del inicio.`);
+})().catch(err => {
+  // Es una optimización: si falla, se publica igual con las imágenes originales
+  console.warn('Imágenes de noticias: se omitió la optimización por un error:', err);
+});

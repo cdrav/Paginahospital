@@ -16,7 +16,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital@1&family=Poppins:wght@300;700;900&family=Work+Sans:wght@600;700;800&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="/css/site.css?v=2.6" />
+ <link rel="stylesheet" href="/css/site.css?v=2.7" />
  <!-- Estilos de accesibilidad -->
  <link rel="stylesheet" href="/css/accesibilidad.css?v=2.6">
  <link rel="stylesheet" href="/css/accessibility-buttons.css?v=2.6">
@@ -29,388 +29,271 @@
 
 <main id="contenido-principal" tabindex="-1" class="zona-principal main-content p-0">
   <h1 class="visually-hidden">Hospital Departamental San Antonio — Sitio Oficial</h1>
-  <!-- Carrusel Full Width -->
-<div id="carouselHospital" class="carousel slide fullwidth-carousel" data-bs-ride="carousel" data-bs-interval="8000">
-  <!-- Indicadores -->
-  <div class="carousel-indicators">
-    <button type="button" data-bs-target="#carouselHospital" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-    <button type="button" data-bs-target="#carouselHospital" data-bs-slide-to="1" aria-label="Slide 2"></button>
-    <button type="button" data-bs-target="#carouselHospital" data-bs-slide-to="2" aria-label="Slide 3"></button> 
+  <!-- Banner de servicios: rota solo cada 4 s; las fichas de abajo muestran el avance y permiten saltar.
+       El avance lo maneja js/inicio.js (se detiene con el puntero encima, con el foco o con el botón de pausa). -->
+<section id="nuestros-servicios" class="hero-servicios" aria-roledescription="carrusel" aria-label="Nuestros servicios">
+  <div id="heroServicios" class="carousel slide carousel-fade">
+    <div class="carousel-inner">
+      <div class="carousel-item active hero-rosado" role="group" aria-roledescription="diapositiva" aria-label="1 de 9: Consultorio Rosado">
+        <img src="imagenes/servicios/consultorio-rosado-banner.webp" class="hero-servicios-img" alt="" width="1920" height="501" decoding="async" fetchpriority="high">
+        <div class="hero-servicios-texto">
+          <div class="container">
+            <p class="hero-servicios-rotulo"><i class="bi bi-gender-female" aria-hidden="true"></i> Salud de la mujer</p>
+            <h2 class="hero-servicios-titulo">Consultorio Rosado</h2>
+            <p class="hero-servicios-desc">Certificado por la Asociación Colombiana de Mastología. Un espacio seguro para la salud integral de la mujer.</p>
+            <a href="consultorio-rosado.html" class="btn hero-servicios-btn">Conocer el servicio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="2 de 9: Cirugía y Partos">
+        <img src="imagenes/servicios/partos-banner.webp" class="hero-servicios-img" alt="" width="1920" height="501" decoding="async" loading="lazy">
+        <div class="hero-servicios-texto">
+          <div class="container">
+            <p class="hero-servicios-rotulo"><i class="bi bi-balloon-heart-fill" aria-hidden="true"></i> Parto humanizado</p>
+            <h2 class="hero-servicios-titulo">Cirugía y Partos</h2>
+            <p class="hero-servicios-desc">Atención integral y humanizada para la gestante y el recién nacido.</p>
+            <a href="partos.html" class="btn hero-servicios-btn">Conocer el servicio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="3 de 9: Urgencias 24/7">
+        <img src="imagenes/servicios/urgencias-banner.webp" class="hero-servicios-img" alt="" width="1599" height="417" decoding="async" loading="lazy">
+        <div class="hero-servicios-texto">
+          <div class="container">
+            <p class="hero-servicios-rotulo"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i> Atención inmediata</p>
+            <h2 class="hero-servicios-titulo">Urgencias 24/7</h2>
+            <p class="hero-servicios-desc">Atención inmediata y triage para emergencias, todos los días y a cualquier hora.</p>
+            <a href="urgencias.html" class="btn hero-servicios-btn">Conocer el servicio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="4 de 9: Consulta Externa">
+        <img src="imagenes/servicios/consulta-externa-banner.webp" class="hero-servicios-img" alt="" width="1920" height="501" decoding="async" loading="lazy">
+        <div class="hero-servicios-texto">
+          <div class="container">
+            <p class="hero-servicios-rotulo"><i class="bi bi-clipboard-pulse" aria-hidden="true"></i> Medicina general y especialistas</p>
+            <h2 class="hero-servicios-titulo">Consulta Externa</h2>
+            <p class="hero-servicios-desc">Atención ambulatoria con medicina general y especialistas, cerca de tu casa.</p>
+            <a href="consulta-externa.html" class="btn hero-servicios-btn">Conocer el servicio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="5 de 9: Diagnóstico por Imágenes">
+        <img src="imagenes/servicios/diagnostico-banner.webp" class="hero-servicios-img" alt="" width="1920" height="501" decoding="async" loading="lazy">
+        <div class="hero-servicios-texto">
+          <div class="container">
+            <p class="hero-servicios-rotulo"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i> Rayos X · Ecografía · Mamografía</p>
+            <h2 class="hero-servicios-titulo">Diagnóstico por Imágenes</h2>
+            <p class="hero-servicios-desc">Equipos de alta tecnología y personal experto para resultados confiables.</p>
+            <a href="diagnostico.html" class="btn hero-servicios-btn">Conocer el servicio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="6 de 9: Laboratorio Clínico">
+        <img src="imagenes/servicios/laboratorio-banner.webp" class="hero-servicios-img" alt="" width="1920" height="501" decoding="async" loading="lazy">
+        <div class="hero-servicios-texto">
+          <div class="container">
+            <p class="hero-servicios-rotulo"><i class="bi bi-droplet-fill" aria-hidden="true"></i> Resultados en línea</p>
+            <h2 class="hero-servicios-titulo">Laboratorio Clínico</h2>
+            <p class="hero-servicios-desc">Hematología, bioquímica, microbiología y pruebas especiales. Consulta tus resultados desde el celular.</p>
+            <a href="laboratorio.html" class="btn hero-servicios-btn">Conocer el servicio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="7 de 9: Hospitalización">
+        <img src="imagenes/servicios/hospitalizacion-banner.webp" class="hero-servicios-img" alt="" width="1920" height="500" decoding="async" loading="lazy">
+        <div class="hero-servicios-texto">
+          <div class="container">
+            <p class="hero-servicios-rotulo"><i class="bi bi-hospital-fill" aria-hidden="true"></i> Cuidado las 24 horas</p>
+            <h2 class="hero-servicios-titulo">Hospitalización</h2>
+            <p class="hero-servicios-desc">Cuidado integral y seguimiento permanente durante tu recuperación.</p>
+            <a href="hospitalizacion.html" class="btn hero-servicios-btn">Conocer el servicio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="8 de 9: Cuidado Oral">
+        <img src="imagenes/servicios/odontologia-banner.webp" class="hero-servicios-img" alt="" width="1920" height="501" decoding="async" loading="lazy">
+        <div class="hero-servicios-texto">
+          <div class="container">
+            <p class="hero-servicios-rotulo"><i class="bi bi-emoji-smile-fill" aria-hidden="true"></i> Salud oral para toda la familia</p>
+            <h2 class="hero-servicios-titulo">Cuidado Oral</h2>
+            <p class="hero-servicios-desc">Promoción, prevención, profilaxis y atención odontológica para todas las edades.</p>
+            <a href="cuidado-oral.html" class="btn hero-servicios-btn">Conocer el servicio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="9 de 9: Promoción y Prevención">
+        <img src="imagenes/servicios/promocion-prevencion-banner.webp" class="hero-servicios-img" alt="" width="1920" height="501" decoding="async" loading="lazy">
+        <div class="hero-servicios-texto">
+          <div class="container">
+            <p class="hero-servicios-rotulo"><i class="bi bi-shield-plus" aria-hidden="true"></i> Todas las etapas de la vida</p>
+            <h2 class="hero-servicios-titulo">Promoción y Prevención</h2>
+            <p class="hero-servicios-desc">Vacunación, controles y programas para cuidar tu salud antes de que te enfermes.</p>
+            <a href="promocion-prevencion.html" class="btn hero-servicios-btn">Conocer el servicio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroServicios" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Servicio anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroServicios" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Servicio siguiente</span>
+    </button>
   </div>
-  
-  <!-- Contenido del Carrusel -->
-  <div class="carousel-inner">
-    <!-- Slide 1 - Banner de Bienvenida -->
-    <div class="carousel-item active">
-      <img src="imagenes/imagen bienvenidos.webp"
-           class="d-block w-100 carousel-img"
-           loading="lazy" decoding="async"
-           alt="Bienvenidos al Hospital Departamental San Antonio" width="1920" height="501">
-    </div>
-    
-    <!-- Slide 3 - consultorio rosado  -->
-    <div class="carousel-item">
-      <img src="/imagenes/Consultorio-rosado-2.webp"
-           class="d-block w-100 carousel-img"
-           loading="lazy" decoding="async"
-           alt="Equipo médico del hospital">
-      <div class="carousel-caption">
-        <a href="consultorio-rosado.html" class="btn carousel-action-btn">
-          Conoce el Consultorio Rosado <i class="bi bi-arrow-right"></i>
-        </a>
-      </div>
-    </div>
-    
-    <!-- Slide 3 - Tercera Imagen -->
-    <div class="carousel-item">
-      <img src="/imagenes/citas-medicas-banner.webp"
-           class="d-block w-100 carousel-img"
-           loading="lazy" decoding="async"
-           alt="Tecnología médica avanzada">
-      <div class="carousel-caption">
-        <a href="citasmedicas.html" class="btn carousel-action-btn">
-          Agenda tu Cita Médica <i class="bi bi-arrow-right"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-  
-  <!-- Controles del carrusel -->
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselHospital" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Anterior</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselHospital" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Siguiente</span>
-  </button>
-</div>
-<section id="actualizacion-sismo" class="mb-4 py-4 bg-degradado-calido">
-    <div class="container">
-      <div class="text-center mb-3">
-        <span class="badge rounded-pill px-3 py-2 mb-3 bg-degradado-ambar fs-0-85rem">
-          <i class="bi bi-exclamation-triangle-fill me-1"></i> Emergencia por el Sismo
-        </span>
-        <h2 class="fw-bold h3 mb-2">Actualizaci&oacute;n por el Sismo en Roldanillo</h2>
-        <p class="text-muted mx-auto mb-0 mw-650">El Hospital Departamental San Antonio contin&uacute;a informando a la comunidad sobre la atenci&oacute;n de servicios, jornadas de salud y la campa&ntilde;a de donaciones tras la emergencia.</p>
-      </div>
-
-      <div id="emergenciaSismoCarousel" class="carousel slide carousel-fade shadow sismo-carousel rounded-16 overflow-hidden" data-bs-ride="carousel" data-bs-interval="6000">
-        <div class="carousel-indicators">
-          <button type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Testimonio Comunidad"></button>
-          <button type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide-to="1" aria-label="Especialidades"></button>
-          <button type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide-to="2" aria-label="Laboratorio"></button>
-          <button type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide-to="3" aria-label="Agradecimiento y necesidades actuales"></button>
-          <button type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide-to="4" aria-label="Cuenta para donaciones"></button>
-          <button type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide-to="5" aria-label="Servicios Puesto de Salud Los Llanitos"></button>
-          <button type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide-to="6" aria-label="L&iacute;neas de citas habilitadas"></button>
-          <button type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide-to="7" aria-label="Jornada de vacunaci&oacute;n"></button>
-          <button type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide-to="8" aria-label="Odontolog&iacute;a itinerante"></button>
-        </div>
-        <div class="carousel-inner bg-degradado-marca-3">
-
-          <!-- Slide 1: Testimonio Comunidad -->
-          <div class="carousel-item active">
-            <div class="sismo-slide">
-              <button type="button" class="sismo-slide-media" onclick="abrirModal('imagenes/imagenes-index-noticias/noticia-destacada/noticia.webp')" aria-label="Ver imagen ampliada"><img src="imagenes/imagenes-index-noticias/noticia-destacada/noticia.webp" alt="Testimonio de la comunidad" decoding="async"></button>
-              <div class="sismo-slide-texto">
-                <span class="badge bg-light text-dark align-self-start mb-3 rounded-pill px-3 py-2"><i class="bi bi-heart-fill me-1 text-danger"></i>Testimonio Comunidad</span>
-              <div class="mb-0">
-                <p class="mb-2"><strong>Las palabras de nuestra comunidad nos llenan de gratitud</strong></p>
-                <p class="small mb-3">Hoy queremos compartir con ustedes este hermoso testimonio de una familia que necesitó atención para su hijo y encontró en nuestro Hospital una respuesta oportuna y humana. 🙏🏻</p>
-                <p class="small mb-2"><strong>🏥 Servicios funcionando con normalidad:</strong></p>
-                <p class="small mb-2">✅ Urgencias &nbsp; ✅ Observación &nbsp; ✅ Hospitalización &nbsp; ✅ Cirugía &nbsp; ✅ Partos</p>
-                <p class="small mb-2">✅ Consulta Externa &nbsp; ✅ Laboratorio Clínico &nbsp; ✅ Rayos X &nbsp; ✅ Ecografías &nbsp; ✅ Mamografías</p>
-                <p class="small mt-3">En medio de las dificultades, seguimos adelante con compromiso, vocación y amor por nuestra comunidad. 💚</p>
-              </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 2: Especialidades -->
-          <div class="carousel-item">
-            <div class="sismo-slide">
-              <button type="button" class="sismo-slide-media" onclick="abrirModal('imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/especialidades.webp')" aria-label="Ver imagen ampliada"><img src="imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/especialidades.webp" alt="Servicios de Especialidades" loading="lazy" decoding="async"></button>
-              <div class="sismo-slide-texto">
-                <span class="badge bg-light text-dark align-self-start mb-3 rounded-pill px-3 py-2"><i class="bi bi-stethoscope me-1"></i>Especialidades</span>
-              
-              <p class="mb-0">Consultas de <strong>Especialidades</strong> disponibles en el hospital.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 3: Laboratorio -->
-          <div class="carousel-item">
-            <div class="sismo-slide">
-              <button type="button" class="sismo-slide-media" onclick="abrirModal('imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/laboratorio.webp')" aria-label="Ver imagen ampliada"><img src="imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/laboratorio.webp" alt="Servicio de Laboratorio" loading="lazy" decoding="async"></button>
-              <div class="sismo-slide-texto">
-                <span class="badge bg-light text-dark align-self-start mb-3 rounded-pill px-3 py-2"><i class="bi bi-droplet-fill me-1"></i>Laboratorio</span>
-              
-              <p class="mb-0">Servicio de <strong>Laboratorio Cl&iacute;nico</strong> disponible para ex&aacute;menes.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 4: Agradecimiento -->
-          <div class="carousel-item">
-            <div class="sismo-slide">
-              <button type="button" class="sismo-slide-media" onclick="abrirModal('imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/doncacion.webp')" aria-label="Ver imagen ampliada"><img src="imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/doncacion.webp" alt="Agradecimiento a la comunidad por las donaciones tras el sismo: los pl&aacute;sticos y lonas ya no se requieren, pero se siguen necesitando insumos, elementos de limpieza y suministros m&eacute;dicos" loading="lazy" decoding="async"></button>
-              <div class="sismo-slide-texto">
-                <span class="badge bg-light text-dark align-self-start mb-3 rounded-pill px-3 py-2"><i class="bi bi-heart-fill me-1 text-danger"></i>Agradecimiento</span>
-              
-              <p class="mb-0">&iexcl;Gracias por su solidaridad! Ya no necesitamos pl&aacute;sticos ni lonas. Seguimos requiriendo <strong>insumos hospitalarios, elementos de limpieza y suministros m&eacute;dicos</strong>.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 5: Cuenta bancaria para donaciones -->
-          <div class="carousel-item">
-            <div class="sismo-slide">
-              <button type="button" class="sismo-slide-media" onclick="abrirModal('imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/cuenta-de-ahorros.webp')" aria-label="Ver imagen ampliada"><img src="imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/cuenta-de-ahorros.webp" alt="Cuenta habilitada para donaciones tras el sismo: Banco Davivienda, cuenta corriente 012569999910, a nombre de Hospital Departamental San Antonio Roldanillo, NIT 891900343-6, llave Bre-B arroba 8919003436" loading="lazy" decoding="async"></button>
-              <div class="sismo-slide-texto">
-                <span class="badge bg-light text-dark align-self-start mb-3 rounded-pill px-3 py-2"><i class="bi bi-piggy-bank-fill me-1"></i>Donaciones</span>
-              
-              <p class="mb-0">Banco <strong>Davivienda</strong> &middot; Cuenta corriente <strong>012569999910</strong> &middot; NIT 891900343-6 &middot; Llave Bre-B <strong>@8919003436</strong></p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 6: Puesto de Salud Los Llanitos -->
-          <div class="carousel-item">
-            <div class="sismo-slide">
-              <button type="button" class="sismo-slide-media" onclick="abrirModal('imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/llanitos.webp')" aria-label="Ver imagen ampliada"><img src="imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/llanitos.webp" alt="Servicios en el Puesto de Salud Los Llanitos: consulta de controles prenatales y de crecimiento y desarrollo, para madres gestantes y lactantes" loading="lazy" decoding="async"></button>
-              <div class="sismo-slide-texto">
-                <span class="badge bg-light text-dark align-self-start mb-3 rounded-pill px-3 py-2"><i class="bi bi-heart-pulse-fill me-1"></i>Servicios</span>
-              
-              <p class="mb-0">Consulta de <strong>controles prenatales</strong> y de <strong>crecimiento y desarrollo</strong>, en el Puesto de Salud Los Llanitos, en los horarios habituales.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 7: Líneas de citas habilitadas -->
-          <div class="carousel-item">
-            <div class="sismo-slide">
-              <button type="button" class="sismo-slide-media" onclick="abrirModal('imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/citas.webp')" aria-label="Ver imagen ampliada"><img src="imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/citas.webp" alt="L&iacute;neas habilitadas de la Central de Citas: 602 891 2317, extensiones 214 y 215" loading="lazy" decoding="async"></button>
-              <div class="sismo-slide-texto">
-                <span class="badge bg-light text-dark align-self-start mb-3 rounded-pill px-3 py-2"><i class="bi bi-telephone-fill me-1"></i>Atenci&oacute;n al Usuario</span>
-              
-              <a href="tel:+576028912317" class="btn btn-light fw-bold rounded-pill px-4"><i class="bi bi-telephone-fill me-1"></i> Llamar ahora &mdash; 602 891 2317</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 8: Jornada de vacunación -->
-          <div class="carousel-item">
-            <div class="sismo-slide">
-              <button type="button" class="sismo-slide-media" onclick="abrirModal('imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/vacunacion.webp')" aria-label="Ver imagen ampliada"><img src="imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/vacunacion.webp" alt="Jornada de vacunaci&oacute;n en medio de la emergencia por el sismo, afuera de la entrada principal del hospital, lunes a s&aacute;bado de 8:00 a.m. a 11:00 a.m." loading="lazy" decoding="async"></button>
-              <div class="sismo-slide-texto">
-                <span class="badge bg-light text-dark align-self-start mb-3 rounded-pill px-3 py-2"><i class="bi bi-shield-plus me-1"></i>Vacunaci&oacute;n</span>
-              
-              <p class="mb-0">Afuera de la entrada principal del hospital &middot; <strong>Lunes a s&aacute;bado, 8:00 a.m. a 11:00 a.m.</strong> &middot; Ni&ntilde;os, gestantes y poblaci&oacute;n adulta.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 9: Odontología itinerante -->
-          <div class="carousel-item">
-            <div class="sismo-slide">
-              <button type="button" class="sismo-slide-media" onclick="abrirModal('imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/odontologia.webp')" aria-label="Ver imagen ampliada"><img src="imagenes/imagenes-index-noticias/Actualizacion-noticias-de-pagina/odontologia.webp" alt="Atenci&oacute;n odontol&oacute;gica itinerante en el Puesto de Salud El Palmar Guayabal y el Puesto de Salud Los Llanitos, de 8:30 a.m. a 3:00 p.m." loading="lazy" decoding="async"></button>
-              <div class="sismo-slide-texto">
-                <span class="badge bg-light text-dark align-self-start mb-3 rounded-pill px-3 py-2"><i class="bi bi-emoji-smile-fill me-1"></i>Odontolog&iacute;a</span>
-              
-              <p class="mb-0">Puesto de Salud <strong>El Palmar Guayabal</strong> y Puesto de Salud <strong>Los Llanitos</strong> &middot; 8:30 a.m. a 3:00 p.m.</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#emergenciaSismoCarousel" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Siguiente</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section id="noticias-eventos" class="mb-5 py-5 bg-degradado-menta">
-    <div class="container">
-        <div class="text-center mb-5">
-          <span class="badge rounded-pill px-3 py-2 mb-3 bg-degradado-marca fs-0-85rem"><i class="bi bi-newspaper me-1"></i> Actualidad HDSA</span>
-          <h2 class="fw-bold">Noticias y Eventos</h2>
-          <p class="text-muted mx-auto mw-600">Mantente al d&iacute;a con las &uacute;ltimas novedades y actividades del Hospital Departamental San Antonio.</p>
-        </div>
-
-        <!-- Noticias del inicio: las marcadas con "inicio": true en data/noticias.json (todas quedan en noticias.html) -->
-        <div class="row g-4 mb-4" id="noticias-recientes" data-limite="6" aria-live="polite">
-          <div class="col-12 text-center text-muted py-4">
-            <div class="spinner-border text-primary mb-3" role="status"></div>
-            <p class="mb-0">Cargando noticias…</p>
-          </div>
-        </div>
-
-        <!-- Tarjeta fija de Resultados de Rayos X -->
-        <div class="mb-4">
-          <div class="card border-0 shadow-lg overflow-hidden rounded-16 bg-degradado-pizarra">
-            <div class="row g-0 align-items-center">
-              <div class="col-md-5">
-                <div class="d-flex flex-column justify-content-center align-items-center h-100 p-4 text-white min-h-280">
-                  <img src="imagenes/imagenes-index-noticias/Resultados-rayos-x/Qr-rayos-x.webp" class="rounded mb-3 foto-destacada-150" alt="QR Resultados Rayos X" width="275" height="216">
-                  <span class="fw-bold text-center fs-0-95rem">Escanea para ver tus resultados</span>
-                </div>
-              </div>
-              <div class="col-md-7 d-flex">
-                <div class="card-body d-flex flex-column justify-content-center p-4 p-lg-5 text-white">
-                  <span class="badge bg-primary rounded-pill align-self-start mb-3 px-3 py-2 fs-0-85rem"><i class="bi bi-qr-code-scan me-1"></i>Resultados de Im&aacute;genes</span>
-                  <h3 class="card-title fw-bold mb-2 fs-1-5rem">Resultados de Rayos X</h3>
-                  <p class="mb-3 opacity-90 fs-0-95rem">Consulta tus resultados de im&aacute;genes diagn&oacute;sticas de forma r&aacute;pida y segura. Escanea el c&oacute;digo QR o accede directamente a la plataforma.</p>
-                  <div class="d-flex flex-wrap gap-2 mt-auto">
-                    <a href="https://rx-vista.com/" target="_blank" rel="noopener" class="btn btn-light btn-sm fw-bold rounded-pill px-4">
-                      <i class="bi bi-box-arrow-up-right me-1"></i> Acceder a Resultados
-                    </a>
-                    <a href="https://www.youtube.com/watch?v=vH9krT1PsDU" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm rounded-pill px-3">
-                      <i class="bi bi-play-circle me-1"></i> Ver Instructivo
-                    </a>
-                    <a href="imagenes/imagenes-index-noticias/Resultados-rayos-x/QR.pdf" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm rounded-pill px-3">
-                      <i class="bi bi-file-earmark-pdf me-1"></i> PDF
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Consultorio Rosa - tarjeta destacada permanente -->
-        <div class="row mb-4">
-          <div class="col-12">
-            <div class="card h-100 border-0 shadow hover-card text-white overflow-hidden rounded-16 bg-degradado-morado">
-              <div class="card-body d-flex flex-column text-center justify-content-center p-4">
-                <div class="mb-3 icono-marca-agua"><i class="bi bi-heart-pulse-fill"></i></div>
-                <div class="mb-3">
-                  <i class="bi bi-shield-check-fill fs-3-5rem"></i>
-                </div>
-                <h4 class="tam-h5 card-title fw-bold mb-2">Consultorio Rosa</h4>
-                <p class="fw-light mb-4 opacity-90">Atenci&oacute;n integral y segura para v&iacute;ctimas de violencias de g&eacute;nero.</p>
-                <div class="mt-auto">
-                  <a href="consultorio-rosa.html" class="btn btn-light btn-sm fw-bold rounded-pill px-4">Conocer M&aacute;s <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center mt-5">
-          <a href="noticias.html" class="btn btn-primary btn-lg">
-            Ver todas las noticias <i class="bi bi-arrow-right"></i>
-          </a>
-        </div>
-    </div>
-  </section>
-
-<section id="nuestros-servicios" class="mb-5">
-<div class="container servicios-section text-center">
-  <h2>Nuestros Servicios</h2>
-  <p>Descubre los principales servicios que ofrece el Hospital Departamental San Antonio, diseñados para cuidar tu salud con la más alta calidad y un enfoque humano.</p>
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-4">
-    <div class="col">
-      <div class="card h-100 overflow-hidden shadow-sm border-0 servicios">
-        <img src="imagenes/urgencias-imagen-servicios.webp" class="card-img-top" alt="Imagen de Urgencias" loading="lazy" decoding="async" width="694" height="364">
-        <div class="card-body d-flex flex-column p-4">
-          <h3 class="tam-h5 titulo-800 card-title">Urgencias 24/7</h3>
-          <a href="urgencias.html" class="btn btn-overlay mt-2 align-self-start">Más información <i class="bi bi-arrow-right"></i></a>
-        </div>
-
-      </div>
-    </div>
-    <div class="col">
-      <div class="card h-100 overflow-hidden shadow-sm border-0 servicios">
-        <img src="imagenes/cuidado-oral-servicios.webp" class="card-img-top" alt="Imagen de Cuidado Oral" loading="lazy" decoding="async" width="694" height="365">
-        <div class="card-body d-flex flex-column p-4">
-          <h3 class="tam-h5 titulo-800 card-title">Cuidado Oral</h3>
-          <a href="cuidado-oral.html" class="btn btn-overlay mt-2 align-self-start">Más información <i class="bi bi-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="card h-100 overflow-hidden shadow-sm border-0 servicios">
-        <img src="imagenes/diagnostico-servicios.webp" class="card-img-top" alt="Imagen de Diagnóstico" loading="lazy" decoding="async" width="694" height="364">
-        <div class="card-body d-flex flex-column p-4">
-          <h3 class="tam-h5 titulo-800 card-title">Diagnóstico</h3>
-          <a href="diagnostico.html" class="btn btn-overlay mt-2 align-self-start">Más información <i class="bi bi-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="card h-100 overflow-hidden shadow-sm border-0 servicios">
-        <img src="imagenes/hopsitalizacion-servicios.webp" class="card-img-top" alt="Imagen de Hospitalización" loading="lazy" decoding="async" width="694" height="364">
-        <div class="card-body d-flex flex-column p-4">
-          <h3 class="tam-h5 titulo-800 card-title">Hospitalización</h3>
-          <a href="hospitalizacion.html" class="btn btn-overlay mt-2 align-self-start">Más información <i class="bi bi-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="card h-100 overflow-hidden shadow-sm border-0 servicios">
-        <img src="imagenes/laboratorio-servicios.webp" class="card-img-top" alt="Imagen de Laboratorio" loading="lazy" decoding="async" width="694" height="364">
-        <div class="card-body d-flex flex-column p-4">
-          <h3 class="tam-h5 titulo-800 card-title">Laboratorio</h3>
-          <a href="laboratorio.html" class="btn btn-overlay mt-2 align-self-start">Más información <i class="bi bi-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="card h-100 overflow-hidden shadow-sm border-0 servicios">
-        <img src="imagenes/partos-servicios.webp" class="card-img-top" alt="Imagen de Partos" loading="lazy" decoding="async" width="694" height="365">
-        <div class="card-body d-flex flex-column p-4">
-          <h3 class="tam-h5 titulo-800 card-title">Partos</h3>
-          <a href="partos.html" class="btn btn-overlay mt-2 align-self-start">Más información <i class="bi bi-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="card h-100 overflow-hidden shadow-sm border-0 servicios">
-        <img src="imagenes/Promocion-y prevencion-servicios.webp" class="card-img-top" alt="Imagen de Promoción y Prevención" loading="lazy" decoding="async" width="694" height="364">
-        <div class="card-body d-flex flex-column p-4">
-          <h3 class="tam-h5 titulo-800 card-title">Promoción y Prevención</h3>
-          <a href="promocion-prevencion.html" class="btn btn-overlay mt-2 align-self-start">Más información <i class="bi bi-arrow-right"></i></a>
-        </div>
-      </div>
+  <div class="hero-servicios-barra">
+    <div class="container d-flex align-items-center gap-2">
+      <button type="button" class="hero-pausa" aria-label="Pausar el carrusel de servicios">
+        <i class="bi bi-pause-fill" aria-hidden="true"></i>
+      </button>
+      <ul class="hero-fichas list-unstyled mb-0" aria-label="Ir a un servicio">
+        <li><button type="button" class="hero-ficha hero-ficha-rosado activa" data-diapositiva="0" aria-controls="heroServicios" aria-current="true">
+          <i class="bi bi-gender-female" aria-hidden="true"></i> Consultorio Rosado<span class="hero-ficha-progreso" aria-hidden="true"></span>
+        </button></li>
+        <li><button type="button" class="hero-ficha" data-diapositiva="1" aria-controls="heroServicios">
+          <i class="bi bi-balloon-heart-fill" aria-hidden="true"></i> Cirugía y Partos<span class="hero-ficha-progreso" aria-hidden="true"></span>
+        </button></li>
+        <li><button type="button" class="hero-ficha" data-diapositiva="2" aria-controls="heroServicios">
+          <i class="bi bi-heart-pulse-fill" aria-hidden="true"></i> Urgencias<span class="hero-ficha-progreso" aria-hidden="true"></span>
+        </button></li>
+        <li><button type="button" class="hero-ficha" data-diapositiva="3" aria-controls="heroServicios">
+          <i class="bi bi-clipboard-pulse" aria-hidden="true"></i> Consulta Externa<span class="hero-ficha-progreso" aria-hidden="true"></span>
+        </button></li>
+        <li><button type="button" class="hero-ficha" data-diapositiva="4" aria-controls="heroServicios">
+          <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i> Diagnóstico<span class="hero-ficha-progreso" aria-hidden="true"></span>
+        </button></li>
+        <li><button type="button" class="hero-ficha" data-diapositiva="5" aria-controls="heroServicios">
+          <i class="bi bi-droplet-fill" aria-hidden="true"></i> Laboratorio<span class="hero-ficha-progreso" aria-hidden="true"></span>
+        </button></li>
+        <li><button type="button" class="hero-ficha" data-diapositiva="6" aria-controls="heroServicios">
+          <i class="bi bi-hospital-fill" aria-hidden="true"></i> Hospitalización<span class="hero-ficha-progreso" aria-hidden="true"></span>
+        </button></li>
+        <li><button type="button" class="hero-ficha" data-diapositiva="7" aria-controls="heroServicios">
+          <i class="bi bi-emoji-smile-fill" aria-hidden="true"></i> Cuidado Oral<span class="hero-ficha-progreso" aria-hidden="true"></span>
+        </button></li>
+        <li><button type="button" class="hero-ficha" data-diapositiva="8" aria-controls="heroServicios">
+          <i class="bi bi-shield-plus" aria-hidden="true"></i> Promoción y Prevención<span class="hero-ficha-progreso" aria-hidden="true"></span>
+        </button></li>
+      </ul>
     </div>
   </div>
-</div>
 </section>
 
-<section id="quienes-somos" class="mb-5">
-  <div class="container text-center">
-  <h2 class="text-center">Quiénes Somos</h2>
-  <div class="card shadow-sm border-0 mt-3">
-    <div class="card-body p-4 p-md-5 text-center">
-      <p class="lead mb-4">Conoce nuestra misión, visión, valores y eslogan en la sección de Transparencia.</p>
-      <a href="transparencia-acceso-informacion-publica.html#mision-vision-valores" class="btn btn-primary">
-        Ver Misión, Visión y Valores <i class="bi bi-arrow-right"></i>
-      </a>
-    </div>
+<!-- Accesos rápidos: lo que más buscan los usuarios -->
+<section id="accesos-rapidos" class="accesos-rapidos" aria-labelledby="accesos-titulo">
+  <div class="container">
+    <h2 id="accesos-titulo" class="visually-hidden">Accesos rápidos</h2>
+    <!-- El Consultorio Rosado va primero y destacado. En celular, él y "Pedir cita médica"
+         ocupan todo el ancho y los otros tres van de a dos -->
+    <ul class="accesos-lista list-unstyled mb-0">
+      <li class="acceso-rosado"><a class="acceso" href="consultorio-rosado.html">
+        <span class="acceso-icono"><i class="bi bi-gender-female" aria-hidden="true"></i></span>
+        <span class="acceso-texto">Consultorio Rosado <small>Salud de la mujer y prevención del cáncer de mama</small></span>
+      </a></li>
+      <li class="acceso-principal"><a class="acceso" href="citasmedicas.html">
+        <span class="acceso-icono"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+        <span class="acceso-texto">Pedir cita médica</span>
+      </a></li>
+      <li><a class="acceso" href="laboratorio.html">
+        <span class="acceso-icono"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i></span>
+        <span class="acceso-texto">Resultados de laboratorio</span>
+      </a></li>
+      <li><a class="acceso" href="diagnostico.html#resultados-imagenes">
+        <span class="acceso-icono"><i class="bi bi-qr-code-scan" aria-hidden="true"></i></span>
+        <span class="acceso-texto">Resultados de Rayos X</span>
+      </a></li>
+      <li><a class="acceso" href="pqrs.html">
+        <span class="acceso-icono"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i></span>
+        <span class="acceso-texto">Radicar PQRSD</span>
+      </a></li>
+    </ul>
   </div>
+</section>
+<section id="noticias-eventos" class="py-5 bg-degradado-menta">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <span class="badge rounded-pill px-3 py-2 mb-2 bg-degradado-marca fs-0-85rem"><i class="bi bi-newspaper me-1"></i> Actualidad HDSA</span>
+        <h2 class="fw-bold mb-0">Noticias y Eventos</h2>
+      </div>
+      <a href="noticias.html" class="btn btn-outline-brand rounded-pill px-4">Ver todas las noticias <i class="bi bi-arrow-right"></i></a>
+    </div>
 
-  <h3 class="mt-4 text-center">Historia y Evolución</h3>
-  <div class="row mb-4">
-    <div class="col-md-6 order-md-2">
-      <div id="historiaCarousel" class="carousel slide shadow-sm rounded overflow-hidden history-carousel" data-bs-ride="carousel" data-bs-interval="5000">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img src="imagenes/panoramica del hospital.webp" alt="Vista panorámica del hospital" class="d-block w-100" loading="lazy" decoding="async">
-          </div>
-          <div class="carousel-item">
-            <img src="imagenes/imagen-hospital-antigua.webp" alt="Historia del hospital" class="d-block w-100" loading="lazy" decoding="async">
-          </div>
-          <div class="carousel-item">
-            <img src="imagenes/imagen-hopsital-antigua2.webp" alt="Evolución del hospital" class="d-block w-100" loading="lazy" decoding="async">
+    <!-- Noticias del inicio: las marcadas con "inicio": true en data/noticias.json (todas quedan en noticias.html).
+         Las que además tienen "destacada": true pasan en un carrusel; debajo van hasta data-limite de las demás.
+         Con "leerCompleta" el enlace lleva a esa dirección (p. ej. Facebook); si no, a su ficha en noticias.html. -->
+    <div class="row g-4" id="noticias-recientes" data-limite="3" aria-live="polite">
+      <div class="col-12 text-center text-muted py-4">
+        <div class="spinner-border text-primary mb-3" role="status"></div>
+        <p class="mb-0">Cargando noticias…</p>
+      </div>
+    </div>
+
+    <!-- Redes sociales y video institucional -->
+    <div class="conecta mt-4">
+      <div class="row g-0 align-items-stretch">
+        <div class="col-md-5">
+          <div class="ratio ratio-16x9 conecta-video">
+            <div class="lazy-youtube" data-youtube-id="9f1-kGKmUKI" title="Reproducir el video institucional del Hospital Departamental San Antonio"></div>
           </div>
         </div>
+        <div class="col-md-7">
+          <div class="conecta-texto">
+            <h3 class="h4 fw-bold mb-2">Conéctate con nosotros</h3>
+            <p class="mb-3">Noticias, eventos y consejos de salud en nuestras redes. Mira también nuestro video institucional.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="https://www.facebook.com/hdsaroldanillo/?locale=es_LA" target="_blank" rel="noopener" class="conecta-red"><i class="bi bi-facebook" aria-hidden="true"></i> Facebook<span class="visually-hidden"> (abre en una pestaña nueva)</span></a>
+              <a href="https://www.instagram.com/hdsaroldanillo/?hl=es" target="_blank" rel="noopener" class="conecta-red"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram<span class="visually-hidden"> (abre en una pestaña nueva)</span></a>
+              <a href="https://www.youtube.com/@HDSARoldanillo" target="_blank" rel="noopener" class="conecta-red"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube<span class="visually-hidden"> (abre en una pestaña nueva)</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quienes-somos" class="seccion-quienes">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        <p class="seccion-rotulo"><i class="bi bi-hospital" aria-hidden="true"></i> Desde 1940 en Roldanillo</p>
+        <h2 class="fw-bold mb-3">Quiénes Somos</h2>
+        <p class="quienes-intro">Somos una empresa social del Estado (E.S.E.) de nivel II de complejidad, parte de la red pública de salud y hospital de referencia para los municipios del centro y norte del Valle del Cauca.</p>
+        <ul class="quienes-datos list-unstyled">
+          <li><strong>1940</strong><span>Fundación</span></li>
+          <li><strong>Nivel II</strong><span>de complejidad</span></li>
+          <li><strong>E.S.E.</strong><span>desde 1995</span></li>
+        </ul>
+        <a href="transparencia-acceso-informacion-publica.html#mision-vision-valores" class="btn btn-brand rounded-pill px-4">
+          Misión, visión y valores <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      <div class="col-lg-6">
+      <!-- Fotos con fundido y acercamiento lento; avanzan solas cuando están a la vista (js/inicio.js) -->
+      <div id="historiaCarousel" class="carousel slide carousel-fade quienes-foto history-carousel" aria-roledescription="carrusel" aria-label="Fotos del hospital">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#historiaCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Foto 1 de 3"></button>
+          <button type="button" data-bs-target="#historiaCarousel" data-bs-slide-to="1" aria-label="Foto 2 de 3"></button>
+          <button type="button" data-bs-target="#historiaCarousel" data-bs-slide-to="2" aria-label="Foto 3 de 3"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="imagenes/institucional/panoramica-hospital-800.webp" srcset="imagenes/institucional/panoramica-hospital-800.webp 800w, imagenes/institucional/panoramica-hospital-1200.webp 1200w" sizes="(min-width: 768px) 50vw, 100vw" width="1200" height="675" alt="Vista panorámica del hospital" class="d-block w-100" loading="lazy" decoding="async">          </div>
+          <div class="carousel-item">
+            <img src="imagenes/institucional/hospital-antiguo-1.webp" alt="Fotografía antigua del Hospital San Antonio: edificio de una planta con techo de teja y patio" class="d-block w-100" loading="lazy" decoding="async">
+            <span class="quienes-foto-rotulo"><i class="bi bi-clock-history" aria-hidden="true"></i> Archivo histórico</span>
+          </div>
+          <div class="carousel-item">
+            <img src="imagenes/institucional/hospital-antiguo-2.webp" alt="Fotografía antigua del hospital junto a la vía, con las montañas al fondo" class="d-block w-100" loading="lazy" decoding="async">
+            <span class="quienes-foto-rotulo"><i class="bi bi-clock-history" aria-hidden="true"></i> Archivo histórico</span>
+          </div>
+        </div>
+        <button type="button" class="quienes-foto-pausa" aria-label="Pausar las fotos">
+          <i class="bi bi-pause-fill" aria-hidden="true"></i>
+        </button>
         <button class="carousel-control-prev" type="button" data-bs-target="#historiaCarousel" data-bs-slide="prev">
           <span class="carousel-control-prev-icon" aria-hidden="true"></span>
           <span class="visually-hidden">Anterior</span>
@@ -420,393 +303,176 @@
           <span class="visually-hidden">Siguiente</span>
         </button>
       </div>
-    </div>
-    <div class="col-md-6 order-md-1">
-      <div class="accordion" id="historyAccordion">
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="headingHistoryOne">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHistoryOne" aria-expanded="false" aria-controls="collapseHistoryOne">
-              Nuestros Inicios
-            </button>
-          </h2>
-          <div id="collapseHistoryOne" class="accordion-collapse collapse" aria-labelledby="headingHistoryOne" data-bs-parent="#historyAccordion">
-            <div class="accordion-body">
-              <p>Somos una empresa de servicios de Salud fundada en el año 1940, tradicional y competente, acorde con la normatividad que exige la ley 100 de 1.993. Hacemos parte de la red estatal de instituciones de salud, y hemos venido ampliando nuestro oferta de servicios en respuesta a la creciente demanda de la comunidad Roldanillense y de los Municipios del Centro y Norte del Valle del Cauca</p>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="headingHistoryTwo">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHistoryTwo" aria-expanded="false" aria-controls="collapseHistoryTwo">
-              Origen
-            </button>
-          </h2>
-          <div id="collapseHistoryTwo" class="accordion-collapse collapse" aria-labelledby="headingHistoryTwo" data-bs-parent="#historyAccordion">
-            <div class="accordion-body">
-              <p>El origen del Hospital está ligado al esfuerzo de los habitantes del municipio de Roldanillo quienes en el año 1932, lograron obtener una partida mensual proveniente de la beneficencia del Valle del Cauca quien mediante Ordenanza No.10 de Marzo 23 “Por la cual se organiza la lotería de la Beneficencia del Valle del Cauca” en su artículo 26, se origina una partida periódica del producto de las utilidades, premios e impuestos a billetes de otras loterías e intereses por depósitos de bancos, por la suma de $150 (ciento cincuenta pesos) mcte, para la construcción y sostenimiento del Hospital de Roldanillo.</p>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="headingHistoryThree">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHistoryThree" aria-expanded="false" aria-controls="collapseHistoryThree">
-              Fundación
-            </button>
-          </h2>
-          <div id="collapseHistoryThree" class="accordion-collapse collapse" aria-labelledby="headingHistoryThree" data-bs-parent="#historyAccordion">
-            <div class="accordion-body">
-              <p>Con los aportes recibidos de la beneficencia del Valle del Cauca y partidas obtenidas fruto del trabajo de la comunidad, se logró la construcción del dispensario de salud inaugurado el 07 de marzo de 1940 ante el Excelentísimo Sr. LUIS A. DÍAZ Obispo de Cali, con la presencia del Dr. DEMETRIO GARCIA VASQUEZ Gobernador del Departamento, presbítero Dr. MARIANO PEÑA Presidente de la Junta Directiva del Hospital “San Antonio”, Junta directiva de la lotería del Valle, la presencia del señor Alcalde y de la comunidad congregada ante tan solemne evento, fue inaugurado el HOSPITAL DE SAN ANTONIO.</p>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="headingHistoryFour">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHistoryFour" aria-expanded="false" aria-controls="collapseHistoryFour">
-              Institución estatal
-            </button>
-          </h2>
-          <div id="collapseHistoryFour" class="accordion-collapse collapse" aria-labelledby="headingHistoryFour" data-bs-parent="#historyAccordion">
-            <div class="accordion-body">
-              <p>Desde 1932 su organización y dirección fue entregada a una comunidad religiosa (Terciarias Capuchinas), quien se encargó de su administración hasta el año de 1950, fecha en que se entrega la dirección a la secretaría de higiene departamental, nombrándose por primera vez un director Médico en el creciente Hospital San Antonio. Desde allí se inicia el desarrollo científico y administrativo de la institución a cargo del estado.</p>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="headingHistoryFive">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHistoryFive" aria-expanded="false" aria-controls="collapseHistoryFive">
-              Creación del ministerio de salud
-            </button>
-          </h2>
-          <div id="collapseHistoryFive" class="accordion-collapse collapse" aria-labelledby="headingHistoryFive" data-bs-parent="#historyAccordion">
-            <div class="accordion-body">
-              <p>En 1976, se crea el ministerio de salud y se reforma la secretaría departamental de higiene, creándose los servicios departamentales de salud, con autonomía administrativa y organizacional. Se crean las unidades regionales de salud y se estratifica los hospitales por niveles de atención, eligiéndose a Roldanillo como cabecera de la unidad regional y Hospital Nivel II de atención de referencia de los municipios de Bolívar y el Dovio.</p>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="headingHistorySix">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHistorySix" aria-expanded="false" aria-controls="collapseHistorySix">
-              Ascenso de nivel de complejidad
-            </button>
-          </h2>
-          <div id="collapseHistorySix" class="accordion-collapse collapse" aria-labelledby="headingHistorySix" data-bs-parent="#historyAccordion">
-            <div class="accordion-body">
-              <p>En noviembre de 1995 mediante el decreto 1808 emanado de la gobernación del Valle del Cauca, se cambia su razón social a Hospital Departamental San Antonio de Roldanillo, convirtiéndose en una empresa social del estado (E.S.E.) y nivel II de complejidad; con libertad presupuestal, independencia administrativa y desarrollo empresarial, que le permite inversión en tecnología, talento humano y reorganización funcional, facilitando la diferenciación de servicios a nivel especializado y con técnicas de diagnóstico, lo que lo posiciona en el mercado de servicios de salud del Centro y Norte del Valle.</p>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
-  </div>
-  </div>
-</section>
 
-<!-- Sección PQRSD (Peticiones, Quejas, Reclamos, Sugerencias y Denuncias)-->
-<section id="pqrsd" class="mb-5">
-  <div class="container">
-    <div class="card shadow-lg border-0 mx-auto pqrsd-card">
-      <div class="card-body py-5 px-4 px-md-5 text-center">
-        <div class="mb-4">
-          <i class="bi bi-chat-dots-fill pqrsd-icon"></i>
-        </div>
-        <h2 class="fw-bold mb-3 text-secondary pqrsd-title">PQRSD</h2>
-        <p class="mb-4 text-muted pqrsd-text">
-          ¿Tienes una <strong>petición</strong>, <strong>queja</strong>, <strong>reclamo</strong>, <strong>sugerencia</strong> o <strong>denuncia</strong>?<br>
-          Tu opinión es fundamental para mejorar nuestros servicios. Haz clic en el botón y diligencia el formulario PQRSD.
-        </p>
-        <a href="pqrs.html" class="btn btn-success btn-lg rounded-pill px-5 fw-bold shadow-sm pqrsd-button">
-          <i class="bi bi-pencil-square me-2"></i> Radicar PQRSD
-        </a>
-        <div class="mt-4 text-muted pqrsd-footnote">
-          También puedes consultar el estado de tu solicitud o comunicarte con nuestra oficina de atención al usuario.
-        </div>
-      </div>
+    <!-- Historia y evolución: línea de tiempo en orden cronológico. Cada hito muestra el año,
+         un título y un resumen; el texto completo queda en <details> (sin JavaScript;
+         Ctrl+F del navegador también lo encuentra y lo abre). -->
+    <div class="historia" id="historia">
+      <h3 class="historia-titulo">Historia y evolución</h3>
+      <p class="historia-intro">Más de 80 años creciendo con Roldanillo y el norte del Valle.</p>
+      <ol class="historia-linea list-unstyled">
+        <li class="historia-hito">
+          <span class="historia-anio">1932</span>
+          <div class="historia-cuerpo">
+            <h4 class="historia-hito-titulo">Origen</h4>
+            <p>La comunidad de Roldanillo consigue de la Beneficencia del Valle una partida mensual para construir y sostener su hospital.</p>
+            <details>
+              <summary>Leer más</summary>
+              <p>El origen del Hospital está ligado al esfuerzo de los habitantes del municipio de Roldanillo, quienes en 1932 lograron obtener una partida mensual de la Beneficencia del Valle del Cauca. La Ordenanza No. 10 del 23 de marzo, “Por la cual se organiza la lotería de la Beneficencia del Valle del Cauca”, en su artículo 26, destinó una partida periódica, tomada de las utilidades, premios e impuestos a billetes de otras loterías e intereses por depósitos en bancos, por la suma de $150 (ciento cincuenta pesos) m/cte., para la construcción y sostenimiento del Hospital de Roldanillo.</p>
+            </details>
+          </div>
+        </li>
+        <li class="historia-hito">
+          <span class="historia-anio">1940</span>
+          <div class="historia-cuerpo">
+            <h4 class="historia-hito-titulo">Fundación</h4>
+            <p>El 7 de marzo se inaugura el Hospital San Antonio, levantado con los aportes de la Beneficencia y el trabajo de la comunidad.</p>
+            <details>
+              <summary>Leer más</summary>
+              <p>Con los aportes recibidos de la Beneficencia del Valle del Cauca y las partidas obtenidas fruto del trabajo de la comunidad, se logró la construcción del dispensario de salud, inaugurado el 7 de marzo de 1940 como Hospital San Antonio. Asistieron el Excelentísimo Sr. Luis A. Díaz, Obispo de Cali; el Dr. Demetrio García Vásquez, Gobernador del Departamento; el presbítero Dr. Mariano Peña, presidente de la Junta Directiva del Hospital “San Antonio”; la Junta Directiva de la Lotería del Valle, el alcalde y la comunidad congregada ante tan solemne evento.</p>
+            </details>
+          </div>
+        </li>
+        <li class="historia-hito">
+          <span class="historia-anio">1950</span>
+          <div class="historia-cuerpo">
+            <h4 class="historia-hito-titulo">Institución estatal</h4>
+            <p>La dirección pasa a la Secretaría de Higiene Departamental y el hospital tiene por primera vez un director médico.</p>
+            <details>
+              <summary>Leer más</summary>
+              <p>Desde 1932 su organización y dirección fue entregada a una comunidad religiosa (Terciarias Capuchinas), que se encargó de su administración hasta 1950, año en que se entregó la dirección a la Secretaría de Higiene Departamental y se nombró por primera vez un director médico en el creciente Hospital San Antonio. Desde allí se inicia el desarrollo científico y administrativo de la institución a cargo del Estado.</p>
+            </details>
+          </div>
+        </li>
+        <li class="historia-hito">
+          <span class="historia-anio">1976</span>
+          <div class="historia-cuerpo">
+            <h4 class="historia-hito-titulo">Hospital de nivel II de la región</h4>
+            <p>Roldanillo se convierte en cabecera de la unidad regional de salud y en hospital de referencia de Bolívar y El Dovio.</p>
+            <details>
+              <summary>Leer más</summary>
+              <p>En 1976 se reforma la Secretaría Departamental de Higiene y se crean los servicios departamentales de salud, con autonomía administrativa y organizacional. Se crean las unidades regionales de salud y se estratifican los hospitales por niveles de atención: Roldanillo es elegido cabecera de la unidad regional y Hospital de Nivel II de atención, de referencia para los municipios de Bolívar y El Dovio.</p>
+            </details>
+          </div>
+        </li>
+        <li class="historia-hito">
+          <span class="historia-anio">1995</span>
+          <div class="historia-cuerpo">
+            <h4 class="historia-hito-titulo">Empresa Social del Estado</h4>
+            <p>Nace la E.S.E. Hospital Departamental San Antonio de Roldanillo, con autonomía administrativa y presupuestal.</p>
+            <details>
+              <summary>Leer más</summary>
+              <p>En noviembre de 1995, mediante el Decreto 1808 de la Gobernación del Valle del Cauca, se cambia su razón social a Hospital Departamental San Antonio de Roldanillo y se convierte en una Empresa Social del Estado (E.S.E.) de nivel II de complejidad, con libertad presupuestal, independencia administrativa y desarrollo empresarial. Esto le permite invertir en tecnología, talento humano y reorganización funcional, diferenciar sus servicios a nivel especializado y con técnicas de diagnóstico, y posicionarse en los servicios de salud del centro y norte del Valle.</p>
+            </details>
+          </div>
+        </li>
+        <li class="historia-hito historia-hito-hoy">
+          <span class="historia-anio">Hoy</span>
+          <div class="historia-cuerpo">
+            <h4 class="historia-hito-titulo">Referente del centro y norte del Valle</h4>
+            <p>Somos parte de la red pública de salud y seguimos ampliando nuestros servicios para Roldanillo y los municipios vecinos, conforme a la Ley 100 de 1993.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
-
 
 <!-- ENLACES DE INTERÉS -->
-<section id="enlaces-interes" class="mb-5 py-5 full-width">
+<section id="enlaces-interes">
   <div class="container text-center">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold mb-3 text-secondary section-title-spacing">Enlaces de Interés</h2>
-      <p class="lead text-muted">Accede a los portales institucionales de entidades relacionadas con la salud y administración pública</p>
-    </div>
-    
-    <!-- Carrusel de Enlaces Institucionales -->
-    <div id="enlacesCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#enlacesCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#enlacesCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#enlacesCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        <button type="button" data-bs-target="#enlacesCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
-        </div>
-      
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <div class="row g-4 justify-content-center">
-            <div class="col-lg-6 col-md-6">
-              <a href="https://www.roldanillo-valle.gov.co/" target="_blank" class="card h-100 shadow-sm border-0 text-center hover-card text-decoration-none animated-card">
-                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
-                  <div class="mb-4 institution-logo-box is-green">
-                    <img src="imagenes/logo Alcaldia de Roldanillo.webp" alt="Logo Alcaldía de Roldanillo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" width="200" height="200">
-                    <i class="bi bi-building fallback-icon text-success"></i>
-                  </div>
-                  <h3 class="tam-h5 titulo-800 card-title fw-bold mb-3 text-primary">Alcaldía de Roldanillo</h3>
-                  <p class="card-text text-muted mb-4 small">Portal oficial de la Alcaldía Municipal de Roldanillo</p>
-                  <span class="btn btn-outline-success rounded-pill px-4 fw-bold mt-auto">
-                    <i class="bi bi-arrow-up-right-circle me-2"></i>Visitar Sitio
-                  </span>
-                </div>
-              </a>
-            </div>
-
-            <!-- Gobernación del Valle del Cauca -->
-            <div class="col-lg-6 col-md-6">
-              <div class="card h-100 shadow-sm border-0 text-center hover-card animated-card" data-animation-delay="0.2s">
-                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
-                  <a href="https://www.valledelcauca.gov.co/" target="_blank" class="mb-4 institution-logo-box is-red d-block text-decoration-none" aria-label="Visitar sitio de la Gobernación del Valle">
-                    <img src="imagenes/logo-gobernacion-valle-200.webp" alt="Logo Gobernación del Valle del Cauca" class="img-fluid-contain shadow-sm-light" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" width="200" height="46">
-                    <i class="bi bi-geo-alt-fill fallback-icon text-danger"></i>
-                  </a>
-                  <h3 class="tam-h5 titulo-800 card-title fw-bold mb-3 text-primary">Gobernación del Valle</h3>
-                  <p class="card-text text-muted mb-4 small">Gobierno Departamental del Valle del Cauca</p>
-                  <a href="https://www.valledelcauca.gov.co/" target="_blank" class="btn btn-outline-danger rounded-pill px-4 fw-bold mt-auto">
-                    <i class="bi bi-arrow-up-right-circle me-2"></i>Visitar Sitio
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Supersalud y Gov.co -->
-        <div class="carousel-item">
-          <div class="row g-4 justify-content-center">
-            <!-- Supersalud -->
-            <div class="col-lg-6 col-md-6">
-              <div class="card h-100 shadow-sm border-0 text-center hover-card animated-card">
-                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
-                  <a href="https://www.supersalud.gov.co/" target="_blank" class="mb-4 institution-logo-box is-blue d-block text-decoration-none" aria-label="Visitar sitio de Supersalud">
-                    <img src="imagenes/Logo-Supersalud-2024.svg" alt="Logo Superintendencia Nacional de Salud" class="img-fluid-contain shadow-sm-light" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <i class="bi bi-shield-check fallback-icon text-primary-emphasis"></i>
-                  </a>
-                  <h3 class="tam-h5 titulo-800 card-title fw-bold mb-3 text-primary">Supersalud</h3>
-                  <p class="card-text text-muted mb-4 small">Superintendencia Nacional de Salud</p>
-                  <a href="https://www.supersalud.gov.co/" target="_blank" class="btn btn-outline-primary rounded-pill px-4 fw-bold mt-auto">
-                    <i class="bi bi-arrow-up-right-circle me-2"></i>Visitar Sitio
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Gov.co -->
-            <div class="col-lg-6 col-md-6">
-              <div class="card h-100 shadow-sm border-0 text-center hover-card animated-card" data-animation-delay="0.2s">
-                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
-                  <a href="https://www.gov.co/" target="_blank" class="mb-4 institution-logo-box is-blue2 pad-8 d-block text-decoration-none" aria-label="Visitar sitio Gov.co">
-                    <img src="imagenes/logo-gov-digital-200.webp" alt="Logo Portal Único del Estado Colombiano" class="img-fluid-contain gov-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <i class="bi bi-globe2 fallback-icon text-gov"></i>
-                  </a>
-                  <h3 class="tam-h5 titulo-800 card-title fw-bold mb-3 text-primary">Gov.co</h3>
-                  <p class="card-text text-muted mb-4 small">Portal Único del Estado Colombiano</p>
-                  <a href="https://www.gov.co/" target="_blank" class="btn btn-outline-info rounded-pill px-4 fw-bold mt-auto">
-                    <i class="bi bi-arrow-up-right-circle me-2"></i>Visitar Sitio
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 3 - Procuraduría y Contraloría -->
-        <div class="carousel-item">
-          <div class="row g-4 justify-content-center">
-            <!-- Procuraduría -->
-            <div class="col-lg-6 col-md-6">
-              <div class="card h-100 shadow-sm border-0 text-center hover-card animated-card">
-                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
-                  <a href="https://www.procuraduria.gov.co/Pages/Inicio.aspx" target="_blank" class="mb-4 institution-logo-box is-gray d-block text-decoration-none" aria-label="Visitar sitio de la Procuraduría">
-                    <img src="imagenes/Logo_Procuraduria_Colombia.webp" alt="Logo Procuraduría General de la Nación" class="img-fluid-contain shadow-sm-light" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <i class="bi bi-bank fallback-icon text-secondary"></i>
-                  </a>
-                  <h3 class="tam-h5 titulo-800 card-title fw-bold mb-3 text-primary">Procuraduría</h3>
-                  <p class="card-text text-muted mb-4 small">Procuraduría General de la Nación</p>
-                  <a href="https://www.procuraduria.gov.co/Pages/Inicio.aspx" target="_blank" class="btn btn-outline-secondary rounded-pill px-4 fw-bold mt-auto">
-                    <i class="bi bi-arrow-up-right-circle me-2"></i>Visitar Sitio
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Contraloría -->
-            <div class="col-lg-6 col-md-6">
-              <div class="card h-100 shadow-sm border-0 text-center hover-card">
-                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
-                  <a href="https://www.contraloria.gov.co/" target="_blank" class="mb-4 institution-logo-box is-success d-block text-decoration-none" aria-label="Visitar sitio de la Contraloría">
-                    <img src="imagenes/contraloria logo.webp" alt="Logo Contraloría General de la República" class="img-fluid" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <i class="bi bi-eye-fill fallback-icon text-success"></i>
-                  </a>
-                  <h3 class="tam-h5 titulo-800 card-title fw-bold mb-3 text-primary">Contraloría</h3>
-                  <p class="card-text text-muted mb-4 small">Contraloría General de la República</p>
-                  <a href="https://www.contraloria.gov.co/" target="_blank" class="btn btn-outline-success rounded-pill px-4 fw-bold mt-auto">
-                    <i class="bi bi-arrow-up-right-circle me-2"></i>Visitar Sitio
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 4 - SUIN y SUIT -->
-        <div class="carousel-item">
-          <div class="row g-4 justify-content-center">
-            <!-- SUIN-JURISCOL -->
-            <div class="col-lg-6 col-md-6">
-              <a href="https://www.suin-juriscol.gov.co/" target="_blank" class="card h-100 shadow-sm border-0 text-center hover-card text-decoration-none animated-card" aria-label="Visitar sitio de SUIN-JURISCOL">
-                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
-                  <div class="mb-4 institution-logo-box is-info">
-                    <img src="imagenes/logo-suin.webp" alt="Logo SUIN-JURISCOL" class="img-fluid" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <i class="bi bi-journal-bookmark-fill fallback-icon text-info"></i>
-                  </div>
-                  <h3 class="tam-h5 titulo-800 card-title fw-bold mb-3 text-primary">Suin-Juriscol</h3>
-                  <p class="card-text text-muted mb-4 small">Sistema Único de Información Normativa</p>
-                  <span class="btn btn-outline-info rounded-pill px-4 fw-bold mt-auto">
-                    <i class="bi bi-arrow-up-right-circle me-2"></i>Visitar Sitio
-                  </span>
-                </div>
-              </a>
-            </div>
-
-            <!-- SUIT -->
-            <div class="col-lg-6 col-md-6">
-              <a href="https://www.funcionpublica.gov.co/" target="_blank" class="card h-100 shadow-sm border-0 text-center hover-card text-decoration-none animated-card" aria-label="Visitar sitio de SUIT">
-                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
-                  <div class="mb-4 institution-logo-box is-warning">
-                    <img src="imagenes/logo-suit.webp" alt="Logo SUIT - Sistema Único de Información de Trámites" class="img-fluid" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <i class="bi bi-card-list fallback-icon text-warning"></i>
-                  </div>
-                  <h3 class="tam-h5 titulo-800 card-title fw-bold mb-3 text-primary">SUIT</h3>
-                  <p class="card-text text-muted mb-4 small">Sistema Único de Información de Trámites</p>
-                  <span class="btn btn-outline-warning rounded-pill px-4 fw-bold mt-auto">
-                    <i class="bi bi-arrow-up-right-circle me-2"></i>Visitar Sitio
-                  </span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Controles del carrusel -->
-      <button class="carousel-control-prev enlaces-control prev" type="button" data-bs-target="#enlacesCarousel" data-bs-slide="prev">
-        <div class="control-circle">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        </div>
-        <span class="visually-hidden">Anterior</span>
-      </button>
-      <button class="carousel-control-next enlaces-control next" type="button" data-bs-target="#enlacesCarousel" data-bs-slide="next">
-        <div class="control-circle">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        </div>
-        <span class="visually-hidden">Siguiente</span>
-      </button>
-    </div>
-  </div>
-  </section>
-
-<section id="redes-sociales" class="full-width mb-5 py-5 bg-light rounded">
-  <div class="container text-center">
-      <h2 class="text-center mb-4">Conéctate con Nosotros</h2>
-      <p class="text-center mb-5 lead">Sigue al Hospital Departamental San Antonio en nuestras redes sociales para estar al día con noticias, eventos y consejos de salud. ¡También puedes ver nuestro video institucional!</p>
-
-      <div class="row justify-content-center mb-5">
-          <div class="col-12 col-md-10 col-lg-8">
-            <div class="ratio ratio-16x9 shadow-lg rounded">
-              <div class="lazy-youtube" data-youtube-id="9f1-kGKmUKI" title="Cargar Video Institucional Hospital Departamental San Antonio">
-                <!-- El placeholder se genera con JS -->
-              </div>
-            </div>
-              <p class="text-center text-muted mt-3">Descubre más sobre nuestro compromiso y servicios en este video.</p>
-          </div>
-      </div>
-
-      <h3 class="text-center mb-4">Encuéntranos en:</h3>
-      <div class="row justify-content-center text-center g-4">
-          <div class="col-auto">
-              <a href="https://www.facebook.com/hdsaroldanillo/?locale=es_LA" target="_blank" class="text-decoration-none d-block social-icon-link">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" class="img-fluid rounded-circle shadow-sm mb-2 wh-70 object-fit-cover" width="1365" height="1365">
-                  <p class="fw-bold text-dark">Facebook</p>
-              </a>
-          </div>
-          <div class="col-auto">
-              <a href="https://www.instagram.com/hdsaroldanillo/?hl=es" target="_blank" class="text-decoration-none d-block social-icon-link">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" class="img-fluid rounded-circle shadow-sm mb-2 wh-70 object-fit-cover" width="132" height="132">
-                  <p class="fw-bold text-dark">Instagram</p>
-              </a>
-          </div>
-          <div class="col-auto">
-              <a href="https://www.youtube.com/@HDSARoldanillo" target="_blank" class="text-decoration-none d-block social-icon-link">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" class="img-fluid rounded-circle shadow-sm mb-2 wh-70 object-fit-cover" width="214" height="150">
-                  <p class="fw-bold text-dark">YouTube</p>
-              </a>
-          </div>
-      </div>
+    <h2 class="fw-bold mb-2">Enlaces de Interés</h2>
+    <p class="text-muted mb-4">Portales de entidades relacionadas con la salud y la administración pública.</p>
+    <ul class="list-unstyled row row-cols-2 row-cols-md-4 g-3 mb-0">
+      <li class="col"><a class="enlace-entidad" href="https://www.roldanillo-valle.gov.co/" target="_blank" rel="noopener">
+        <span class="enlace-entidad-logo"><img src="imagenes/logos/logo-alcaldia-roldanillo.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="enlace-entidad-nombre">Alcaldía de Roldanillo<span class="visually-hidden"> (abre en una pestaña nueva)</span></span>
+      </a></li>
+      <li class="col"><a class="enlace-entidad" href="https://www.valledelcauca.gov.co/" target="_blank" rel="noopener">
+        <span class="enlace-entidad-logo"><img src="imagenes/logos/logo-gobernacion-valle-200.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="enlace-entidad-nombre">Gobernación del Valle<span class="visually-hidden"> (abre en una pestaña nueva)</span></span>
+      </a></li>
+      <li class="col"><a class="enlace-entidad" href="https://www.supersalud.gov.co/" target="_blank" rel="noopener">
+        <span class="enlace-entidad-logo"><img src="imagenes/logos/logo-supersalud.svg" alt="" loading="lazy" decoding="async"></span>
+        <span class="enlace-entidad-nombre">Supersalud<span class="visually-hidden"> (abre en una pestaña nueva)</span></span>
+      </a></li>
+      <li class="col"><a class="enlace-entidad" href="https://www.gov.co/" target="_blank" rel="noopener">
+        <span class="enlace-entidad-logo"><img src="imagenes/logos/logo-gov-digital-200.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="enlace-entidad-nombre">Gov.co<span class="visually-hidden"> (abre en una pestaña nueva)</span></span>
+      </a></li>
+      <li class="col"><a class="enlace-entidad" href="https://www.procuraduria.gov.co/Pages/Inicio.aspx" target="_blank" rel="noopener">
+        <span class="enlace-entidad-logo"><img src="imagenes/logos/logo-procuraduria.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="enlace-entidad-nombre">Procuraduría<span class="visually-hidden"> (abre en una pestaña nueva)</span></span>
+      </a></li>
+      <li class="col"><a class="enlace-entidad" href="https://www.contraloria.gov.co/" target="_blank" rel="noopener">
+        <span class="enlace-entidad-logo"><img src="imagenes/logos/logo-contraloria.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="enlace-entidad-nombre">Contraloría<span class="visually-hidden"> (abre en una pestaña nueva)</span></span>
+      </a></li>
+      <li class="col"><a class="enlace-entidad" href="https://www.suin-juriscol.gov.co/" target="_blank" rel="noopener">
+        <span class="enlace-entidad-logo"><img src="imagenes/logos/logo-suin.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="enlace-entidad-nombre">Suin-Juriscol<span class="visually-hidden"> (abre en una pestaña nueva)</span></span>
+      </a></li>
+      <li class="col"><a class="enlace-entidad" href="https://www.funcionpublica.gov.co/" target="_blank" rel="noopener">
+        <span class="enlace-entidad-logo"><img src="imagenes/logos/logo-suit.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="enlace-entidad-nombre">SUIT<span class="visually-hidden"> (abre en una pestaña nueva)</span></span>
+      </a></li>
+    </ul>
   </div>
 </section>
 
-<section id="preguntas-frecuentes" class="mb-5">
+<section id="preguntas-frecuentes" class="seccion-faq">
   <div class="container text-center">
     <h2 class="mb-3">Preguntas Frecuentes (FAQ)</h2>
     <p class="lead text-muted mb-4">Encuentra respuestas rápidas a las dudas más comunes sobre nuestros servicios.</p>
-    <div class="accordion" id="faqAccordion">
+    <div class="accordion faq-lista" id="faqAccordion">
       <div class="accordion-item">
-        <h2 class="accordion-header" id="headingOne">
+        <h3 class="accordion-header" id="headingOne">
           <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
             ¿Cuáles son los requisitos para una cita médica?
           </button>
-        </h2>
+        </h3>
         <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
           <div class="accordion-body">
-            Para solicitar una cita médica, necesitarás tu documento de identidad  Puedes agendarla de forma presencial, por telefono o desde nuestra aplicación de citas.
+            Para solicitar una cita médica necesitas tu documento de identidad. Puedes agendarla de forma presencial o por teléfono en la central de citas: <a href="tel:+576028912317">602 891 2317, extensión 214</a>.
           </div>
         </div>
       </div>
       <div class="accordion-item">
-        <h2 class="accordion-header" id="headingTwo">
+        <h3 class="accordion-header" id="headingTwo">
           <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
             ¿Cuál es el horario de visitas?
           </button>
-        </h2>
+        </h3>
         <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
           <div class="accordion-body">
-            El horario de visitas es de 2:00 p.m. a 4:00 p.m.,Se permite máximo 2 visitantes por paciente excepto cuando hay restricciones medicas.
+            El horario de visitas es de 2:00 p.m. a 4:00 p.m. Se permiten máximo 2 visitantes por paciente, excepto cuando hay restricciones médicas.
           </div>
         </div>
       </div>
       <div class="accordion-item">
-        <h2 class="accordion-header" id="headingThree">
+        <h3 class="accordion-header" id="headingThree">
           <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
             ¿Qué documentos necesito para ser atendido en urgencias?
           </button>
-        </h2>
+        </h3>
         <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
           <div class="accordion-body">
-            Para ser atendido en urgencias necesitas tu documento de identidad, En caso de emergencia, la atención se brinda inmediatamente.
+            Para ser atendido en urgencias necesitas tu documento de identidad. En caso de emergencia, la atención se brinda de inmediato.
           </div>
         </div>
       </div>
       
       <div class="accordion-item">
-        <h2 class="accordion-header" id="headingFive">
+        <h3 class="accordion-header" id="headingFive">
           <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
             ¿Cuánto tiempo tardan los resultados de laboratorio?
           </button>
-        </h2>
+        </h3>
         <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
           <div class="accordion-body">
-            Los resultados de laboratorio básicos están listos en 24-48 horas. Exámenes especializados pueden tardar de 3 a 7 días hábiles. Te notificaremos cuando estén disponibles.
+            Los resultados de laboratorio básicos están listos en 24 a 48 horas; los exámenes especializados pueden tardar de 3 a 7 días hábiles. Puedes consultarlos en línea desde la página de <a href="laboratorio.html">Laboratorio</a>.
           </div>
         </div>
       </div>
@@ -819,18 +485,6 @@
 <div id="footer-placeholder"></div>
 
 
-<!-- Modal de Aviso de Vacunación -->
-<div class="modal fade" id="modalInicio" tabindex="-1" aria-labelledby="modalInicioLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content bg-transparent border-0">
-      <div class="modal-body p-0 position-relative">
-        <button type="button" class="btn-close position-absolute top-0 end-0 m-3 btn-cerrar-imagen" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-        <img src="imagenes/imagenes-index-noticias/flyer-2.webp" class="img-fluid rounded" alt="Aviso de Jornada de Vacunación" loading="lazy">
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- Scripts optimizados con defer -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
 <script src="js/utils.js" defer></script>
@@ -841,86 +495,7 @@
 <script src="js/main.js" defer></script>
 <script src="js/noticias.js" defer></script>
 
-<!-- Script modal de aviso de vacunación al iniciar -->
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Verificar si el modal debe mostrarse según la fecha y hora límite
-    function shouldShowModal() {
-      var now = new Date();
-      // Fecha límite: sábado 07 de marzo de 2026 a las 12:00 PM
-      var limitDate = new Date('2026-03-07T12:00:00');
-      
-      // No mostrar si la fecha y hora actual es posterior a la fecha límite
-      if (now >= limitDate) {
-        return false;
-      }
-      
-      return true;
-    }
-    
-    // Mostrar el modal de aviso de vacunación después de 1 segundo si cumple las condiciones
-    setTimeout(function() {
-      if (shouldShowModal()) {
-        var modal = new bootstrap.Modal(document.getElementById('modalInicio'));
-        modal.show();
-      }
-    }, 1000);
-    
-    // Efecto hover en badges de vacantes
-    const badges = document.querySelectorAll('.badge');
-    badges.forEach(badge => {
-      badge.addEventListener('mouseenter', function() {
-        this.style.transform = 'scale(1.05)';
-        this.style.transition = 'all 0.2s ease';
-      });
-      
-      badge.addEventListener('mouseleave', function() {
-        this.style.transform = 'scale(1)';
-      });
-    });
-    
-    // Animación para el botón principal de aplicación
-    const btnPrincipal = document.querySelector('a[href*="talentohumano@hdsa.gov.co"]');
-    if (btnPrincipal) {
-      btnPrincipal.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-2px)';
-        this.style.boxShadow = '0 8px 25px rgba(0,82,155,0.3)';
-        this.style.transition = 'all 0.3s ease';
-      });
-      
-      btnPrincipal.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0)';
-        this.style.boxShadow = '0 4px 15px rgba(0,82,155,0.2)';
-        this.style.transition = 'all 0.3s ease';
-      });
-    }
-  });
-
-  // Función para abrir modal con imagen
-  function abrirModal(imgSrc) {
-    const modalImage = document.getElementById('modalImagenAmpliada');
-    if (modalImage) {
-      modalImage.src = imgSrc;
-    }
-    const modal = new bootstrap.Modal(document.getElementById('imagenModal'));
-    modal.show();
-  }
-</script>
-
-<!-- Modal para ver imagen en grande -->
-<div class="modal fade" id="imagenModal" tabindex="-1" aria-labelledby="imagenModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="tam-h5 modal-title" id="imagenModalLabel">Testimonio de la Comunidad</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body text-center bg-dark">
-        <img id="modalImagenAmpliada" src="" alt="Imagen ampliada" class="img-fluid img-ampliada" onmouseover="this.style.transform='scale(1.5)';" onmouseout="this.style.transform='scale(1)';">
-      </div>
-    </div>
-  </div>
-</div>
+<script src="js/inicio.js" defer></script>
 
 </body>
 </html>

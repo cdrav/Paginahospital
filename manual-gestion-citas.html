@@ -21,7 +21,7 @@
 <div class="manual-hero">
     <div class="container position-relative z-1">
         <div class="d-flex align-items-center gap-3 mb-3">
-            <img class="manual-logo" src="imagenes/Logo-hospital-200.webp" alt="Logo HDSA" onerror="this.style.display='none'">
+            <img class="manual-logo" src="imagenes/logos/logo-hospital-200.webp" alt="Logo HDSA" onerror="this.style.display='none'">
             <div>
                 <h1 class="fw-bold mb-0 manual-titulo">Manual de Usuario</h1>
                 <p class="mb-0 opacity-75">Módulo de Gestión de Citas Online</p>
@@ -120,7 +120,7 @@
             <!-- 3. TABLA -->
             <h2 id="tabla" class="section-title mt-5"><i class="bi bi-table me-2"></i>3. Tabla de Solicitudes</h2>
             <p>Debajo del dashboard verás la tabla principal con todas las solicitudes. Cada fila muestra:</p>
-            <table class="table table-bordered">
+            <div class="table-responsive"><table class="table table-bordered">
                 <thead class="table-light">
                     <tr><th>Columna</th><th>Descripción</th></tr>
                 </thead>
@@ -132,7 +132,7 @@
                     <tr><td><strong>Estado</strong></td><td>Estado actual de la cita (ver sección de estados)</td></tr>
                     <tr><td><strong>Acciones</strong></td><td>Botones para gestionar la cita</td></tr>
                 </tbody>
-            </table>
+            </table></div>
             <p>Las solicitudes están <strong>agrupadas por estado</strong> con encabezados de color para facilitar la lectura.</p>
 
             <!-- 4. VER DETALLE -->
@@ -252,7 +252,7 @@
             <!-- 8. FILTROS -->
             <h2 id="filtros" class="section-title mt-5"><i class="bi bi-funnel me-2"></i>8. Filtros y Búsqueda</h2>
             <p>Debajo del dashboard hay una barra de filtros con las siguientes opciones:</p>
-            <table class="table table-bordered">
+            <div class="table-responsive"><table class="table table-bordered">
                 <thead class="table-light">
                     <tr><th>Filtro</th><th>Qué hace</th></tr>
                 </thead>
@@ -262,7 +262,7 @@
                     <tr><td><strong>Desde / Hasta</strong></td><td>Rango de fechas para buscar solicitudes en un período específico</td></tr>
                     <tr><td><strong>Buscar Paciente</strong></td><td>Busca por nombre o número de documento del paciente</td></tr>
                 </tbody>
-            </table>
+            </table></div>
             <div class="tip-box">
                 <i class="bi bi-lightbulb-fill me-2"></i>
                 <strong>Consejo:</strong> La búsqueda por nombre funciona en tiempo real mientras escribes. No necesitas presionar Enter.
@@ -297,7 +297,7 @@
             <!-- 10. ESTADOS -->
             <h2 id="estados" class="section-title mt-5"><i class="bi bi-tags me-2"></i>10. Estados de una Cita</h2>
             <p>Cada solicitud de cita pasa por un flujo de estados. Este es el significado de cada uno:</p>
-            <table class="table table-bordered align-middle">
+            <div class="table-responsive"><table class="table table-bordered align-middle">
                 <thead class="table-light">
                     <tr><th class="manual-col-campo">Estado</th><th>Significado</th><th>¿Qué hacer?</th></tr>
                 </thead>
@@ -328,7 +328,7 @@
                         <td>Registrar el motivo en las notas. Si fue error, se puede reasignar.</td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
             <div class="tip-box">
                 <i class="bi bi-lightbulb-fill me-2"></i>
                 <strong>Flujo recomendado:</strong> Solicitud de Cita → En Proceso → Confirmada. Si hay cambios, usar "Reasignada". Solo usar "Cancelada" si la cita no se va a realizar.
