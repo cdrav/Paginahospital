@@ -36,6 +36,38 @@ body.cookie-banner-visible .asistente-hdsa:not(.abierto) { display: none; }
 .asis-lanzador:hover .asis-avatar-caja { transform: translateY(-4px) scale(1.04); }
 .asis-lanzador:focus-visible { outline: 3px solid #0a58ca; outline-offset: 4px; }
 
+/* Placa con el nombre, a los pies de la enfermera (como un carnet) */
+.asis-placa {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .55rem .2rem .25rem;
+  background: #fff;
+  border: 2px solid var(--asis-verde);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(11, 59, 54, .2);
+  white-space: nowrap;
+  text-align: left;
+  line-height: 1.05;
+}
+.asis-placa i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--asis-verde);
+  color: #fff;
+  font-size: .75rem;
+}
+.asis-placa span { display: flex; flex-direction: column; }
+.asis-placa b { font-size: .78rem; font-weight: 800; color: var(--asis-marca); }
+.asis-placa small { font-size: .56rem; font-weight: 600; color: #c2185b; }
+
 /* Globo de diálogo junto a la cabeza */
 .asis-globo {
   position: absolute;
@@ -240,6 +272,10 @@ body.cookie-banner-visible .asistente-hdsa:not(.abierto) { display: none; }
   .asistente-hdsa { left: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
   .asis-lanzador .asis-avatar-caja { width: 72px; height: 99px; }
   .asis-globo { display: none; }
+  .asis-placa { left: 0; transform: none; padding: .15rem .45rem .15rem .2rem; }
+  .asis-placa i { width: 16px; height: 16px; font-size: .62rem; }
+  .asis-placa b { font-size: .7rem; }
+  .asis-placa small { display: none; }
   .asistente-hdsa.abierto { z-index: 10001; } /* por encima del botón de accesibilidad */
   .asistente-hdsa.abierto .asis-lanzador { display: none; }
   .asis-panel {

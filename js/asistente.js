@@ -101,15 +101,24 @@
           <path d="M54 118c2-12 12-17 26-17s24 5 26 17l6 52c-22 8-42 8-64 0Z" fill="url(#${p}uni)"/>
           <path d="M70 101l10 16 10-16Z" fill="#f6c6a3"/>
           <path d="M70 101l10 16 10-16" fill="none" stroke="#04695a" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="88" y="128" width="14" height="13" rx="3" fill="#04695a" opacity=".55"/>
-          <rect x="91" y="123" width="3" height="10" rx="1.5" fill="#ec6a98"/>
-          <rect x="59" y="127" width="15" height="10" rx="2" fill="#fff"/>
-          <rect x="61" y="129.5" width="7" height="1.6" fill="#069681"/>
-          <rect x="61" y="132.5" width="11" height="1.6" fill="#b9cfca"/>
           <!-- estetoscopio -->
           <path d="M68 104c-5 16-2 30 8 34M92 104c4 14 2 26-6 32" stroke="#4b5b61" stroke-width="2.6" fill="none" stroke-linecap="round"/>
           <path d="M76 138c2 6 8 6 10-2" stroke="#4b5b61" stroke-width="2.6" fill="none" stroke-linecap="round"/>
           <circle cx="81" cy="146" r="5.5" fill="url(#${p}metal)" stroke="#6f838c" stroke-width="1.2"/>
+          <!-- carnet del hospital: pinza, franja verde con cruz, foto y nombre -->
+          <g class="asis-carnet-dibujo">
+            <path d="M101 104l-4 14" stroke="#ec6a98" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="94.5" y="116.5" width="5" height="5" rx="1.2" fill="url(#${p}metal)" stroke="#6f838c" stroke-width=".8"/>
+            <rect x="86" y="120" width="21" height="28" rx="3" fill="#fff" stroke="#9fc9c0" stroke-width="1"/>
+            <path d="M86 127v-4a3 3 0 0 1 3-3h15a3 3 0 0 1 3 3v4Z" fill="#069681"/>
+            <rect x="95.3" y="121.2" width="2.4" height="5" rx=".5" fill="#fff"/>
+            <rect x="94" y="122.5" width="5" height="2.4" rx=".5" fill="#fff"/>
+            <circle cx="96.5" cy="133" r="4.2" fill="#fde3ec"/>
+            <circle cx="96.5" cy="132" r="2" fill="#f3bf9b"/>
+            <path d="M93.4 136.4c.8-1.8 5.4-1.8 6.2 0" fill="#069681"/>
+            <rect x="89.5" y="139.5" width="14" height="2" rx="1" fill="#164443"/>
+            <rect x="91.5" y="143" width="10" height="1.6" rx=".8" fill="#ec6a98"/>
+          </g>
           <!-- brazo derecho saludando -->
           <g class="asis-brazo">
             <path d="M104 116l19-9 14-25" stroke="url(#${p}uni)" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -382,6 +391,11 @@
     lanzador.setAttribute('aria-expanded', 'false');
     lanzador.setAttribute('aria-controls', 'asis-panel');
     lanzador.appendChild(avatar('asis-avatar'));
+    // Placa con el nombre, como un carnet: para que la gente la reconozca (también en celular)
+    const placa = el('span', 'asis-placa');
+    placa.setAttribute('aria-hidden', 'true');
+    placa.innerHTML = '<i class="bi bi-plus-lg"></i><span><b>Antonia</b><small>Enfermera virtual</small></span>';
+    lanzador.appendChild(placa);
     const globo = el('span', 'asis-globo');
     globo.appendChild(el('strong', null, '¿Te ayudo?'));
     globo.appendChild(el('span', 'asis-globo-normal', 'Preguntas frecuentes'));
@@ -460,7 +474,7 @@
   function iniciar() {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = BASE + 'css/asistente.css?v=7';
+    css.href = BASE + 'css/asistente.css?v=8';
     // Se construye cuando llega el CSS para que no aparezca sin estilos.
     css.onload = construir;
     css.onerror = () => console.error('[asistente] No se pudo cargar css/asistente.css');
