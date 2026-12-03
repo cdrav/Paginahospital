@@ -3,9 +3,9 @@
     "nombre": "Antonia",
     "saludo": "¡Hola! Soy Antonia, la enfermera virtual del Hospital Departamental San Antonio. Respondo preguntas frecuentes sobre citas, horarios y servicios. Elige un tema o escribe tu pregunta.",
     "sinRespuesta": "No encontré una respuesta para eso. Puedes intentar con otras palabras o comunicarte con nosotros:",
-    "aviso": "Antonia da información general del hospital. No reemplaza una consulta médica ni atiende emergencias."
+    "aviso": "Información general: no da diagnósticos ni recomienda medicamentos. En una emergencia llama al 123. No escribas datos personales."
   },
-  "temas": ["agendar-cita", "horario-consulta-externa", "urgencias", "resultados-laboratorio", "consultorio-rosado", "pqrs", "ubicacion", "contacto"],
+  "temas": ["agendar-cita", "horario-consulta-externa", "urgencias", "resultados-laboratorio", "consultorio-rosado", "medicamentos", "pqrs", "ubicacion", "contacto"],
   "preguntas": [
     {
       "id": "agendar-cita",
@@ -40,7 +40,7 @@
       "id": "horario-consulta-externa",
       "boton": "Horarios",
       "pregunta": "¿Cuál es el horario de atención?",
-      "respuesta": "Consulta externa: lunes a viernes de 7:00 a. m. a 12:00 p. m. y de 1:00 p. m. a 5:00 p. m.; sábados de 8:00 a. m. a 12:00 p. m. Urgencias atiende las 24 horas, los 7 días de la semana.",
+      "respuesta": "Consulta externa:\n• Lunes a viernes: 7:00 a. m. a 12:00 p. m. y 1:00 p. m. a 5:00 p. m.\n• Sábados: 8:00 a. m. a 12:00 p. m.\nUrgencias atiende las 24 horas, los 7 días de la semana.",
       "claves": ["horario", "horarios", "hora", "horas", "abren", "cierran", "atienden", "abierto", "sabado", "sabados", "domingo", "festivo", "consulta externa", "atencion"],
       "enlaces": [
         { "texto": "Consulta externa", "url": "/consulta-externa.html" },
@@ -61,8 +61,8 @@
     {
       "id": "triage",
       "pregunta": "¿Cómo funciona el triage en urgencias?",
-      "respuesta": "El triage clasifica a los pacientes según la gravedad de su condición. Al llegar, el personal de enfermería evalúa al paciente y lo ubica en uno de los niveles de urgencia; así se atiende primero a quien más lo necesita. Por eso el tiempo de espera puede variar.",
-      "claves": ["triage", "triaje", "clasificacion", "demora", "demoran", "espera", "esperar", "por que no me atienden", "prioridad", "turno urgencias"],
+      "respuesta": "El triage clasifica a los pacientes según la gravedad de su condición, no según el orden de llegada. Al llegar, un profesional de salud evalúa al paciente y lo ubica en una de las cinco categorías de triage (de I, la más urgente, a V), como lo establece la Resolución 5596 de 2015 del Ministerio de Salud.\nAsí se atiende primero a quien más lo necesita; por eso el tiempo de espera puede variar. Si mientras esperas el paciente empeora, avísale de inmediato al personal.",
+      "claves": ["triage", "triaje", "clasificacion", "demora", "demoran", "espera", "esperar", "por que no me atienden", "por que demoran", "demoran tanto", "prioridad", "turno urgencias"],
       "enlaces": [
         { "texto": "Servicio de urgencias", "url": "/urgencias.html" }
       ]
@@ -91,7 +91,7 @@
       "id": "ayuno",
       "pregunta": "¿Cuánto tiempo debo ayunar para un examen de sangre?",
       "respuesta": "Para la mayoría de los exámenes de sangre el ayuno recomendado es de 8 a 12 horas, pero puede variar según el estudio. Sigue siempre las indicaciones de tu médico o del personal del laboratorio.",
-      "claves": ["ayuno", "ayunar", "ayunas", "comer", "desayunar", "agua", "en ayunas"],
+      "claves": ["ayuno", "ayunar", "ayunas", "comer", "desayunar", "agua", "en ayunas", "antes del examen", "tomar agua"],
       "enlaces": [
         { "texto": "Laboratorio", "url": "/laboratorio.html" }
       ]
@@ -127,7 +127,7 @@
       "id": "pqrs",
       "boton": "PQRSD",
       "pregunta": "¿Cómo pongo una queja, reclamo o sugerencia?",
-      "respuesta": "Puedes radicar peticiones, quejas, reclamos, sugerencias y denuncias (PQRSD) en el formulario en línea; recibirás la confirmación en tu correo. También puedes acudir a la Oficina de Atención al Usuario (SIAU) de lunes a viernes o escribir a ventanillaunica@hdsa.gov.co.",
+      "respuesta": "Puedes radicar peticiones, quejas, reclamos, sugerencias y denuncias (PQRSD) de estas formas:\n• En el formulario en línea; recibirás la confirmación en tu correo.\n• En la Oficina de Atención al Usuario (SIAU), de lunes a viernes.\n• Por correo a ventanillaunica@hdsa.gov.co.\nTu solicitud se responde dentro de los plazos de ley (Ley 1755 de 2015; para las peticiones generales, 15 días hábiles).",
       "claves": ["queja", "quejas", "reclamo", "reclamos", "sugerencia", "felicitacion", "peticion", "denuncia", "pqrs", "pqrsd", "pqr", "mal servicio", "inconformidad", "siau", "atencion al usuario"],
       "enlaces": [
         { "texto": "Radicar PQRSD", "url": "/pqrs.html" }
@@ -178,7 +178,7 @@
     {
       "id": "mamografia-edad",
       "pregunta": "¿A qué edad debo hacerme la mamografía?",
-      "respuesta": "Se recomienda una mamografía anual a partir de los 40 años. Si tienes antecedentes familiares de cáncer de mama, tu médico podría indicarla antes. El autoexamen es útil, pero no reemplaza la mamografía.",
+      "respuesta": "Según la Ruta de Promoción y Mantenimiento de la Salud del Ministerio de Salud (Resolución 3280 de 2018):\n• Examen clínico de mama: cada año desde los 40 años.\n• Mamografía de tamización: cada dos años entre los 50 y los 69 años.\nSi tienes antecedentes familiares de cáncer de mama o notas algún cambio (bulto, hundimiento de la piel, secreción por el pezón), consulta: tu médico puede indicarte la mamografía antes. El autoexamen te ayuda a conocer tu cuerpo, pero no reemplaza la mamografía.",
       "claves": ["mamografia", "edad", "anos", "autoexamen", "bulto", "chequeo"],
       "enlaces": [
         { "texto": "Cómo hacer el autoexamen", "url": "/consultorio-rosado.html" }
@@ -187,7 +187,7 @@
     {
       "id": "hospitalizacion-llevar",
       "pregunta": "¿Qué debo llevar si me van a hospitalizar?",
-      "respuesta": "Documento de identidad, orden médica, exámenes recientes, los medicamentos que estés tomando, artículos de aseo personal y ropa cómoda.",
+      "respuesta": "Te recomendamos llevar:\n• Documento de identidad y orden médica.\n• Exámenes recientes.\n• Los medicamentos que tomas o la lista con sus nombres y dosis, para informarlos al personal de salud.\n• Artículos de aseo personal y ropa cómoda.\nDurante la hospitalización, toma solo los medicamentos que te indique el personal de salud.",
       "claves": ["hospitalizar", "hospitalizacion", "hospitalizado", "internar", "llevar", "llevo", "maleta", "cirugia"],
       "enlaces": [
         { "texto": "Hospitalización", "url": "/hospitalizacion.html" }
@@ -205,7 +205,7 @@
     {
       "id": "partos",
       "pregunta": "¿Qué debo llevar para el parto?",
-      "respuesta": "Documento de identidad original, historia clínica si la tienes y los resultados de los exámenes prenatales, además de la maleta para la mamá y el bebé. El horario de visitas en sala de partos es de lunes a domingo de 9:00 a. m. a 8:00 p. m.",
+      "respuesta": "Para el parto lleva:\n• Documento de identidad original.\n• Historia clínica, si la tienes, y los resultados de los exámenes prenatales (control prenatal).\n• La maleta para la mamá y el bebé.\nEl horario de visitas en sala de partos es de lunes a domingo, de 9:00 a. m. a 8:00 p. m.",
       "claves": ["parto", "partos", "embarazo", "embarazada", "gestante", "bebe", "nacimiento", "dar a luz", "maleta", "llevo", "prenatal", "visita", "visitas"],
       "enlaces": [
         { "texto": "Lista completa en Cirugía y Partos", "url": "/partos.html" }
@@ -215,9 +215,40 @@
       "id": "promocion-prevencion",
       "pregunta": "¿Qué programas de promoción y prevención tienen?",
       "respuesta": "Tenemos programas de promoción y prevención para todas las etapas de la vida. Se atiende de lunes a viernes de 8:00 a. m. a 12:00 p. m. y de 2:00 p. m. a 5:00 p. m., y sábados de 8:00 a. m. a 12:00 p. m.",
-      "claves": ["promocion", "prevencion", "pyp", "vacuna", "vacunas", "vacunacion", "control", "crecimiento", "desarrollo", "adulto mayor", "hipertension", "diabetes", "joven"],
+      "claves": ["promocion", "prevencion", "pyp", "vacuna", "vacunacion", "dosis de la vacuna", "esquema de vacunacion", "control", "crecimiento", "desarrollo", "adulto mayor", "hipertension", "hipertenso", "presion alta", "presion", "diabetes", "azucar alta", "cronico", "cronicos", "joven"],
       "enlaces": [
         { "texto": "Promoción y prevención", "url": "/promocion-prevencion.html" }
+      ]
+    },
+    {
+      "id": "medicamentos",
+      "boton": "Medicamentos",
+      "pregunta": "¿Qué medicamento puedo tomar?",
+      "respuesta": "No puedo recomendarte medicamentos, dosis ni tratamientos, y te pido que no te automediques. Un medicamento mal usado puede ocultar una enfermedad, causar reacciones o interactuar con otros que ya tomas.\n• Toma solo los medicamentos que te formule un profesional de la salud, en la dosis y el tiempo indicados.\n• Los antibióticos se venden únicamente con fórmula médica; usarlos sin necesidad genera resistencia y dejan de servir.\n• Si tienes dudas sobre un medicamento que ya te formularon, pregunta a tu médico o al químico farmacéutico.\n• Si tienes síntomas, pide una cita médica. Si son graves, ve a Urgencias o llama al 123.",
+      "claves": ["medicamento", "medicina", "remedio", "pastilla", "tableta", "capsula", "jarabe", "inyeccion", "automedicar", "automedicacion", "antibiotico", "dosis", "tratamiento"],
+      "enlaces": [
+        { "texto": "Agendar cita", "url": "/citasmedicas.html" },
+        { "texto": "Urgencias", "url": "/urgencias.html" }
+      ]
+    },
+    {
+      "id": "entrega-medicamentos",
+      "pregunta": "¿Dónde reclamo los medicamentos que me formularon?",
+      "respuesta": "Los medicamentos formulados en la consulta se entregan según lo que defina tu EPS: ella te indica el punto de entrega o la farmacia autorizada. Lleva la fórmula médica y tu documento de identidad.\nSi no te entregan un medicamento o te lo entregan incompleto, reclama primero ante tu EPS. Si no te dan solución, puedes acudir a la Superintendencia Nacional de Salud.",
+      "claves": ["reclamar medicamentos", "reclamo mis medicamentos", "reclamo los medicamentos", "entrega de medicamentos", "medicamentos formulados", "no me entregaron", "me entregan", "entregan", "entregaron", "entrega", "farmacia", "drogueria", "formula medica", "pendiente", "pendientes", "eps"],
+      "enlaces": [
+        { "texto": "Superintendencia de Salud", "url": "https://www.supersalud.gov.co/", "externo": true }
+      ]
+    },
+    {
+      "id": "sintomas",
+      "pregunta": "Tengo síntomas, ¿qué hago?",
+      "respuesta": "No puedo darte un diagnóstico por este medio. Si te sientes mal, pide una cita médica para que un profesional te valore.\nVe de inmediato a Urgencias o llama al 123 si hay signos de alarma, por ejemplo:\n• Dificultad para respirar o dolor en el pecho.\n• Fiebre que no baja, o cualquier fiebre en un bebé menor de 3 meses.\n• Convulsiones, desmayo, confusión o somnolencia que no es normal.\n• Sangrado abundante, vómito o diarrea que no paran, o signos de deshidratación.\n• En el embarazo: sangrado, dolor de cabeza fuerte, visión borrosa o si el bebé se mueve menos.",
+      "claves": ["sintoma", "sintomas", "fiebre", "gripa", "gripe", "tos", "diarrea", "vomito", "mareo", "me duele", "dolor de cabeza", "dolor de estomago", "me siento mal", "estoy enfermo", "estoy enferma", "que tengo", "signos de alarma"],
+      "enlaces": [
+        { "texto": "Agendar cita", "url": "/citasmedicas.html" },
+        { "texto": "Urgencias", "url": "/urgencias.html" },
+        { "texto": "Llamar al 123", "url": "tel:123" }
       ]
     },
     {

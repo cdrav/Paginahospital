@@ -11,13 +11,30 @@
   const BASE = location.pathname.includes('/Paginahospital/') ? '/Paginahospital/' : '/';
   const CLAVE_VISTO = 'asistente-hdsa-abierto';
 
-  // Palabras que indican una posible emergencia: se responde primero con 123 y urgencias.
+  // Orden de revisión de lo que escribe el usuario (antes de buscar en data/faq.json):
+  // 1. CRISIS: ideas de hacerse daño → mensaje de apoyo, 123 y urgencias.
+  // 2. EMERGENCIA: síntomas graves → 123 y urgencias.
+  // 3. MEDICAMENTO: piden qué tomar, dosis o un medicamento → respuesta "medicamentos" de
+  //    data/faq.json (no automedicarse). Antonia nunca recomienda medicamentos ni dosis.
+  const CRISIS = [
+    'suicid', 'matarme', 'quitarme la vida', 'hacerme dano', 'no quiero vivir', 'quiero morir',
+    'me quiero morir', 'acabar con mi vida'
+  ];
   const EMERGENCIA = [
-    'dolor de pecho', 'dolor en el pecho', 'no respira', 'no puede respirar', 'me ahogo', 'ahogando',
-    'infarto', 'convulsion', 'convulsiona', 'inconsciente', 'desmay', 'sangrado', 'sangra mucho',
-    'hemorragia', 'suicid', 'matarme', 'quitarme la vida', 'envenen', 'intoxic', 'sobredosis',
-    'derrame', 'paralisis', 'me estoy muriendo', 'se esta muriendo', 'accidente grave', 'quemadura grave',
-    'mordedura de serpiente', 'emergencia'
+    'dolor de pecho', 'dolor en el pecho', 'duele el pecho', 'no respira', 'no puede respirar', 'dificultad para respirar',
+    'me ahogo', 'ahogando', 'atragant', 'infarto', 'convulsion', 'convulsiona', 'inconsciente',
+    'no reacciona', 'perdio el conocimiento', 'desmay', 'sangrado', 'sangra mucho', 'hemorragia',
+    'envenen', 'intoxic', 'sobredosis', 'me tome muchas', 'se tomo muchas', 'derrame', 'paralisis',
+    'me estoy muriendo', 'se esta muriendo', 'accidente grave', 'quemadura', 'quemado con polvora',
+    'polvora', 'rompio la fuente', 'mordedura de serpiente', 'emergencia'
+  ];
+  const MEDICAMENTO = [
+    'que me tomo', 'que puedo tomar', 'que debo tomar', 'que me puedo tomar', 'que le doy', 'que le puedo dar',
+    'que tomo para', 'me recomienda', 'recomiendame', 'recetame', 'formulame', 'automedic', 'dosis',
+    'cuantas pastillas', 'cuantas tabletas', 'cada cuanto me tomo', 'cada cuanto tomo', 'pastilla para',
+    'pastillas para', 'remedio para', 'medicamento para', 'medicina para', 'jarabe para', 'antibiotico',
+    'acetaminofen', 'paracetamol', 'ibuprofeno', 'naproxeno', 'diclofenaco', 'dolex', 'aspirina',
+    'amoxicilina', 'loratadina', 'omeprazol'
   ];
 
   // Palabras que no ayudan a encontrar la pregunta
@@ -171,12 +188,14 @@
   // ---------- Búsqueda de respuestas ----------
   function puntuar(pregunta, textoNorm, palabras) {
     let puntos = 0;
+    const usadas = new Set(); // cada palabra del usuario suma una sola vez (si no, "examen" y "examenes" contarían doble)
     for (const clave of pregunta._claves) {
       if (clave.includes(' ')) {
         if (textoNorm.includes(clave)) puntos += 3;
-      } else if (palabras.some(p => p === clave || (clave.length >= 4 && p.length >= 4 && (p.startsWith(clave) || clave.startsWith(p))))) {
-        puntos += 2;
+        continue;
       }
+      const p = palabras.find(w => !usadas.has(w) && (w === clave || (clave.length >= 4 && w.length >= 4 && (w.startsWith(clave) || clave.startsWith(w)))));
+      if (p) { usadas.add(p); puntos += 2; }
     }
     for (const p of pregunta._palabras) if (palabras.includes(p)) puntos += 1;
     return puntos;
@@ -192,24 +211,43 @@
       .sort((a, b) => b.puntos - a.puntos);
   }
 
-  const esEmergencia = (texto) => {
+  const contiene = (texto, lista) => {
     const t = normalizar(texto);
-    return EMERGENCIA.some(e => t.includes(e));
+    return lista.some(e => t.includes(e));
   };
 
   // ---------- Mensajes ----------
-  function bajar() { registro.scrollTop = registro.scrollHeight; }
+  // Cada pregunta nueva queda arriba del chat y la respuesta se lee de arriba hacia abajo,
+  // sin tener que devolverse. Si la respuesta cabe completa, se ve entera con lo anterior arriba.
+  let ancla = null;
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function bajar() {
+    const destino = ancla ? Math.max(0, ancla.offsetTop - 12) : registro.scrollHeight;
+    registro.scrollTo({ top: destino, behavior: sinMovimiento.matches ? 'auto' : 'smooth' });
+  }
 
   function mensajeUsuario(texto) {
     const m = el('div', 'asis-msj asis-msj-usuario');
     m.appendChild(el('p', null, texto));
     registro.appendChild(m);
+    ancla = m;
     bajar();
   }
 
   function mensajeBot(texto, enlaces, clase) {
     const m = el('div', 'asis-msj asis-msj-bot' + (clase ? ' ' + clase : ''));
-    m.appendChild(el('p', null, texto));
+    // Cada salto de línea (\n en data/faq.json) es un párrafo; las líneas que empiezan
+    // con "• " se muestran como lista.
+    let lista = null;
+    String(texto).split('\n').map(l => l.trim()).filter(Boolean).forEach(linea => {
+      if (linea.startsWith('• ')) {
+        if (!lista) { lista = el('ul', 'asis-lista'); m.appendChild(lista); }
+        lista.appendChild(el('li', null, linea.slice(2)));
+      } else {
+        lista = null;
+        m.appendChild(el('p', null, linea));
+      }
+    });
     if (enlaces && enlaces.length) {
       const fila = el('div', 'asis-enlaces');
       enlaces.forEach(e => {
@@ -256,10 +294,26 @@
 
   function responderTexto(texto) {
     mensajeUsuario(texto);
-    if (esEmergencia(texto)) {
+    if (contiene(texto, CRISIS)) {
+      mensajeBot('Lamento mucho que estés pasando por esto. No tienes que enfrentarlo sin ayuda.\n'
+        + 'Si estás pensando en hacerte daño o tu vida está en riesgo, llama ya a la línea de emergencias 123 o ven a nuestro servicio de Urgencias, que atiende las 24 horas en la Avenida Santander No. 10-50, Roldanillo.\n'
+        + 'También puedes buscar a alguien de confianza y pedirle que te acompañe.',
+        [{ texto: 'Llamar al 123', url: 'tel:123' }, { texto: 'Llamar al hospital', url: 'tel:+576028912317' }],
+        'asis-msj-alerta');
+      return;
+    }
+    if (contiene(texto, EMERGENCIA)) {
       mensajeBot('Si se trata de una emergencia, no esperes: llama a la línea de emergencias 123 o acude de inmediato a nuestro servicio de Urgencias, que atiende las 24 horas en la Avenida Santander No. 10-50, Roldanillo.',
         [{ texto: 'Llamar al 123', url: 'tel:123' }, { texto: 'Llamar al hospital', url: 'tel:+576028912317' }],
         'asis-msj-alerta');
+      return;
+    }
+    const medicamentos = datos.preguntas.find(p => p.id === 'medicamentos');
+    // Las vacunas no son automedicación: esas preguntas siguen a la búsqueda normal (promoción y prevención)
+    if (medicamentos && contiene(texto, MEDICAMENTO) && !contiene(texto, ['vacun'])) {
+      responderPregunta(medicamentos, false);
+      const entrega = datos.preguntas.find(p => p.id === 'entrega-medicamentos');
+      if (entrega) chips([entrega], 'También te puede servir');
       return;
     }
     const resultados = buscar(texto);
@@ -358,7 +412,8 @@
     temasBtn.type = 'button';
     temasBtn.innerHTML = '<i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i><span class="visually-hidden">Ver temas</span>';
     temasBtn.title = 'Ver temas';
-    temasBtn.addEventListener('click', () => { if (datos) mostrarTemas('Temas frecuentes'); });
+    // Los temas pedidos con este botón se muestran al final del chat (sin pregunta que anclar)
+    temasBtn.addEventListener('click', () => { if (datos) { ancla = null; mostrarTemas('Temas frecuentes'); } });
     cabeza.appendChild(temasBtn);
     const x = el('button', 'asis-icono-btn asis-cerrar');
     x.type = 'button';
@@ -408,7 +463,7 @@
   function iniciar() {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = BASE + 'css/asistente.css?v=4';
+    css.href = BASE + 'css/asistente.css?v=6';
     // Se construye cuando llega el CSS para que no aparezca sin estilos.
     css.onload = construir;
     css.onerror = () => console.error('[asistente] No se pudo cargar css/asistente.css');

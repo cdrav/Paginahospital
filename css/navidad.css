@@ -95,33 +95,70 @@ html:not(.navidad) .navidad-bola-esfera { background: radial-gradient(circle at 
   z-index: 1020; /* bajo el encabezado fijo (1030), los menús y las ventanas */
 }
 
-/* ---------- Saludo ---------- */
+/* ---------- Notas de temporada ----------
+   Esquina inferior derecha, sobre el botón de accesibilidad: no tapa el menú, el banner ni a
+   la enfermera virtual (abajo a la izquierda). En celular, abajo y por encima de los dos botones. */
 .navidad-saludo {
   position: fixed;
-  top: 132px;
-  left: 50%;
+  right: 16px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 80px);
   z-index: 1040;
   display: flex;
   align-items: center;
-  gap: .85rem;
-  width: min(520px, calc(100vw - 24px));
-  padding: .85rem .85rem .85rem 1rem;
+  gap: .7rem;
+  width: min(360px, calc(100vw - 32px));
+  padding: .7rem .7rem .7rem .85rem;
   border-radius: 16px;
   background: #fff;
   border: 2px solid #f3d27a;
-  box-shadow: 0 14px 34px rgba(22, 68, 67, .22);
+  box-shadow: 0 12px 30px rgba(22, 68, 67, .22);
   color: #1f3d3c;
   font-family: 'Poppins', 'Work Sans', system-ui, sans-serif;
-  transform: translateX(-50%);
   animation: navidad-entrar .5s cubic-bezier(.3, 1.4, .6, 1);
 }
+/* Mientras se muestra el aviso de cookies, la nota no aparece encima */
+body.cookie-banner-visible .navidad-saludo { display: none; }
 .navidad-saludo.saliendo { animation: navidad-salir .4s ease-in forwards; }
-.navidad-saludo-icono { flex: none; width: 42px; height: 48px; }
+.navidad-saludo-icono { flex: none; width: 38px; height: 44px; }
 .navidad-saludo-icono svg { width: 100%; height: 100%; overflow: visible; }
 .navidad-saludo-icono .estrella { transform-origin: 20px 5px; animation: navidad-estrella 2s ease-in-out infinite; }
 .navidad-saludo-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
-.navidad-saludo-texto strong { font-size: 1.05rem; font-weight: 800; color: #b3261e; }
-.navidad-saludo-texto span { font-size: .85rem; color: #3d4f4e; }
+.navidad-saludo-texto strong { font-size: .98rem; font-weight: 800; color: #b3261e; }
+.navidad-saludo-texto span { font-size: .8rem; color: #3d4f4e; }
+/* Notas que cambian solas: botones a la derecha, puntos abajo, transición al cambiar */
+.navidad-saludo { flex-wrap: wrap; padding-bottom: .55rem; }
+.navidad-saludo-texto { min-height: 3.6rem; justify-content: center; }
+.navidad-saludo-botones { flex: none; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: .35rem; }
+.navidad-saludo-siguiente {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #e8f4ef;
+  color: #1f6b46;
+}
+.navidad-saludo-siguiente:hover { background: #d3ebe1; }
+.navidad-saludo-siguiente:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+.navidad-saludo-puntos { flex: 0 0 100%; display: flex; justify-content: center; gap: 6px; }
+.navidad-saludo-puntos i { width: 7px; height: 7px; border-radius: 50%; background: #d7e3e0; transition: width .3s ease, background-color .3s ease; }
+.navidad-saludo-puntos i.activo { width: 20px; border-radius: 4px; background: #c62828; }
+.navidad-nota-bi {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--nota-color) 14%, #fff);
+  color: var(--nota-color);
+  font-size: 1.35rem;
+}
+.navidad-saludo.cambiando .navidad-saludo-icono,
+.navidad-saludo.cambiando .navidad-saludo-texto { animation: navidad-nota .45s ease-out; }
+@keyframes navidad-nota { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
 .navidad-saludo-cerrar {
   flex: none;
   align-self: flex-start;
@@ -136,24 +173,30 @@ html:not(.navidad) .navidad-bola-esfera { background: radial-gradient(circle at 
 }
 .navidad-saludo-cerrar:hover { background: #e3ebe9; }
 .navidad-saludo-cerrar:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
-@keyframes navidad-entrar { from { transform: translate(-50%, -24px); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
-@keyframes navidad-salir { to { transform: translate(-50%, -16px); opacity: 0; } }
+@keyframes navidad-entrar { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes navidad-salir { to { transform: translateY(16px); opacity: 0; } }
 @keyframes navidad-estrella { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(18deg); } }
 
 @media (max-width: 991.98px) {
   .navidad-bola { right: 76px; } /* a la izquierda del botón del menú */
-  .navidad-saludo { top: 124px; }
 }
 @media (max-width: 575.98px) {
   .navidad-bola-esfera { width: 30px; height: 30px; font-size: .85rem; }
-  .navidad-saludo-texto strong { font-size: .98rem; }
-  .navidad-saludo-texto span { font-size: .8rem; }
+  /* Por encima de la enfermera (izquierda) y del botón de accesibilidad (derecha) */
+  .navidad-saludo { left: 12px; right: 12px; width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 120px); padding: .6rem .6rem .5rem .7rem; gap: .55rem; }
+  .navidad-saludo-icono { width: 32px; height: 38px; }
+  .navidad-nota-bi { width: 34px; height: 34px; font-size: 1.1rem; }
+  .navidad-saludo-texto { min-height: 3.2rem; }
+  .navidad-saludo-texto strong { font-size: .9rem; }
+  .navidad-saludo-texto span { font-size: .76rem; }
+  .navidad-saludo-cerrar, .navidad-saludo-siguiente { width: 30px; height: 30px; }
 }
 
 /* Sin movimiento si el sistema lo pide: luces fijas, bola quieta */
 @media (prefers-reduced-motion: reduce) {
   .navidad-guirnalda .foco-vidrio, .navidad-guirnalda .foco-halo,
-  .navidad-bola, .navidad-saludo, .navidad-saludo.saliendo, .navidad-saludo-icono .estrella { animation: none; }
+  .navidad-bola, .navidad-saludo, .navidad-saludo.saliendo, .navidad-saludo-icono .estrella,
+  .navidad-saludo.cambiando .navidad-saludo-icono, .navidad-saludo.cambiando .navidad-saludo-texto { animation: none; }
   .navidad-guirnalda .foco-halo { opacity: .25; }
 }
 
