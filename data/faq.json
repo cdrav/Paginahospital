@@ -1,7 +1,7 @@
 {
   "asistente": {
     "nombre": "Antonia",
-    "saludo": "¡Hola! Soy Antonia, la enfermera virtual del Hospital Departamental San Antonio. Respondo preguntas frecuentes sobre citas, horarios y servicios. Elige un tema o escribe tu pregunta.",
+    "saludo": "¡Hola! Soy Antonia, la asistente virtual del Hospital Departamental San Antonio. Respondo preguntas frecuentes sobre citas, horarios y servicios. Elige un tema o escribe tu pregunta.",
     "sinRespuesta": "No encontré una respuesta para eso. Puedes intentar con otras palabras o comunicarte con nosotros:",
     "aviso": "Información general: no da diagnósticos ni recomienda medicamentos. En una emergencia llama al 123. No escribas datos personales."
   },

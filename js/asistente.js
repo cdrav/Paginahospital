@@ -1,4 +1,4 @@
-// js/asistente.js — "Antonia", enfermera virtual de preguntas frecuentes.
+// js/asistente.js — "Antonia", asistente virtual de preguntas frecuentes.
 // Lo carga js/layout.js en las páginas públicas. Las preguntas y respuestas se editan en
 // data/faq.json (no hace falta tocar este archivo). Todo funciona en el navegador:
 // no usa servidor, no usa IA y no guarda ni envía lo que escribe el usuario.
@@ -355,6 +355,8 @@
   async function abrir() {
     focoPrevio = document.activeElement;
     raiz.classList.add('abierto');
+    clearTimeout(temporizadorGlobo);
+    raiz.classList.remove('globo-visible');
     lanzador.setAttribute('aria-expanded', 'true');
     panel.hidden = false;
     if (!registro.childElementCount) {
@@ -379,12 +381,21 @@
     lanzador.setAttribute('aria-expanded', 'false');
     panel.hidden = true;
     (focoPrevio && document.contains(focoPrevio) ? focoPrevio : lanzador).focus();
+    mostrarGlobo(4000);
+  }
+
+  // El globo "¿Te ayudo?" saluda un momento y se recoge para no tapar la página;
+  // vuelve al pasar el mouse o enfocar a Antonia (css/asistente.css).
+  let temporizadorGlobo = 0;
+  function mostrarGlobo(ms) {
+    clearTimeout(temporizadorGlobo);
+    raiz.classList.add('globo-visible');
+    temporizadorGlobo = setTimeout(() => raiz.classList.remove('globo-visible'), ms);
   }
 
   // ---------- Construcción ----------
   function construir() {
     raiz = el('div', 'asistente-hdsa');
-    // El globo "¿Te ayudo?" se mantiene siempre visible mientras el chat está cerrado
 
     lanzador = el('button', 'asis-lanzador');
     lanzador.type = 'button';
@@ -394,7 +405,7 @@
     // Placa con el nombre, como un carnet: para que la gente la reconozca (también en celular)
     const placa = el('span', 'asis-placa');
     placa.setAttribute('aria-hidden', 'true');
-    placa.innerHTML = '<i class="bi bi-plus-lg"></i><span><b>Antonia</b><small>Enfermera virtual</small></span>';
+    placa.innerHTML = '<i class="bi bi-plus-lg"></i><span><b>Antonia</b><small>Asistente virtual</small></span>';
     lanzador.appendChild(placa);
     const globo = el('span', 'asis-globo');
     globo.appendChild(el('strong', null, '¿Te ayudo?'));
@@ -417,7 +428,7 @@
     const h = el('h2', 'asis-titulo', 'Antonia');
     h.id = 'asis-titulo';
     titulos.appendChild(h);
-    titulos.appendChild(el('p', 'asis-subtitulo', 'Enfermera virtual'));
+    titulos.appendChild(el('p', 'asis-subtitulo', 'Asistente virtual'));
     cabeza.appendChild(titulos);
     const temasBtn = el('button', 'asis-icono-btn');
     temasBtn.type = 'button';
@@ -466,6 +477,7 @@
     panel.append(cabeza, registro, formulario, aviso);
     raiz.append(panel, lanzador);
     document.body.appendChild(raiz);
+    setTimeout(() => { if (!raiz.classList.contains('abierto')) mostrarGlobo(8000); }, 1200);
 
     lanzador.addEventListener('click', () => (panel.hidden ? abrir() : cerrar()));
     panel.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') cerrar(); });
@@ -474,7 +486,7 @@
   function iniciar() {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = BASE + 'css/asistente.css?v=8';
+    css.href = BASE + 'css/asistente.css?v=10';
     // Se construye cuando llega el CSS para que no aparezca sin estilos.
     css.onload = construir;
     css.onerror = () => console.error('[asistente] No se pudo cargar css/asistente.css');

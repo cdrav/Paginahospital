@@ -1,7 +1,7 @@
 // js/navidad.js — Decoración de temporada (1 de diciembre al 6 de enero). La carga js/layout.js.
 // - Guirnalda de luces bajo el encabezado y una bola que sirve de botón para apagar/encender.
 // - Copos que caen 15 segundos al abrir la página y luego se desvanecen (no caen todo el tiempo).
-// - Saludo una vez por visita. El gorro de la enfermera virtual lo pinta css/asistente.css.
+// - Saludo una vez por visita. El gorro de la asistente virtual lo pinta css/asistente.css.
 // Para probar fuera de temporada: ?navidad=1 (o ?navidad=0 para verla sin decoración).
 (function () {
   'use strict';

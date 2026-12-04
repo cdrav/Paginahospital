@@ -1,4 +1,4 @@
-/* css/asistente.css — Enfermera virtual "Antonia" (lo carga js/asistente.js).
+/* css/asistente.css — Asistente virtual "Antonia" (lo carga js/asistente.js).
    Va abajo a la izquierda: a la derecha están los botones de accesibilidad. */
 
 .asistente-hdsa {
@@ -15,7 +15,7 @@
 /* Mientras se muestra el aviso de cookies el asistente espera */
 body.cookie-banner-visible .asistente-hdsa:not(.abierto) { display: none; }
 
-/* ---------- Botón flotante: la enfermera de cuerpo entero ---------- */
+/* ---------- Botón flotante: Antonia de cuerpo entero ---------- */
 .asis-lanzador {
   position: relative;
   display: block;
@@ -36,7 +36,7 @@ body.cookie-banner-visible .asistente-hdsa:not(.abierto) { display: none; }
 .asis-lanzador:hover .asis-avatar-caja { transform: translateY(-4px) scale(1.04); }
 .asis-lanzador:focus-visible { outline: 3px solid #0a58ca; outline-offset: 4px; }
 
-/* Placa con el nombre, a los pies de la enfermera (como un carnet) */
+/* Placa con el nombre, a los pies de Antonia (como un carnet) */
 .asis-placa {
   position: absolute;
   left: 50%;
@@ -77,19 +77,34 @@ body.cookie-banner-visible .asistente-hdsa:not(.abierto) { display: none; }
   flex-direction: column;
   background: #fff;
   color: var(--asis-marca);
-  padding: .55rem .95rem;
-  border-radius: 16px 16px 16px 4px;
+  padding: .4rem .75rem;
+  border-radius: 14px 14px 14px 4px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, .16);
   border: 2px solid #d7eeea;
   line-height: 1.2;
   white-space: nowrap;
   text-align: left;
   transform-origin: 0 100%;
-  animation: asis-aparecer .6s cubic-bezier(.3, 1.5, .6, 1);
+  /* Recogido por defecto: saluda unos segundos (clase globo-visible, la pone js/asistente.js)
+     y vuelve al pasar el mouse o enfocar a Antonia. Así no tapa la página. */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(.5) translateY(8px);
+  transition: opacity .3s ease, transform .4s cubic-bezier(.3, 1.5, .6, 1), visibility 0s linear .4s;
 }
-.asis-globo strong { font-size: 1rem; font-weight: 800; }
-.asis-globo span { font-size: .75rem; color: #4d5d5c; }
-/* Solo se oculta mientras el chat está abierto; al cerrarlo vuelve a aparecer */
+.asistente-hdsa.globo-visible .asis-globo,
+.asis-lanzador:hover .asis-globo,
+.asis-lanzador:focus-visible .asis-globo {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity .3s ease, transform .4s cubic-bezier(.3, 1.5, .6, 1), visibility 0s;
+}
+.asis-globo strong { font-size: .92rem; font-weight: 800; }
+.asis-globo span { font-size: .7rem; color: #4d5d5c; }
+/* Con el chat abierto no hace falta */
 .asistente-hdsa.abierto .asis-globo { display: none; }
 
 /* Animaciones del dibujo: respira, saluda, mueve la cola y parpadea */
@@ -107,9 +122,8 @@ body.cookie-banner-visible .asistente-hdsa:not(.abierto) { display: none; }
 }
 @keyframes asis-cola { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
 @keyframes asis-parpadeo { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
-@keyframes asis-aparecer { from { transform: scale(.4); } to { transform: none; } }
 
-/* ---------- Panel (a la derecha de la enfermera) ---------- */
+/* ---------- Panel (a la derecha de Antonia) ---------- */
 .asis-panel {
   position: absolute;
   left: calc(100% + 8px);
@@ -323,7 +337,8 @@ html.navidad .asis-globo-navidad { font-size: .75rem; font-weight: 600; color: #
 
 @media (prefers-reduced-motion: reduce) {
   .asis-lanzador .asis-avatar-caja, .asis-globo, .asis-ojos, .asis-panel { animation: none; }
-  .asis-lanzador .asis-avatar-caja { transition: none; }
+  .asis-lanzador .asis-avatar-caja, .asis-globo,
+  .asistente-hdsa.globo-visible .asis-globo, .asis-lanzador:hover .asis-globo, .asis-lanzador:focus-visible .asis-globo { transition: none; }
   .asis-avatar-caja .asis-destello { animation: none; }
 }
 

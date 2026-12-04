@@ -57,7 +57,7 @@
     console.log('Parciales cargados, despachando evento.');
     document.dispatchEvent(new CustomEvent('partialsLoaded'));
 
-    // Enfermera virtual de preguntas frecuentes (js/asistente.js + data/faq.json).
+    // Asistente virtual de preguntas frecuentes (js/asistente.js + data/faq.json).
     // No se muestra en el portal interno ni en las páginas de acceso de funcionarios.
     const pagina = window.location.pathname.split('/').pop() || 'index.html';
     const sinAsistente = /^(portal-|login-|estadisticas)/.test(pagina) || window.location.pathname.includes('/documentos/');
@@ -69,7 +69,7 @@
       document.body.appendChild(n);
 
       const s = document.createElement('script');
-      s.src = `${basePath}js/asistente.js?v=8`;
+      s.src = `${basePath}js/asistente.js?v=10`;
       s.defer = true;
       document.body.appendChild(s);
     }

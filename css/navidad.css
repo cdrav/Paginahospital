@@ -97,7 +97,7 @@ html:not(.navidad) .navidad-bola-esfera { background: radial-gradient(circle at 
 
 /* ---------- Notas de temporada ----------
    Esquina inferior derecha, sobre el botón de accesibilidad: no tapa el menú, el banner ni a
-   la enfermera virtual (abajo a la izquierda). En celular, abajo y por encima de los dos botones. */
+   la asistente virtual (abajo a la izquierda). En celular, abajo y por encima de los dos botones. */
 .navidad-saludo {
   position: fixed;
   right: 16px;
@@ -182,7 +182,7 @@ body.cookie-banner-visible .navidad-saludo { display: none; }
 }
 @media (max-width: 575.98px) {
   .navidad-bola-esfera { width: 30px; height: 30px; font-size: .85rem; }
-  /* Por encima de la enfermera (izquierda) y del botón de accesibilidad (derecha) */
+  /* Por encima de la asistente (izquierda) y del botón de accesibilidad (derecha) */
   .navidad-saludo { left: 12px; right: 12px; width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 120px); padding: .6rem .6rem .5rem .7rem; gap: .55rem; }
   .navidad-saludo-icono { width: 32px; height: 38px; }
   .navidad-nota-bi { width: 34px; height: 34px; font-size: 1.1rem; }
