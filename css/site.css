@@ -755,9 +755,9 @@ footer.pie { margin-top: 3rem; background: var(--color-primario, #164443); color
   /* Altura mínima responsiva para mantener proporción visual */
   min-height: clamp(220px, 30vw, 420px);
   background-color: transparent;
-  background-image: url('/imagenes/servicios/promocion-prevencion-banner.webp');
+  background-image: url('/imagenes/nuevo-banner/promocion-y-prevencion.webp');
   background-repeat: no-repeat;
-  background-position: center;         /* Mejor equilibrio visual */
+  background-position: 75% center;     /* en pantallas angostas se recorta el lado claro, no la persona */
   background-size: cover;            /* Ocupa todo el área sin bandas */
 }
 /* Alturas por breakpoint similares a Participa */
@@ -765,22 +765,23 @@ footer.pie { margin-top: 3rem; background: var(--color-primario, #164443); color
   .hero-promocion { height: 320px; }
 }
 @media (max-width: 767.98px) {
-  .hero-promocion { height: 260px; }
+  .hero-promocion { height: 260px; background-position: 85% center; }
+  /* En celular el título queda encima de la foto: un velo claro a la izquierda lo hace legible */
+  .hero-promocion::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.7) 55%, rgba(255,255,255,0) 90%); pointer-events: none; }
+  .hero-promocion > .container { position: relative; }
 }
 @media (max-width: 575.98px) {
   .hero-promocion { height: 220px; }
 }
 /* Banner de cada servicio (por defecto .hero-promocion usa el de Promoción y Prevención) */
-/* PENDIENTE: foto del banner de Consulta Externa (la imagen 'consulta-ecterna-banner.webp' nunca existió).
-   Cuando llegue, ponerla en /imagenes/ y cambiar "none" por url('/imagenes/<nombre-real>.webp').
-   Mientras tanto queda sin foto (si se quita esta línea mostraría la de Promoción y Prevención). */
-.hero-promocion.hero-bg-consulta-externa { background-image: none; }
-.hero-promocion.hero-bg-cuidado-oral { background-image: url('/imagenes/servicios/odontologia-banner.webp'); }
-.hero-promocion.hero-bg-diagnostico { background-image: url('/imagenes/servicios/diagnostico-banner.webp'); }
-.hero-promocion.hero-bg-hospitalizacion { background-image: url('/imagenes/servicios/hospitalizacion-banner.webp'); }
-.hero-promocion.hero-bg-laboratorio { background-image: url('/imagenes/servicios/laboratorio-banner.webp'); }
-.hero-promocion.hero-bg-partos { background-image: url('/imagenes/servicios/partos-banner.webp'); }
-.hero-promocion.hero-bg-urgencias { background-image: url('/imagenes/servicios/urgencias-banner.webp'); }
+/* Fotos en /imagenes/nuevo-banner/: el lado izquierdo es claro para el título; la persona va a la derecha */
+.hero-promocion.hero-bg-consulta-externa { background-image: url('/imagenes/nuevo-banner/consulta-externa.webp'); }
+.hero-promocion.hero-bg-cuidado-oral { background-image: url('/imagenes/nuevo-banner/odontologia.webp'); }
+.hero-promocion.hero-bg-diagnostico { background-image: url('/imagenes/nuevo-banner/rayosx.webp'); }
+.hero-promocion.hero-bg-hospitalizacion { background-image: url('/imagenes/nuevo-banner/hospitalizacion.webp'); }
+.hero-promocion.hero-bg-laboratorio { background-image: url('/imagenes/nuevo-banner/laboratorio.webp'); }
+.hero-promocion.hero-bg-partos { background-image: url('/imagenes/nuevo-banner/diagnostico.webp'); }
+.hero-promocion.hero-bg-urgencias { background-image: url('/imagenes/nuevo-banner/urgencias.webp'); }
 /* --- Hero Participa (banner) --- */
 .hero-participa {
   padding: 0;
