@@ -147,6 +147,7 @@
     return n.leerCompleta && esExterno(n.leerCompleta) ? ' target="_blank" rel="noopener"' : '';
   }
   const esFacebook = n => /facebook\.com|fb\.watch/i.test(n.leerCompleta || '');
+  const esInstagram = n => /instagram\.com/i.test(n.leerCompleta || '');
 
   // Inicio: carrusel con las noticias destacadas (foto a un lado, texto en un panel de color).
   // Se cruzan con un fundido cada 6 s; se detiene con el puntero encima y si se pide reducir el movimiento.
@@ -155,10 +156,11 @@
     const items = lista.map((n, i) => {
       const fotoSrc = n.imagenDestacada || imgTarjeta(n);
       const foto = fotoSrc
-        ? `<img src="${esc(fotoSrc)}" alt="" decoding="async">` // sin lazy: en un carrusel oculto no cargaría hasta mostrarse
+        ? `<img src="${esc(fotoSrc)}" alt=""${n.imagenCompleta ? ' class="noticia-img-completa"' : ''} decoding="async">` // sin lazy: en un carrusel oculto no cargaría hasta mostrarse
         : '';
-      const fb = esFacebook(n);
+      const fb = esFacebook(n), ig = esInstagram(n);
       const textoBoton = fb ? '<i class="bi bi-facebook" aria-hidden="true"></i> Leer la noticia completa en Facebook'
+        : ig ? '<i class="bi bi-instagram" aria-hidden="true"></i> Ver la publicación en Instagram'
         : 'Leer la noticia completa <i class="bi bi-arrow-right" aria-hidden="true"></i>';
       const avisoNueva = destinoEnlace(n) ? '<span class="visually-hidden"> (abre en una pestaña nueva)</span>' : '';
       return `<article class="carousel-item${i === 0 ? ' active' : ''}" id="noticia-${esc(n.id)}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${lista.length}">
@@ -169,7 +171,7 @@
               <div class="d-flex flex-wrap align-items-center gap-2 mb-2">${badge(n, true)} ${fecha(n, 'text-white')}</div>
               <h3 class="noticia-slide-titulo">${esc(n.titulo)}</h3>
               <p class="noticia-slide-resumen">${esc(n.resumen)}</p>
-              <a href="${esc(enlaceNoticia(n))}"${destinoEnlace(n)} class="noticia-slide-btn${fb ? ' es-facebook' : ''}">${textoBoton}${avisoNueva}</a>
+              <a href="${esc(enlaceNoticia(n))}"${destinoEnlace(n)} class="noticia-slide-btn${fb ? ' es-facebook' : ig ? ' es-instagram' : ''}">${textoBoton}${avisoNueva}</a>
             </div>
           </div>
         </article>`;
