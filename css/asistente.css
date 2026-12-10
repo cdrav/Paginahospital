@@ -8,10 +8,17 @@
   --asis-fondo: #f4f8f7;
   position: fixed;
   left: 16px;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  /* --asis-pie: lo que asoma el pie de página (lo pone js/asistente.js); así Antonia se detiene encima y no lo tapa */
+  --asis-subir: var(--asis-pie, 0px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px + var(--asis-subir, 0px));
   z-index: 9990; /* debajo de la barra de accesibilidad (9999) y del aviso de cookies (10000) */
   font-family: 'Poppins', 'Work Sans', system-ui, sans-serif;
 }
+/* Con el chat abierto vuelve a su esquina: el panel necesita toda la altura de la pantalla */
+.asistente-hdsa.abierto { --asis-subir: 0px; }
+/* Sin sitio encima del pie de página: se aparta hasta que la persona vuelva a subir */
+.asistente-hdsa .asis-lanzador { transition: opacity .2s ease, visibility .2s; }
+.asistente-hdsa.sin-sitio:not(.abierto) .asis-lanzador { opacity: 0; visibility: hidden; }
 /* Mientras se muestra el aviso de cookies el asistente espera */
 body.cookie-banner-visible .asistente-hdsa:not(.abierto) { display: none; }
 
@@ -283,7 +290,7 @@ body.cookie-banner-visible .asistente-hdsa:not(.abierto) { display: none; }
 
 /* ---------- Celular: el globo se oculta y el panel ocupa la pantalla ---------- */
 @media (max-width: 575.98px) {
-  .asistente-hdsa { left: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+  .asistente-hdsa { left: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px + var(--asis-subir, 0px)); }
   .asis-lanzador .asis-avatar-caja { width: 72px; height: 99px; }
   .asis-globo { display: none; }
   .asis-placa { left: 0; transform: none; padding: .15rem .45rem .15rem .2rem; }

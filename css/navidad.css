@@ -101,8 +101,10 @@ html:not(.navidad) .navidad-bola-esfera { background: radial-gradient(circle at 
 .navidad-saludo {
   position: fixed;
   right: 16px;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 80px);
+  /* --acc-subir: sube con el botón de accesibilidad para no tapar el pie de página (js/accesibilidad.js) */
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 80px + var(--acc-subir, 0px));
   z-index: 1040;
+  transition: opacity .2s ease, visibility .2s;
   display: flex;
   align-items: center;
   gap: .7rem;
@@ -118,6 +120,8 @@ html:not(.navidad) .navidad-bola-esfera { background: radial-gradient(circle at 
 }
 /* Mientras se muestra el aviso de cookies, la nota no aparece encima */
 body.cookie-banner-visible .navidad-saludo { display: none; }
+/* Sin sitio encima del pie de página: se aparta hasta que la persona vuelva a subir */
+html.nota-sin-sitio .navidad-saludo { opacity: 0; visibility: hidden; }
 .navidad-saludo.saliendo { animation: navidad-salir .4s ease-in forwards; }
 .navidad-saludo-icono { flex: none; width: 38px; height: 44px; }
 .navidad-saludo-icono svg { width: 100%; height: 100%; overflow: visible; }
@@ -178,12 +182,16 @@ body.cookie-banner-visible .navidad-saludo { display: none; }
 @keyframes navidad-estrella { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(18deg); } }
 
 @media (max-width: 991.98px) {
-  .navidad-bola { right: 76px; } /* a la izquierda del botón del menú */
+  /* En celular y tableta la bola colgando quedaba sobre los rostros de los banners:
+     va dentro de la barra, a la izquierda del botón del menú, sin hilo ni balanceo */
+  .navidad-bola { top: 50%; right: 76px; margin-top: -17px; animation: none; }
+  .navidad-bola-hilo { display: none; }
 }
 @media (max-width: 575.98px) {
   .navidad-bola-esfera { width: 30px; height: 30px; font-size: .85rem; }
+  .navidad-bola { margin-top: -15px; }
   /* Por encima de la asistente (izquierda) y del botón de accesibilidad (derecha) */
-  .navidad-saludo { left: 12px; right: 12px; width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 120px); padding: .6rem .6rem .5rem .7rem; gap: .55rem; }
+  .navidad-saludo { left: 12px; right: 12px; width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 120px + var(--acc-subir, 0px)); padding: .6rem .6rem .5rem .7rem; gap: .55rem; }
   .navidad-saludo-icono { width: 32px; height: 38px; }
   .navidad-nota-bi { width: 34px; height: 34px; font-size: 1.1rem; }
   .navidad-saludo-texto { min-height: 3.2rem; }

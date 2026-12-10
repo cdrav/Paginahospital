@@ -481,12 +481,31 @@
 
     lanzador.addEventListener('click', () => (panel.hidden ? abrir() : cerrar()));
     panel.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') cerrar(); });
+
+    // Cuando el pie de página entra en pantalla, Antonia sube con él para no taparlo
+    let pendiente = false;
+    const ajustar = () => {
+      pendiente = false;
+      const pie = document.querySelector('footer.pie') || document.getElementById('footer-placeholder');
+      if (!pie) return;
+      const asoma = Math.max(0, window.innerHeight - pie.getBoundingClientRect().top);
+      // Si el pie ocupa casi toda la pantalla (celular, al final) no queda sitio: se oculta hasta volver a subir
+      const tope = Math.max(0, window.innerHeight - 190);
+      raiz.style.setProperty('--asis-pie', Math.round(Math.min(asoma, tope)) + 'px');
+      raiz.classList.toggle('sin-sitio', asoma > tope);
+    };
+    const programar = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(ajustar); } };
+    window.addEventListener('scroll', programar, { passive: true });
+    window.addEventListener('resize', programar);
+    // El contenido puede crecer después (noticias, imágenes): se vuelve a medir
+    if ('ResizeObserver' in window) new ResizeObserver(programar).observe(document.body);
+    ajustar();
   }
 
   function iniciar() {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = BASE + 'css/asistente.css?v=10';
+    css.href = BASE + 'css/asistente.css?v=11';
     // Se construye cuando llega el CSS para que no aparezca sin estilos.
     css.onload = construir;
     css.onerror = () => console.error('[asistente] No se pudo cargar css/asistente.css');

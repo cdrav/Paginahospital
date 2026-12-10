@@ -176,10 +176,47 @@ function alternarHerramientas(abrir, moverFoco = true) {
     boton.setAttribute('aria-expanded', String(abrir));
     boton.setAttribute('aria-label', abrir ? 'Cerrar herramientas de accesibilidad' : 'Abrir herramientas de accesibilidad');
     boton.querySelector('i').className = 'bi ' + (abrir ? 'bi-x-lg' : 'bi-universal-access');
+    seguirPie();
     if (!moverFoco) return;
     if (abrir) barra.querySelector('.btn')?.focus();
     else boton.focus();
 }
+
+// Los botones flotantes de la derecha (accesibilidad y las notas de temporada de js/navidad.js)
+// no deben tapar el pie de página: cuando este entra en pantalla, suben con él (--acc-subir).
+// Si no hay sitio (celular, al final de la página), el botón vuelve a su esquina, que cae sobre
+// la parte vacía de la franja GOV.CO, y la nota de temporada se aparta hasta que se vuelva a subir.
+// La asistente virtual (izquierda) hace lo mismo por su cuenta en js/asistente.js.
+let pieProgramado = false;
+function seguirPie() {
+    pieProgramado = false;
+    const raiz = document.documentElement;
+    const pie = document.querySelector('footer.pie');
+    const alto = window.innerHeight;
+    const asoma = pie ? Math.max(0, alto - pie.getBoundingClientRect().top) : 0;
+    let subir = asoma <= alto - 140 ? asoma : 0;
+    // Con la barra desplegada, que quepa entera en la pantalla
+    const barra = document.getElementById('accessibility-toolbar');
+    if (barra && barra.classList.contains('abierta')) subir = Math.max(0, Math.min(subir, alto - 86 - barra.offsetHeight));
+    raiz.style.setProperty('--acc-subir', Math.round(subir) + 'px');
+    const nota = document.querySelector('.navidad-saludo');
+    let sinSitio = false;
+    if (nota && asoma > 0) {
+        const base = window.innerWidth < 576 ? 120 : 80; // como en css/navidad.css
+        sinSitio = subir === 0 || base + subir + nota.offsetHeight > alto - 8;
+    }
+    raiz.classList.toggle('nota-sin-sitio', sinSitio);
+}
+function programarPie() {
+    if (!pieProgramado) { pieProgramado = true; requestAnimationFrame(seguirPie); }
+}
+window.addEventListener('scroll', programarPie, { passive: true });
+window.addEventListener('resize', programarPie);
+// El pie llega después (parcial) y el contenido puede crecer: se vuelve a medir
+document.addEventListener('partialsLoaded', programarPie);
+window.addEventListener('load', programarPie);
+if ('ResizeObserver' in window) document.addEventListener('DOMContentLoaded', () => new ResizeObserver(programarPie).observe(document.body));
+window.hdsaSeguirPie = programarPie;
 
 // Escape pliega la barra y devuelve el foco al botón que la abrió
 document.addEventListener('keydown', function(e) {

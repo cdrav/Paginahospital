@@ -64,12 +64,12 @@
     if (!sinAsistente) {
       // Decoración de temporada (js/navidad.js decide si es época: 1 dic. – 6 ene.)
       const n = document.createElement('script');
-      n.src = `${basePath}js/navidad.js?v=3`;
+      n.src = `${basePath}js/navidad.js?v=5`;
       n.defer = true;
       document.body.appendChild(n);
 
       const s = document.createElement('script');
-      s.src = `${basePath}js/asistente.js?v=10`;
+      s.src = `${basePath}js/asistente.js?v=11`;
       s.defer = true;
       document.body.appendChild(s);
     }

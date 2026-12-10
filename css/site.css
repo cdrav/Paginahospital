@@ -574,7 +574,8 @@ footer.pie { margin-top: 3rem; background: var(--color-primario, #164443); color
   .acc-abrir {
     position: fixed;
     right: 12px;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    /* --acc-subir: lo que sube para no tapar el pie de página (js/accesibilidad.js) */
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px + var(--acc-subir, 0px));
     z-index: 9999;
     display: grid;
     place-items: center;
@@ -593,7 +594,7 @@ footer.pie { margin-top: 3rem; background: var(--color-primario, #164443); color
   .accessibility-buttons-container {
     display: none;
     top: auto;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 74px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 74px + var(--acc-subir, 0px));
     right: 12px;
     transform: none;
     border-radius: 14px;
@@ -782,6 +783,57 @@ footer.pie { margin-top: 3rem; background: var(--color-primario, #164443); color
 .hero-promocion.hero-bg-laboratorio { background-image: url('/imagenes/nuevo-banner/laboratorio.webp'); }
 .hero-promocion.hero-bg-partos { background-image: url('/imagenes/nuevo-banner/diagnostico.webp'); }
 .hero-promocion.hero-bg-urgencias { background-image: url('/imagenes/nuevo-banner/urgencias.webp'); }
+/* --- Página de Laboratorio Clínico (laboratorio.html) --- */
+.lab-intro { padding: 1.75rem 0 2.5rem; background: #fff; }
+.lab-intro-lema { text-align: center; font-size: 1.15rem; color: var(--color-texto-sec); margin-bottom: 1.5rem; }
+.lab-aviso { display: flex; gap: 1rem; align-items: flex-start; padding: 1.5rem; border-radius: 16px; background: #eef6f4; border: 1px solid #d3e7e2; }
+.lab-aviso-titulo { font-size: 1.25rem; font-weight: 800; color: var(--color-primario); margin-bottom: .35rem; }
+.lab-aviso-icono { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border-radius: 14px; background: var(--color-primario); color: #fff; font-size: 1.5rem; }
+.lab-aviso-resultados { background: linear-gradient(135deg, #164443 0%, #0f5c55 100%); border-color: transparent; color: #fff; }
+.lab-aviso-resultados .lab-aviso-titulo { color: #fff; }
+.lab-aviso-resultados .lab-aviso-icono { background: rgba(255,255,255,.15); }
+.lab-btn-resultados { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.35rem; border-radius: 999px; background: #fff; color: var(--color-primario); font-weight: 700; }
+.lab-btn-resultados:hover, .lab-btn-resultados:focus-visible { background: #ffd166; color: var(--color-primario); }
+.lab-seccion { padding: 3.5rem 0; }
+.lab-seccion-suave { background: #f4f8f7; }
+.lab-titulo { text-align: center; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 800; color: var(--color-primario); margin-bottom: 2rem; }
+.lab-servicio { height: 100%; padding: 1.5rem; border-radius: 16px; background: #fff; border: 1px solid #e3ecea; box-shadow: 0 4px 14px rgba(22,68,67,.06); transition: transform .2s ease, box-shadow .2s ease; }
+.lab-servicio:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(22,68,67,.12); }
+.lab-servicio-icono { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; margin-bottom: 1rem; border-radius: 12px; background: #e3f1ee; color: var(--color-secundario); font-size: 1.4rem; }
+.lab-servicio-titulo { font-size: 1.15rem; font-weight: 800; color: var(--color-primario); margin-bottom: .5rem; }
+.lab-servicio p { color: #4a5857; }
+.lab-pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; counter-reset: none; }
+.lab-paso { position: relative; text-align: center; padding: 0 .5rem; }
+/* Línea que une los pasos (solo cuando van en fila) */
+.lab-paso:not(:last-child)::after { content: ""; position: absolute; top: 1.6rem; left: calc(50% + 2.1rem); right: calc(-50% - 1.5rem + 2.1rem); height: 2px; background: #b9d6d0; }
+.lab-paso-num { display: inline-flex; align-items: center; justify-content: center; width: 3.2rem; height: 3.2rem; margin-bottom: 1rem; border-radius: 50%; background: var(--color-primario); color: #fff; font-size: 1.25rem; font-weight: 800; box-shadow: 0 0 0 6px #dcebe8; }
+.lab-paso-titulo { font-size: 1.1rem; font-weight: 800; color: var(--color-primario); margin-bottom: .4rem; }
+.lab-paso p { color: #4a5857; }
+.lab-preparacion { height: 100%; padding: 1.75rem; border-radius: 16px; background: #fff8e6; border: 1px solid #f3e2b3; }
+.lab-preparacion .lab-titulo { font-size: 1.4rem; }
+.lab-lista { list-style: none; padding: 0; margin: 0; }
+.lab-lista li { display: flex; gap: .65rem; margin-bottom: .9rem; }
+.lab-lista li:last-child { margin-bottom: 0; }
+.lab-lista i { color: var(--color-secundario); margin-top: .15rem; }
+.lab-faq .accordion-item { border: 1px solid #e3ecea; border-radius: 12px !important; overflow: hidden; margin-bottom: .75rem; }
+.lab-faq .accordion-button { font-weight: 700; color: var(--color-primario); background: #fff; }
+.lab-faq .accordion-button:not(.collapsed) { background: #eef6f4; box-shadow: none; }
+.lab-contacto { display: flex; gap: 1rem; align-items: flex-start; height: 100%; padding: 1.25rem; border-radius: 14px; background: #fff; border: 1px solid #e3ecea; }
+.lab-contacto-icono { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #e3f1ee; color: var(--color-secundario); font-size: 1.2rem; }
+.lab-contacto-titulo { font-size: 1rem; font-weight: 800; color: var(--color-primario); margin-bottom: .25rem; }
+.lab-contacto a { color: var(--color-primario); word-break: break-word; }
+@media (max-width: 991.98px) {
+  .lab-pasos { grid-template-columns: 1fr 1fr; }
+  .lab-paso::after { display: none; }
+}
+@media (max-width: 575.98px) {
+  .lab-pasos { grid-template-columns: 1fr; gap: 1.25rem; }
+  .lab-paso { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; text-align: left; padding: 0; }
+  .lab-paso-num { grid-row: span 2; margin-bottom: 0; width: 2.6rem; height: 2.6rem; font-size: 1.05rem; }
+  .lab-seccion { padding: 2.5rem 0; }
+  .lab-aviso { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lab-servicio, .lab-servicio:hover { transition: none; transform: none; } }
 /* --- Hero Participa (banner) --- */
 .hero-participa {
   padding: 0;

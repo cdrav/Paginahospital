@@ -24,7 +24,7 @@
 
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = BASE + 'css/navidad.css?v=3';
+  css.href = BASE + 'css/navidad.css?v=5';
   document.head.appendChild(css);
 
   let encendida = leer(localStorage, CLAVE_APAGADA) !== '1';
@@ -270,6 +270,8 @@
     mostrar(0);
     document.body.appendChild(caja);
     programar();
+    // Que no tape el pie de página (lo calcula js/accesibilidad.js)
+    if (window.hdsaSeguirPie) window.hdsaSeguirPie();
   }
 
   // ---------- Montaje: cuando el encabezado ya está en la página ----------
