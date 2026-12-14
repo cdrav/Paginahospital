@@ -37,6 +37,22 @@
     return /^https?:\/\//i.test(url) || /\.pdf$/i.test(url);
   }
 
+  // Solo http(s), rutas del sitio o anclas: bloquea javascript:, data:, vbscript:, etc.
+  function urlSegura(url) {
+    const u = String(url || '').trim();
+    if (!u) return '';
+    if (/^https?:\/\//i.test(u) || u.startsWith('/') && !u.startsWith('//') || u.startsWith('#')) return u;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) return u; // ruta relativa sin esquema (documentos/x.pdf)
+    return '';
+  }
+
+  // Las imágenes solo pueden venir del propio sitio o de i.ytimg.com (evita trackers externos)
+  const RE_IMAGEN = /^(\/(?!\/)|https:\/\/i\.ytimg\.com\/)/i;
+  function urlImagen(src) {
+    const s = String(src || '').trim();
+    return RE_IMAGEN.test(s) ? s : '';
+  }
+
   async function cargarNoticias() {
     const res = await fetch(URL_DATOS, { cache: 'no-cache' });
     if (!res.ok) throw new Error('No se pudo cargar ' + URL_DATOS);
@@ -61,10 +77,12 @@
 
   function acciones(n, claseBoton) {
     const botones = (n.enlaces || []).map(e => {
-      const destino = esExterno(e.url) ? ' target="_blank" rel="noopener"' : '';
+      const url = urlSegura(e.url);
+      if (!url) return '';
+      const destino = esExterno(url) ? ' target="_blank" rel="noopener"' : '';
       const icono = e.icono ? `<i class="bi ${esc(e.icono)} me-1"></i>` : '';
-      return `<a href="${esc(e.url)}"${destino} class="btn ${claseBoton} btn-sm rounded-pill px-3">${icono}${esc(e.texto)}</a>`;
-    });
+      return `<a href="${esc(url)}"${destino} class="btn ${claseBoton} btn-sm rounded-pill px-3">${icono}${esc(e.texto)}</a>`;
+    }).filter(Boolean);
     if (n.galeria && n.galeria.length) {
       botones.push(`<button type="button" class="btn ${claseBoton} btn-sm rounded-pill px-3" data-noticia-galeria="${esc(n.id)}"><i class="bi bi-images me-1"></i>Ver galería</button>`);
     }
@@ -93,7 +111,7 @@
         </button>`;
     }
     if (n.imagen) {
-      return `<img src="${esc(imgTarjeta(n))}" class="card-img-top${completa(n)}" alt="${esc(n.titulo)}" loading="lazy" decoding="async">`;
+      return `<img src="${esc(urlImagen(imgTarjeta(n)))}" class="card-img-top${completa(n)}" alt="${esc(n.titulo)}" loading="lazy" decoding="async">`;
     }
     const cat = CATEGORIAS[n.categoria] || CATEGORIAS.comunicado;
     return `<div class="noticia-icono" aria-hidden="true"><i class="bi ${esc(n.icono || cat.icono)}"></i></div>`;
@@ -119,7 +137,7 @@
   // Tarjeta horizontal para el inicio cuando hay pocas noticias marcadas
   function tarjetaAncha(n) {
     const imagen = n.imagen && !n.video
-      ? `<img src="${esc(imgTarjeta(n))}" class="noticia-ancha-img${completa(n)}" alt="${esc(n.titulo)}" loading="lazy" decoding="async">`
+      ? `<img src="${esc(urlImagen(imgTarjeta(n)))}" class="noticia-ancha-img${completa(n)}" alt="${esc(n.titulo)}" loading="lazy" decoding="async">`
       : media(n);
     return `<div class="col-12">
       <article class="card news-card news-card-ancha shadow-sm border-0 overflow-hidden" id="noticia-${esc(n.id)}">
@@ -141,10 +159,11 @@
   // Inicio: cada noticia abre su ficha en noticias.html (ahí están la galería, los detalles y los botones).
   // Si la noticia trae "leerCompleta" (p. ej. la publicación en Facebook), se lee allá.
   function enlaceNoticia(n) {
-    return n.leerCompleta || 'noticias.html#noticia-' + encodeURIComponent(n.id);
+    return urlSegura(n.leerCompleta) || 'noticias.html#noticia-' + encodeURIComponent(n.id);
   }
   function destinoEnlace(n) {
-    return n.leerCompleta && esExterno(n.leerCompleta) ? ' target="_blank" rel="noopener"' : '';
+    const lc = urlSegura(n.leerCompleta);
+    return lc && esExterno(lc) ? ' target="_blank" rel="noopener"' : '';
   }
   const esFacebook = n => /facebook\.com|fb\.watch/i.test(n.leerCompleta || '');
   const esInstagram = n => /instagram\.com/i.test(n.leerCompleta || '');
@@ -154,7 +173,7 @@
   function carruselDestacadas(lista) {
     const id = 'noticiasDestacadas';
     const items = lista.map((n, i) => {
-      const fotoSrc = n.imagenDestacada || imgTarjeta(n);
+      const fotoSrc = urlImagen(n.imagenDestacada || imgTarjeta(n));
       const foto = fotoSrc
         ? `<img src="${esc(fotoSrc)}" alt=""${n.imagenCompleta ? ' class="noticia-img-completa"' : ''} decoding="async">` // sin lazy: en un carrusel oculto no cargaría hasta mostrarse
         : '';
@@ -194,13 +213,17 @@
     let fondo;
     if (fotos.length > 1) {
       // Varias fotos: se apilan y van pasando (ver rotarPortada). Solo la primera se carga de entrada.
-      fondo = fotos.map((src, i) => i === 0
-        ? `<img src="${esc(src)}" class="noticia-portada-img activa" alt="" decoding="async">`
-        : `<img data-src="${esc(src)}" class="noticia-portada-img" alt="" decoding="async">`).join('') +
+      fondo = fotos.map((src, i) => {
+        const seguro = urlImagen(src);
+        return i === 0
+          ? `<img src="${esc(seguro)}" class="noticia-portada-img activa" alt="" decoding="async">`
+          : `<img data-src="${esc(seguro)}" class="noticia-portada-img" alt="" decoding="async">`;
+      }).join('') +
         `<div class="noticia-portada-puntos" aria-hidden="true">${fotos.map((_, i) => `<span${i === 0 ? ' class="activo"' : ''}></span>`).join('')}</div>`;
     } else {
-      fondo = n.imagen
-        ? `<img src="${esc(imgTarjeta(n))}" class="noticia-portada-img${completa(n)}" alt="" decoding="async">`
+      const fotoPortada = urlImagen(imgTarjeta(n));
+      fondo = n.imagen && fotoPortada
+        ? `<img src="${esc(fotoPortada)}" class="noticia-portada-img${completa(n)}" alt="" decoding="async">`
         : `<div class="noticia-portada-img noticia-portada-sin-foto" aria-hidden="true"></div>`;
     }
     return `<article class="noticia-portada shadow${fotos.length > 1 ? ' noticia-portada-rotativa' : ''}" id="noticia-${esc(n.id)}">
@@ -248,7 +271,7 @@
   function compacta(n) {
     const cat = CATEGORIAS[n.categoria] || CATEGORIAS.comunicado;
     const mini = n.imagen
-      ? `<img src="${esc(imgMini(n))}" class="noticia-fila-img${completa(n)}" alt="" loading="lazy" decoding="async">`
+      ? `<img src="${esc(urlImagen(imgMini(n)))}" class="noticia-fila-img${completa(n)}" alt="" loading="lazy" decoding="async">`
       : `<span class="noticia-fila-img noticia-fila-icono" aria-hidden="true"><i class="bi ${esc(n.icono || cat.icono)}"></i></span>`;
     return `<li class="noticia-fila" id="noticia-${esc(n.id)}">
         ${mini}
@@ -264,7 +287,7 @@
     return `<article class="card noticia-destacada shadow-lg border-0 overflow-hidden" id="noticia-${esc(n.id)}">
         <div class="row g-0">
           <div class="col-lg-7 noticia-destacada-media">
-            <img src="${esc(imgTarjeta(n))}" class="noticia-destacada-img" alt="${esc(n.titulo)}">
+            <img src="${esc(urlImagen(imgTarjeta(n)))}" class="noticia-destacada-img" alt="${esc(n.titulo)}">
           </div>
           <div class="col-lg-5">
             <div class="noticia-destacada-texto">
@@ -326,7 +349,7 @@
 
   function abrirGaleria(n) {
     const items = n.galeria.map((src, i) => `<div class="carousel-item${i === 0 ? ' active' : ''}">
-        <img src="${esc(src)}" class="d-block w-100 noticia-galeria-img" alt="${esc(n.titulo)} – foto ${i + 1} de ${n.galeria.length}">
+        <img src="${esc(urlImagen(src))}" class="d-block w-100 noticia-galeria-img" alt="${esc(n.titulo)} – foto ${i + 1} de ${n.galeria.length}">
       </div>`).join('');
     abrirModal('Galería: ' + n.titulo, `<div id="noticiaGaleria" class="carousel slide">
         <div class="carousel-inner">${items}</div>
@@ -343,7 +366,7 @@
 
   function abrirDetalle(n) {
     const imagenes = (n.detalle.imagenes || []).map(src =>
-      `<img src="${esc(src)}" class="img-fluid rounded shadow mb-3 mh-500" alt="${esc(n.titulo)}">`).join('');
+      `<img src="${esc(urlImagen(src))}" class="img-fluid rounded shadow mb-3 mh-500" alt="${esc(n.titulo)}">`).join('');
     // detalle.texto es HTML escrito por el equipo del hospital en data/noticias.json
     abrirModal(n.titulo, `${imagenes ? `<div class="text-center">${imagenes}</div>` : ''}
       <div class="px-2">${n.detalle.texto || ''}</div>`);

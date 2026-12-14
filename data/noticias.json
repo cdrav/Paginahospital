@@ -1,11 +1,53 @@
 [
   {
+    "id": "avances-demolicion-nuevo-hospital",
+    "fecha": "2026-12-14",
+    "categoria": "comunicado",
+    "etiqueta": "Reconstrucción",
+    "inicio": true,
+    "destacada": true,
+    "titulo": "Avanzan los trabajos de demolición para el nuevo hospital",
+    "resumen": "Avanzan los trabajos de demolición de la estructura del hospital que debe derribarse para adecuar el terreno donde se levantará el nuevo hospital. Son imágenes que recuerdan lo que dejó el terremoto, pero también muestran el primer paso de una nueva etapa para la salud de Roldanillo y la región.",
+    "imagen": "/imagenes/noticias/destacada-index/imagen.jpg",
+    "imagenCompleta": true,
+    "leerCompleta": "https://www.facebook.com/photo?fbid=1824736696326324&set=a.482456033887737",
+    "detalle": {
+      "texto": "<p class=\"lead\">Nos vemos pronto… porque nuestra salud también se reconstruye.</p><p>Avanzan los trabajos de demolición de la estructura del hospital que debe derribarse para adecuar el terreno donde se levantará el nuevo hospital. Son imágenes que recuerdan lo que dejó el terremoto, pero también muestran el primer paso de una nueva etapa para la salud de Roldanillo y la región.</p>"
+    },
+    "enlaces": [
+      {
+        "texto": "Ver publicación en Facebook",
+        "url": "https://www.facebook.com/photo?fbid=1824736696326324&set=a.482456033887737",
+        "icono": "bi-facebook"
+      }
+    ]
+  },
+  {
+    "id": "rendicion-cuentas-terremoto-nota-prensa",
+    "fecha": "2026-12-10",
+    "categoria": "comunicado",
+    "etiqueta": "Rendición de cuentas",
+    "inicio": true,
+    "destacada": true,
+    "titulo": "Hospital San Antonio de Roldanillo rindió cuentas a su comunidad tras el terremoto",
+    "resumen": "Unos 120 días después del sismo del 10 de agosto, el gerente Mauricio Saldarriaga Vinasco informó sobre las gestiones, los recursos recibidos y el diseño del nuevo hospital.",
+    "imagen": "/imagenes/noticias/rendicion-de-cuentas/rendicion-de-cuentas.webp",
+    "imagenCompleta": true,
+    "leerCompleta": "https://elnortehoy.com/noticias/hospital-san-antonio-de-roldanillo-rindio-cuentas-tras-el-terremoto",
+    "enlaces": [
+      {
+        "texto": "Leer la nota en El Norte Hoy",
+        "url": "https://elnortehoy.com/noticias/hospital-san-antonio-de-roldanillo-rindio-cuentas-tras-el-terremoto",
+        "icono": "bi-newspaper"
+      }
+    ]
+  },
+  {
     "id": "rendicion-publica-de-cuentas-post-terremoto",
     "fecha": "2026-12-07",
     "categoria": "evento",
     "etiqueta": "Rendición de cuentas",
     "inicio": true,
-    "destacada": true,
     "titulo": "Rendición Pública de Cuentas: 120 días para la historia",
     "resumen": "Post-terremoto. Miércoles 9 de diciembre, 4:00 p. m., en el hospital. Te contamos lo vivido, lo logrado y lo que viene.",
     "imagen": "/imagenes/noticias/rendicion-de-cuentas/rendicion-de-cuentas.webp",
