@@ -1,5 +1,28 @@
 [
   {
+    "id": "reel-facebook-3761037500728211",
+    "fecha": "2026-12-15",
+    "categoria": "video",
+    "etiqueta": "Video",
+    "inicio": true,
+    "destacada": true,
+    "titulo": "Si es pólvora, piénsalo 5 veces",
+    "resumen": "En temporada decembrina cuidemos a los niños: no deben manipular, recoger ni acercarse a la pólvora. Si un niño la tocó o ingirió, acude de inmediato a urgencias.",
+    "imagen": "/imagenes/noticias/polvora/Polvora-Cover.jpg.jpeg",
+    "imagenCompleta": true,
+    "leerCompleta": "https://www.facebook.com/reel/3761037500728211",
+    "detalle": {
+      "texto": "<ul class=\"mb-0\"><li><strong>No dejes que los niños manipulen, recojan o se acerquen a la pólvora.</strong></li><li><strong>Revisa los lugares donde juegan</strong> y evita que tengan acceso a restos de artefactos.</li><li><strong>Si un niño tocó o ingirió pólvora, acude de inmediato a urgencias.</strong></li><li><strong>No le des leche ni remedios caseros,</strong> y no le provoques el vómito.</li></ul><p class=\"fw-bold mt-3 mb-0\">Si es pólvora, piénsalo 5 veces.</p>"
+    },
+    "enlaces": [
+      {
+        "texto": "Ver reel en Facebook",
+        "url": "https://www.facebook.com/reel/3761037500728211",
+        "icono": "bi-facebook"
+      }
+    ]
+  },
+  {
     "id": "avances-demolicion-nuevo-hospital",
     "fecha": "2026-12-14",
     "categoria": "comunicado",
