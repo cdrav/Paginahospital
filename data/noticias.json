@@ -1,5 +1,28 @@
 [
   {
+    "id": "navidad-2026-mensaje-del-corazon",
+    "fecha": "2026-12-24",
+    "categoria": "video",
+    "etiqueta": "Navidad",
+    "inicio": true,
+    "destacada": true,
+    "titulo": "Esta Navidad tiene un significado distinto para nosotros",
+    "resumen": "El nacimiento del Niño Dios nos recuerda el valor de la vida y la importancia de proteger y cuidar a quienes queremos. Pero este año, después de lo que vivimos, esas palabras pesan más.",
+    "imagen": "/imagenes/noticias/navidad-2026/portada-reel.webp",
+    "imagenCompleta": true,
+    "leerCompleta": "https://www.instagram.com/reels/DhUL0HmhFSL/",
+    "detalle": {
+      "texto": "<p class=\"lead\">Esta Navidad tiene un significado distinto para nosotros.</p><p>El nacimiento del Niño Dios nos recuerda el valor de la vida y la importancia de proteger y cuidar a quienes queremos. Pero este año, después de lo que vivimos, esas palabras pesan más. Hoy, desde el seno de nuestro hogar, queremos compartir con ustedes un mensaje que nace del corazón.</p>"
+    },
+    "enlaces": [
+      {
+        "texto": "Ver reel en Instagram",
+        "url": "https://www.instagram.com/reels/DhUL0HmhFSL/",
+        "icono": "bi-instagram"
+      }
+    ]
+  },
+  {
     "id": "reel-facebook-3761037500728211",
     "fecha": "2026-12-15",
     "categoria": "video",
